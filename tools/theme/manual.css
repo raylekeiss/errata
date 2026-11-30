@@ -1,0 +1,39 @@
+/* --- 手動の上書き（モックアップの配色：濃い紫の半透明パネル＋金） --- */
+html:not(.lx-on){--sky-panel:rgba(42,35,64,.80);--sky-panel2:rgba(34,27,54,.88);--sky-gold:#c9a45c;--sky-gold-d:#9c7a35;--sky-gold-l:#f3e3bd;--sky-txt:#f5f0ff;--sky-sub:#d9cfee}
+
+/* ホーム：明るい背景を活かすため、暗くする影を弱める */
+html:not(.lx-on) .home{background:#e9e4ee}
+html:not(.lx-on) .home-shade{background:radial-gradient(ellipse at 50% 38%,rgba(42,35,64,0) 50%,rgba(42,35,64,.22) 100%),linear-gradient(180deg,rgba(42,35,64,.18) 0,rgba(42,35,64,0) 20%,rgba(42,35,64,0) 62%,rgba(42,35,64,.45) 100%)}
+
+/* ホームのボタン：紫の半透明パネル＋金の縁 */
+html:not(.lx-on) .home .tome{color:var(--sky-txt);background:var(--sky-panel);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  box-shadow:inset 0 0 0 1.5px rgba(201,164,92,.8),0 8px 22px rgba(42,35,64,.35)}
+html:not(.lx-on) .home .tome .ic{color:var(--sky-gold-l)}
+html:not(.lx-on) .home .tome .tic{background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(201,164,92,.6)}
+html:not(.lx-on) .home .tome.lead{color:#fff;background:linear-gradient(135deg,rgba(156,122,53,.95),rgba(201,164,92,.95));
+  box-shadow:inset 0 0 0 1.5px var(--sky-gold-l),0 10px 26px rgba(42,35,64,.4)}
+html:not(.lx-on) .home .tome.lead .ic{color:#fff}
+html:not(.lx-on) .home .tome.lead .tic{background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,246,224,.7)}
+html:not(.lx-on) .home .tome.lead .nx{color:#fff6e0;opacity:1}
+
+/* ホーム上部の通貨バー */
+html:not(.lx-on) .home .h-coins{background:var(--sky-panel2);box-shadow:inset 0 0 0 1.5px rgba(201,164,92,.7),0 8px 22px rgba(42,35,64,.35)}
+html:not(.lx-on) .home .h-coins .coin,html:not(.lx-on) .home .h-coins .boxbtn,html:not(.lx-on) .home .h-coins .burger{color:var(--sky-txt);background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(201,164,92,.45)}
+html:not(.lx-on) .home .h-coins .coin span,html:not(.lx-on) .home .h-coins .boxbtn span{color:var(--sky-sub)}
+html:not(.lx-on) .home .h-coins .coin b{color:var(--sky-gold-l)}
+html:not(.lx-on) .home .h-coins .msbtn svg{color:var(--sky-gold-l)}
+html:not(.lx-on) .home .h-coins .burger span,html:not(.lx-on) .home .h-coins .burger span::before,html:not(.lx-on) .home .h-coins .burger span::after{background:var(--sky-txt)}
+
+/* ストーリー：背景を暗くしすぎない */
+html:not(.lx-on) .vn{background:#e9e4ee}
+html:not(.lx-on) .vn-bg{filter:blur(2px) brightness(.9) saturate(.95)}
+html:not(.lx-on) .vn-shade{background:linear-gradient(180deg,rgba(42,35,64,.12) 0,rgba(42,35,64,0) 30%,rgba(42,35,64,.08) 62%,rgba(42,35,64,.45) 100%)}
+html:not(.lx-on) .vn-box:not(.sys){background:var(--sky-panel);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  border:2px solid rgba(201,164,92,.8);border-radius:16px;box-shadow:0 10px 30px rgba(42,35,64,.35)}
+html:not(.lx-on) .vn-tools button{background:var(--sky-panel);border-color:rgba(201,164,92,.7);border-radius:20px}
+html:not(.lx-on) .vn-chap{color:var(--sky-txt);text-shadow:0 1px 6px rgba(42,35,64,.7)}
+/* 名札：紙魚は金。ほかの人物は色分けを残す */
+html:not(.lx-on) .vn .vn-name{border-radius:10px;box-shadow:0 4px 12px rgba(42,35,64,.35)}
+html:not(.lx-on) .vn-name.shimi{--nc:linear-gradient(135deg,#9c7a35,#c9a45c)}
+html:not(.lx-on) .vn-choices{background:rgba(42,35,64,.3)}
+html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.94);border-radius:12px;box-shadow:inset 0 0 0 2px rgba(201,164,92,.8),0 8px 20px rgba(42,35,64,.3)}
