@@ -2419,7 +2419,7 @@ html.plain .drift,html.plain .oshi,html.plain .oshi-chg,html.plain .bubble,html.
 }
 @media (prefers-reduced-motion:reduce){.kb-hero.slide,.kb-foe.hit,.kb-foe.cast,.kb-foe.in{animation:none}}
 
-/* ===== G・お菓子屋・頁の育成 ===== */
+/* ===== G・ショップ（お菓子）・頁の育成 ===== */
 .gico{display:block}
 .coin.gcoin{padding-left:calc(40*var(--u))}
 .coin.gcoin .gico{position:absolute;left:calc(8*var(--u));top:50%;transform:translateY(-50%);width:max(20px,calc(26*var(--u)));height:auto}
@@ -2442,6 +2442,47 @@ button.coin.gcoin span{color:#7a2a1e}
 .shp-h small{color:#6c6250}
 .shp-lock{font-size:12px;color:#c4302b;font-weight:600}
 .shp-its{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+/* ショップ（お菓子） */
+.modal.sp .box{max-width:860px;padding:18px 26px 22px;background:#f8f2e4;border:2px solid #c9a65a}
+.sp-head{display:flex;align-items:center;gap:12px;padding:0 0 12px;border-bottom:1px solid rgba(150,110,50,.4)}
+.sp-head h3{margin:0;font-family:var(--serif);font-size:clamp(24px,3.4vw,34px);letter-spacing:.06em}
+.sp-help{width:30px;height:30px;border-radius:50%;border:2px solid #2a2320;background:none;font:700 17px/1 var(--serif);color:#2a2320;cursor:pointer;padding:0}
+.sp-x{margin-left:auto;background:none;border:0;font-size:38px;line-height:1;color:#2a2320;cursor:pointer;padding:0 4px}
+.sp-lvrow{display:flex;align-items:center;gap:16px;margin:14px 0 16px;flex-wrap:wrap}
+.sp-lv{font-family:var(--serif);font-size:24px;color:#1d2440}.sp-lv b{font-size:1.5em}
+.sp-bar{flex:1;min-width:120px;height:14px;border-radius:7px;background:#e6dcc4;box-shadow:inset 0 0 0 1px rgba(120,90,40,.35);overflow:hidden}
+.sp-bar i{display:block;height:100%;background:linear-gradient(90deg,#d9a42c,#f0c552)}
+.sp-next{font-family:var(--serif);font-size:15px;color:#2a2320}
+.sp-g{display:flex;align-items:center;gap:10px;background:#1d2440;color:#f6efdf;border-radius:8px;padding:8px 18px 8px 12px;font-family:var(--serif)}
+.sp-g .gico{width:32px;height:32px}.sp-g b{font-size:24px;margin-left:auto;min-width:3.2em;text-align:right}.sp-g small{font-size:15px}
+.sp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-bottom:2px solid #1d2440}
+.sp-tabs button{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 6px;border:1px solid #c9bc9e;border-bottom:0;border-radius:8px 8px 0 0;background:#e9e3d6;font:500 17px var(--serif);letter-spacing:.1em;color:#2a2320;cursor:pointer}
+.sp-tabs button.on{background:#1d2440;color:#fff;border-color:#1d2440;box-shadow:inset 0 -3px 0 #d9a42c}
+.sp-tabs button.lock{color:#7c766a;cursor:default}
+.sp-tabs small{font-size:.85em;letter-spacing:0;margin-left:6px}
+.sp-tabs .sp-lock{position:static!important;display:inline-block;width:18px;height:18px;transform:none!important;flex:none}
+.sp-sub{display:flex;align-items:center;gap:14px;margin:16px 0 14px;font-family:var(--serif);font-size:17px;color:#2a2320}
+.sp-sub::before,.sp-sub::after{content:"";flex:1;height:1px;background:rgba(150,110,50,.45)}
+.sp-its{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sp-it{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px 14px;border:1.5px solid #d8ccb0;border-radius:10px;background:#fbf8f1;cursor:pointer;font-family:var(--serif);color:#2a2320}
+.sp-it.on{border:3px solid #d9a42c;background:#fbf0cf;padding:14px 6px 12px}
+.sp-it.on::after{content:"";position:absolute;top:-1px;right:-1px;width:46px;height:46px;background:linear-gradient(225deg,#d9a42c 50%,transparent 50%);border-top-right-radius:8px}
+.sp-it.on::before{content:"";position:absolute;top:8px;right:8px;z-index:1;width:13px;height:7px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:rotate(-45deg)}
+.sp-img{width:clamp(70px,12vw,120px);height:clamp(70px,12vw,120px);object-fit:contain}
+.sp-era{background:var(--sd);color:#fff;border-radius:999px;padding:2px 16px;font-size:14px;letter-spacing:.1em}
+.sp-it b{font-size:clamp(16px,2.3vw,22px)}.sp-it small{font-size:15px;color:#6c6250}
+.sp-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px;padding-top:16px;border-top:1px solid rgba(150,110,50,.4)}
+.sp-sel{display:flex;align-items:center;gap:10px;padding-right:18px;border-right:1px solid rgba(150,110,50,.5);font-family:var(--serif);font-size:18px}
+.sp-sel .swi{width:48px}
+.sp-qty{display:flex;align-items:center;gap:12px;font-family:var(--serif)}
+.sp-seg{display:flex;border:1px solid #c9bc9e;border-radius:8px;overflow:hidden;background:#fbf8f1}
+.sp-seg button{border:0;background:none;padding:8px 26px;font:500 17px var(--serif);cursor:pointer;color:#2a2320}
+.sp-seg button.on{background:#1d2440;color:#fff;border-radius:6px}
+.sp-buy{margin-left:auto;min-width:220px;padding:14px 24px;border:2px solid #d9a42c;border-radius:10px;background:#1d2440;color:#fff;font:600 21px var(--serif);letter-spacing:.06em;cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.sp-buy:disabled{opacity:.45;cursor:default}
+.sp-short{text-align:right;color:#c4302b;font-size:13px;margin:6px 0 0}
+@media (max-width:640px){.sp-its{gap:8px}.sp-buy{margin-left:0;width:100%}.sp-sel{border:0}}
+
 @media (max-width:640px){.shp-its{grid-template-columns:1fr}}
 .shp-it{display:flex;align-items:center;gap:8px;background:rgba(255,250,236,.7);border-radius:8px;padding:6px 8px;box-shadow:inset 0 0 0 1px rgba(150,110,50,.35)}
 .shp-nm{flex:1;font-size:13px;font-weight:600;line-height:1.3}
@@ -9661,6 +9702,15 @@ const IMG={
 "部屋背景小_港町": "img/roombg_港町_s.webp",
 "部屋背景小_大図書館": "img/roombg_大図書館_s.webp",
 "店_家具屋": "img/shop_家具屋.webp",
+"菓子_c0": "img/sweet_c0.webp",
+"菓子_c1": "img/sweet_c1.webp",
+"菓子_c2": "img/sweet_c2.webp",
+"菓子_k0": "img/sweet_k0.webp",
+"菓子_k1": "img/sweet_k1.webp",
+"菓子_k2": "img/sweet_k2.webp",
+"菓子_p0": "img/sweet_p0.webp",
+"菓子_p1": "img/sweet_p1.webp",
+"菓子_p2": "img/sweet_p2.webp",
 "店_服屋": "img/shop_服屋.webp",
 "壁紙_W4": "img/wall_W4.webp",
 "壁紙_W5": "img/wall_W5.webp",
@@ -10239,7 +10289,7 @@ function Home(){const nx=nextChapter();const o=oshiName();stMigrate();const cst=
 const TOUR=[['[data-go="story"]','ストーリー','部を選ぶと、史書庫の地図が開くよ。節ごとに読み進めて、ときどき出てくる「誤植の群れ」は20秒以内に答えて退治しよう。'],
  ['#msBtn','ミッション','毎日のミッションを達成すると、栞がもらえるよ。日付が変わると新しくなるんだ。'],
  ['.h-coins .boxbtn:not(.msbtn):not(.shopbtn)','受け取りボックス','もらった栞やG、お菓子は、いったんここに届くよ。タップして受け取ってね。'],
- ['#shopBtn','G・お菓子屋','Gは問題演習やストーリーでもらえるお金だよ。ここをタップすると、頁を育てるお菓子をGで買えるんだ。'],
+ ['#shopBtn','G・ショップ','Gは問題演習やストーリーでもらえるお金だよ。ここをタップすると、ショップで頁を育てるお菓子をGで買えるんだ。'],
  ['[data-go="quiz"]','問題演習','章ごとに10問ずつ出るよ。正解すると栞がもらえる。テストの前は「マイ範囲」で試験範囲の章や王朝にチェックを入れておくと、範囲の問題だけを解けるよ。'],
  ['[data-go="gacha"]','ガチャ','栞は古代・中世・近世の3種類。問題演習で正解した問題の時代の栞がもらえて、5枚で1回、50枚で10回めくれる。誰が出るかは、めくってみるまでわからないよ。'],
  ['[data-go="lib"]','カードゲーム','手に入れた頁でデッキを組んで、書架の奥の誤植と戦うんだ。頁の種類が多いほど戦い方が広がるよ。最後まで進むと栞が1枚もらえる。'],
@@ -11285,7 +11335,7 @@ function swOf(key){const s=SWEETS.find(x=>x.t===String(key)[0]);const e=+String(
 function swName(key){const s=swOf(key);return s?SW_COL[s.e].n+'の'+s.n:String(key)}
 function swN(key){return (S.sw&&S.sw[key])||0}
 function swAdd(key,n){if(!S.sw||typeof S.sw!=='object')S.sw={};S.sw[key]=Math.max(0,(S.sw[key]||0)+n);if(!S.sw[key])delete S.sw[key]}
-function swIcon(key,cls=''){const s=swOf(key);if(!s)return '';const C=SW_COL[s.e].c,D=SW_COL[s.e].d;const o=`<svg viewBox="0 0 40 40" class="swi ${cls}" aria-hidden="true">`;
+function swIcon(key,cls=''){const s=swOf(key);if(!s)return '';if(IMG['菓子_'+s.t+s.e])return `<img src="${IMG['菓子_'+s.t+s.e]}" class="swi ${cls}" alt="" draggable="false">`;const C=SW_COL[s.e].c,D=SW_COL[s.e].d;const o=`<svg viewBox="0 0 40 40" class="swi ${cls}" aria-hidden="true">`;
  if(s.t==='c')return o+`<path d="M3 11l11 9-11 9z M37 11l-11 9 11 9z" fill="${C}" stroke="${D}" stroke-width="1.4" stroke-linejoin="round"/><circle cx="20" cy="20" r="10" fill="${C}" stroke="${D}" stroke-width="1.6"/><path d="M13.5 16.5c4 1.5 8.5 6 10 12" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".65"/></svg>`;
  if(s.t==='k')return o+`<circle cx="20" cy="20" r="16" fill="#d9a35c" stroke="#9c6a2c" stroke-width="1.6"/><path d="M20 9.5c6 0 10.5 4.5 10.5 10.5S26 30.5 20 30.5 9.5 26 9.5 20 14 9.5 20 9.5z" fill="${C}" stroke="${D}" stroke-width="1.2"/><g fill="#fff" opacity=".8"><circle cx="16" cy="16" r="1.6"/><circle cx="24" cy="18" r="1.4"/><circle cx="18.5" cy="24.5" r="1.5"/></g></svg>`;
  return o+`<path d="M10 22h20l-3.2 14H13.2z" fill="#c28a52" stroke="#86562a" stroke-width="1.4" stroke-linejoin="round"/><path d="M15 22l1.2 14M20 22v14M25 22l-1.2 14" stroke="#86562a" stroke-width="1.1"/><path d="M7.5 23.5c-1.2-6 3.4-11.5 9-12 1.2-2.6 5.8-2.6 7 0 5.6.5 10.2 6 9 12z" fill="${C}" stroke="${D}" stroke-width="1.6" stroke-linejoin="round"/><circle cx="20" cy="8.2" r="3" fill="#c4302b"/><path d="M12 18c2.5-2.6 5.5-3.6 8.5-3.2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></svg>`}
@@ -11294,8 +11344,8 @@ function gFmt(n){return (n||0).toLocaleString()}
 /* ---- プレイヤーレベル：これまでに受け取ったGの合計が経験値（1G＝1exp）。次のレベルまで＝100×今のLv ---- */
 function plvOf(gt){let L=1,e=gt||0;while(e>=100*L){e-=100*L;L++}return {lv:L,cur:e,need:100*L}}
 function plv(){return plvOf(S.gt).lv}
-/* shop＝true ならホームのお菓子屋の入口（ボタン）にする */
-function gCoinHTML(shop){const P=plvOf(S.gt);return shop?`<button class="coin gcoin" id="shopBtn" aria-label="お菓子屋（G ${S.g||0}）">${GICO}<span>Lv${P.lv}・お菓子屋</span><b>${gFmt(S.g)}<small>G</small></b></button>`:`<div class="coin gcoin" aria-label="G">${GICO}<span>プレイヤーLv${P.lv}</span><b>${gFmt(S.g)}<small>G</small></b></div>`}
+/* shop＝true ならホームのショップの入口（ボタン）にする */
+function gCoinHTML(shop){const P=plvOf(S.gt);return shop?`<button class="coin gcoin" id="shopBtn" aria-label="ショップ（G ${S.g||0}）">${GICO}<span>Lv${P.lv}・ショップ</span><b>${gFmt(S.g)}<small>G</small></b></button>`:`<div class="coin gcoin" aria-label="G">${GICO}<span>プレイヤーLv${P.lv}</span><b>${gFmt(S.g)}<small>G</small></b></div>`}
 /* 受け取ったGを財布に入れる。レベルが上がったら、お菓子を受け取りボックスに入れる */
 function gGet(n){if(!n)return [];S.g=(S.g||0)+n;S.gt=(S.gt||0)+n;return plvCheck()}
 function plvCheck(){const L=plv();if(!S.plv)S.plv=1;const ups=[],add={};const put=(k,n)=>{add[k]=(add[k]||0)+n};
@@ -11318,17 +11368,27 @@ function pgFeed(n,key,cnt){const per=pgSwExp(n,key);if(!per||!lv(n)||isSP(n))ret
 function partyList(){return (S.party||[]).filter(n=>lv(n)&&!isSP(n)).slice(0,PARTY_N)}
 function kbFollowPow(){return Math.round(partyList().reduce((a,n)=>a+pgPow(n)*KB_FOLLOW,0))}
 
-/* ---- お菓子屋（ホーム） ---- */
+/* ---- ショップ（ホーム）：お菓子をGで買う ---- */
+const SHOP={t:'c',e:0,n:1};
 function openShop(){const P=plvOf(S.gt);
- modal(`<div class="mhead"><h3>お菓子屋</h3><button class="btn light" data-close>閉じる</button></div>
-  <div class="shp-top">${gCoinHTML()}<div class="shp-lv"><span>プレイヤーLv<b>${P.lv}</b></span><div class="shp-bar"><i style="width:${Math.round(100*P.cur/P.need)}%"></i></div><small>次のレベルまで あと${gFmt(P.need-P.cur)}G分　（もらったGの合計で上がります）</small></div></div>
-  <p class="shp-note">頁の育成に使うお菓子です。頁と<b>同じ時代の色</b>（黄＝古代・青＝中世・赤＝近世）なら、経験値が3倍になります。育成は「編成」で頁をタップして行います。</p>
-  <div class="shp-list">${SWEETS.map(s=>{const open=P.lv>=s.lv;return `<div class="shp-row${open?'':' lock'}"><div class="shp-h"><b>${s.n}</b><small>経験値 ${s.x}（同じ時代なら${s.x*SW_SAME}）・1個 ${s.p}G</small>${open?'':`<span class="shp-lock">プレイヤーLv${s.lv}から並びます</span>`}</div>
-   <div class="shp-its">${[0,1,2].map(e=>{const key=s.t+e;return `<div class="shp-it">${swIcon(key)}<div class="shp-nm">${SW_COL[e].n}の${s.n}<small>持っている数 ${swN(key)}</small></div>${open?`<div class="shp-buy"><button class="btn red bsm" data-buy="${key}" data-n="1">1個</button><button class="btn light bsm" data-buy="${key}" data-n="10">10個</button></div>`:''}</div>`}).join('')}</div></div>`}).join('')}</div>`,
-  ()=>{refreshCoins()});
- document.querySelectorAll('#modal [data-buy]').forEach(b=>b.onclick=()=>{const key=b.dataset.buy,n=+b.dataset.n,s=swOf(key);if(!s||plv()<s.lv)return;const cost=s.p*n;
-  if((S.g||0)<cost){toast(`Gが足りません（${gFmt(cost)}G必要・いま${gFmt(S.g)}G）`);return}
-  S.g-=cost;swAdd(key,n);saveNow();toast(`${swName(key)}を${n}個買った（−${gFmt(cost)}G）`);openShop()})}
+ if(plv()<(SWEETS.find(x=>x.t===SHOP.t)||SWEETS[0]).lv)SHOP.t='c';
+ const sw=SWEETS.find(x=>x.t===SHOP.t),key=sw.t+SHOP.e,cost=sw.p*SHOP.n,can=(S.g||0)>=cost;
+ const ER=['古代','中世','近世'];
+ modal(`<div class="sp-head"><h3>ショップ</h3><button class="sp-help" id="spHelp" aria-label="ショップの説明">?</button><button class="sp-x" data-close aria-label="閉じる">×</button></div>
+  <div class="sp-lvrow"><span class="sp-lv">Lv.<b>${P.lv}</b></span><div class="sp-bar"><i style="width:${Math.round(100*P.cur/P.need)}%"></i></div><span class="sp-next">次のLvまであと${gFmt(P.need-P.cur)}G</span><span class="sp-g">${GICO}<b>${gFmt(S.g)}</b><small>G</small></span></div>
+  <div class="sp-tabs">${SWEETS.map(x=>{const open=P.lv>=x.lv;return `<button data-spt="${x.t}" class="${x.t===SHOP.t?'on':''}${open?'':' lock'}"${open?'':' disabled'}>${open?'':'<svg viewBox="0 0 20 20" class="sp-lock" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2" fill="currentColor"/><path d="M6.5 9V6.5a3.5 3.5 0 0 1 7 0V9" fill="none" stroke="currentColor" stroke-width="2"/></svg>'}${x.n}${open?'':`<small>Lv.${x.lv}</small>`}</button>`}).join('')}</div>
+  <div class="sp-sub"><span>経験値 +${sw.x}　／　同じ時代の頁なら ×${SW_SAME}</span></div>
+  <div class="sp-its">${[0,1,2].map(e=>{const k=sw.t+e;return `<button class="sp-it${e===SHOP.e?' on':''}" data-spe="${e}" style="--sc:${SW_COL[e].c};--sd:${SW_COL[e].d}">${swIcon(k,'sp-img')}<span class="sp-era">${ER[e]}</span><b>${SW_COL[e].n}の${sw.n}</b><small>所持 ${swN(k)}</small></button>`}).join('')}</div>
+  <div class="sp-foot"><div class="sp-sel">${swIcon(key)}<b>${swName(key)}</b></div><div class="sp-qty"><span>数量</span><div class="sp-seg">${[1,10].map(n=>`<button data-spn="${n}" class="${SHOP.n===n?'on':''}">${n}個</button>`).join('')}</div></div>
+   <button class="sp-buy" id="spBuy"${can?'':' disabled'}>${gFmt(cost)} Gで購入</button></div>
+  ${can?'':`<p class="sp-short">Gが足りません（あと${gFmt(cost-(S.g||0))}G）</p>`}`,()=>{refreshCoins()});
+ $('#modal').classList.add('sp');
+ document.querySelectorAll('#modal [data-spt]').forEach(b=>b.onclick=()=>{SHOP.t=b.dataset.spt;openShop()});
+ document.querySelectorAll('#modal [data-spe]').forEach(b=>b.onclick=()=>{SHOP.e=+b.dataset.spe;openShop()});
+ document.querySelectorAll('#modal [data-spn]').forEach(b=>b.onclick=()=>{SHOP.n=+b.dataset.spn;openShop()});
+ $('#spHelp').onclick=()=>modal(`<h3>ショップ</h3><p style="line-height:1.9">頁の育成に使うお菓子を、Gで買えます。頁と<b>同じ時代の色</b>（黄＝古代・青＝中世・赤＝近世）のお菓子なら、経験値が3倍になります。<br>レベルは、これまでにもらったGの合計で上がります。クッキーはLv.5、カップケーキはLv.10から買えます。<br>育成は「編成」で頁をタップして行います。</p><div class="row" style="justify-content:center"><button class="btn" data-close>もどる</button></div>`,openShop);
+ $('#spBuy').onclick=()=>{if(plv()<sw.lv)return;if((S.g||0)<cost){toast(`Gが足りません（${gFmt(cost)}G必要・いま${gFmt(S.g)}G）`);return}
+  S.g-=cost;swAdd(key,SHOP.n);saveNow();toast(`${swName(key)}を${SHOP.n}個買った（−${gFmt(cost)}G）`);openShop()}}
 
 /* ---- 頁の育成（編成画面から） ---- */
 let PG_N=1;
@@ -11339,7 +11399,7 @@ function pgDetail(n,back){const c=CARD[n];if(!c||!lv(n))return;const o=pgOf(n);c
    <p class="pg-pow">校正の力 <b>${pgPow(n)}</b><small>★${c.r}・${lv(n)-1}凸・${ERAS[e].k}の頁</small></p></div></div>
   ${o.max?'<p class="pg-maxed">最大レベルです。</p>':`<div class="pg-sw"><div class="pg-swh"><b>お菓子を使う</b><span class="pg-seg">${[1,5,10].map(k=>`<button data-pgn="${k}" class="${PG_N===k?'on':''}">${k}個ずつ</button>`).join('')}</span></div>
    <div class="pg-sws">${keys.map(k=>{const s=swOf(k),cnt=swN(k),same=s.e===e;return `<button class="pg-it${cnt?'':' none'}${same?' same':''}" data-sw="${k}"${cnt?'':' disabled'}>${swIcon(k)}<span class="pg-in">${SW_COL[s.e].n}の${s.n}<small>×${cnt}</small></span><span class="pg-xp">＋${pgSwExp(n,k)}${same?'<em>×3</em>':''}</span></button>`}).join('')}</div>
-   ${keys.some(k=>swN(k))?'':'<p class="pg-none">お菓子を持っていません。ホームの「お菓子屋」でGと交換できます。</p>'}</div>`}
+   ${keys.some(k=>swN(k))?'':'<p class="pg-none">お菓子を持っていません。ホームの「ショップ」でGと交換できます。</p>'}</div>`}
   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn ${inP?'light':'red'}" id="pgParty">${inP?'編成から外す':'編成に入れる'}</button><button class="btn light" data-close>閉じる</button></div>`,back||(()=>Party()));
  document.querySelectorAll('#modal [data-pgn]').forEach(b=>b.onclick=()=>{PG_N=+b.dataset.pgn;pgDetail(n,back)});
  document.querySelectorAll('#modal [data-sw]').forEach(b=>b.onclick=()=>{const L0=pgLv(n);const u=pgFeed(n,b.dataset.sw,PG_N);if(!u){toast(pgOf(n).max?'最大レベルです':'そのお菓子を持っていません');return}
@@ -12114,7 +12174,7 @@ let PT_F=-1;
 function Party(){const all=CARDS.filter(c=>lv(c.n)&&!isSP(c.n));const owned=all.filter(c=>PT_F<0||eraOfCard(c.n)===PT_F).sort((a,b)=>pgPow(b.n)-pgPow(a.n)||b.r-a.r);const P=partyList();
  show(`<div class="screen pt-screen"><button class="gc-back tl" data-go="home">戻る</button><div class="gc-title hd-ttl">編成</div><div class="gc-top">${gCoinHTML()}</div><div class="scroll">
  <div class="pane paper"><h3>連れていく頁（${PARTY_N}枚まで）</h3><div class="slots">${Array.from({length:PARTY_N},(_,i)=>P[i]?`<div data-pc="${esc(P[i])}">${cardHTML(P[i],{plv:1})}</div>`:`<div class="slot-empty">空き</div>`).join('')}</div>
- <p class="bonus">校正バトルで誤植を正すたびに、編成した頁がそれぞれの校正の力の2割で追撃します。いまの追撃の力：<b>${kbFollowPow()}</b><br>頁をタップすると、育成（お菓子で経験値）と、編成の出し入れができます。お菓子はホームの「お菓子屋」で買えます。</p></div>
+ <p class="bonus">校正バトルで誤植を正すたびに、編成した頁がそれぞれの校正の力の2割で追撃します。いまの追撃の力：<b>${kbFollowPow()}</b><br>頁をタップすると、育成（お菓子で経験値）と、編成の出し入れができます。お菓子はホームの「ショップ」で買えます。</p></div>
  <div class="pane paper"><h3>手持ちの頁</h3><div class="pt-filter">${[[-1,'すべて'],[0,'古代'],[1,'中世'],[2,'近世']].map(([e,t])=>`<button data-pf="${e}" class="${PT_F===e?'on':''}">${t}</button>`).join('')}</div>
  ${owned.length?`<div class="grid">${owned.map(c=>`<div data-pc="${esc(c.n)}">${cardHTML(c.n,{plv:1})}</div>`).join('')}</div>`:all.length?'<p>この時代の頁は、まだ持っていません。</p>':'<p>まだ頁を持っていません。ストーリーを進めるか、頁をめくってみましょう。</p>'}</div></div></div>`);
  document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{PT_F=+b.dataset.pf;Party()});
@@ -12588,7 +12648,11 @@ function shopFrame(o){/* o={title,eraKey,catKey,cats,items,img,back} */
   const bb=$('#shBuy');if(bb)bb.onclick=()=>{if(!P(x).can){toast('栞が足りません');return}if(x.e==='all')S.sh=S.sh.map(v=>v-x.p);else S.sh[x.e]-=x.p;x.give();saveNow();updShiori();toast(x.msg);back()}})}
 
 /* ---- 家具屋 ---- */
+/* 最初から持っている家具は、各時代の栞をこの枚数ずつで追加で買える */
+const FURN_DEF_P={B1:10,B2:8,B3:8,B4:6,MD13:6};
 function nwShop(){const items=[];
+ FURN.filter(f=>f.e===-1&&FURN_DEF_P[f.k]).forEach(f=>{const own=S.room.inv[f.k]||0;items.push({n:f.n,e:'all',p:FURN_DEF_P[f.k],x:f.x,cat:catOf(f),th:thumbSVG(f),
+  note:`${catOf(f)}・${f.t==='wall'?`幅${f.w}`:`${f.w}×${f.d}マス`}・持っている数 ${own}`,give:()=>{S.room.inv[f.k]=(S.room.inv[f.k]||0)+1},msg:'持ち物に入れました。「もようがえ」の「持ち物」から置けます'})});
  FURN.filter(f=>f.e>=0).forEach(f=>{const own=S.room.inv[f.k]||0;items.push({n:f.n,e:f.e,p:f.p,x:f.x,cat:catOf(f),th:thumbSVG(f),
   note:`${catOf(f)}・${f.t==='wall'?`幅${f.w}`:`${f.w}×${f.d}マス`}${own?`・持っている数 ${own}`:''}`,give:()=>{S.room.inv[f.k]=(S.room.inv[f.k]||0)+1},msg:'持ち物に入れました。「もようがえ」の「持ち物」から置けます'})});
  SKINS.filter(f=>f.e>=0||f.e==='all').sort((a,b)=>(b.e==='all')-(a.e==='all')).forEach(f=>{const c=f.t==='wall'?'壁紙':'床';items.push({n:f.n,e:f.e,p:f.p,x:f.x,cat:c,th:skinPreview(f),note:c,owned:skinOwned(f.k),
