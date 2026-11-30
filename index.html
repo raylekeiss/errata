@@ -2421,6 +2421,7 @@ html.plain .drift,html.plain .oshi,html.plain .oshi-chg,html.plain .bubble,html.
 
 /* ===== G・ショップ（お菓子）・頁の育成 ===== */
 .gico{display:block}
+.modal .box p > .gico{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.38em;margin-right:.25em}
 .coin.gcoin{padding-left:calc(40*var(--u))}
 .coin.gcoin .gico{position:absolute;left:calc(8*var(--u));top:50%;transform:translateY(-50%);width:max(20px,calc(26*var(--u)));height:auto}
 button.coin.gcoin{border:0;font:inherit;cursor:pointer;text-align:left}
@@ -2648,6 +2649,12 @@ html:not(.lx-on) .chips span{background:#eae5dc}
 html:not(.lx-on) .parch{background:radial-gradient(ellipse at 50% 40%,#f2ede4 0,#e5ddd0 60%,#dccaa2 100%);color:#221e2c;box-shadow:inset 0 0 0 1px rgba(88,72,133,.55),inset 0 0 calc(30*var(--u)) rgba(150,110,50,.25),0 10px 26px rgba(24,18,40,.5)}
 html:not(.lx-on) .slip{color:#221e2c;background:linear-gradient(180deg,#f0ebe3,#ded5c6);box-shadow:inset 0 0 0 1px #b8923f,inset 0 0 0 calc(4*var(--u)) #e8e2d6,inset 0 0 0 calc(5*var(--u)) rgba(184,146,63,.55),0 6px 16px rgba(24,18,40,.4)}
 html:not(.lx-on) .slip.owned{box-shadow:inset 0 0 0 1px #c9a24a,inset 0 0 0 calc(4*var(--u)) #eae1d1,inset 0 0 0 calc(5*var(--u)) #c9a24a,0 0 calc(18*var(--u)) rgba(255,205,110,.75),0 6px 16px rgba(24,18,40,.4)}
+/* 答えたあとの選択肢：正解は緑、選んだ誤りは✕、選ばなかったものは暗く。誤答のときは正解を赤で目立たせる */
+html:not(.lx-on) .slip.right{background:linear-gradient(180deg,#e3efd6,#cfe2bf);box-shadow:inset 0 0 0 1px #5d8a46,inset 0 0 0 calc(4*var(--u)) #e3efd6,inset 0 0 0 calc(5*var(--u)) rgba(93,138,70,.6),0 0 calc(16*var(--u)) rgba(170,220,140,.6)}
+html:not(.lx-on) .slip.wrong{color:#5a4a50;background:linear-gradient(180deg,#d9cfd0,#c7babc);box-shadow:inset 0 0 0 1px #8a6f72,inset 0 0 0 calc(4*var(--u)) #d9cfd0,inset 0 0 0 calc(5*var(--u)) rgba(138,111,114,.5)}
+html:not(.lx-on) .slip:disabled:not(.right):not(.wrong){opacity:1;filter:brightness(.55) saturate(.6)}
+html:not(.lx-on) :has(> .slip.wrong) > .slip.right{color:#fff;background:linear-gradient(180deg,#c8423a,#a12c26);box-shadow:inset 0 0 0 1px #ffd9cf,inset 0 0 0 calc(4*var(--u)) #b5362f,inset 0 0 0 calc(5*var(--u)) rgba(255,217,207,.7),0 0 calc(22*var(--u)) rgba(220,70,60,.75)}
+html:not(.lx-on) :has(> .slip.wrong) > .slip.right::after{color:#fff}
 html:not(.lx-on) .note .face{background:#eae5dc center/cover no-repeat;box-shadow:inset 0 0 0 1px #b8923f,0 3px 8px rgba(24,18,40,.25)}
 html:not(.lx-on) .note .face::after{box-shadow:0 2px 4px rgba(24,18,40,.35)}
 html:not(.lx-on) .note .hd small{color:#514572}
@@ -2662,7 +2669,7 @@ html:not(.lx-on) .bt-gauge span{background:#120d1d;box-shadow:inset 0 0 0 calc(2
 html:not(.lx-on) .bt-enemy .blob img,html:not(.lx-on) .bt-enemy .blob svg{filter:drop-shadow(0 8px 18px rgba(24,18,40,.6))}
 html:not(.lx-on) .bt-ms .lead{color:#54457f}
 html:not(.lx-on) .bt-q .prompt{color:#e7dece;text-shadow:0 2px 6px rgba(24,18,40,.8)}
-html:not(.lx-on) .dmgnum{background:linear-gradient(180deg,#f4ead8 10%,#e6b24a 55%,#b5302a 100%)}
+html:not(.lx-on) .dmgnum{background-image:linear-gradient(180deg,#f4ead8 10%,#e6b24a 55%,#b5302a 100%)}
 html:not(.lx-on) .ink i{background:#130f1e}
 html:not(.lx-on) .cutin{background:radial-gradient(ellipse at 50% 45%,rgba(30,20,10,.25),rgba(11,8,17,.82))}
 html:not(.lx-on) .cutin .ban{color:#e6d7be;background:linear-gradient(180deg,#201834,#150f24);box-shadow:inset 0 0 0 1px #c9a24a,inset 0 0 0 4px #150f24,inset 0 0 0 5px rgba(201,162,74,.5),0 6px 18px rgba(24,18,40,.6)}
@@ -2733,7 +2740,7 @@ html:not(.lx-on) .card .rar{background:rgba(14,10,24,.78)}
 html:not(.lx-on) .card .rar.sp{color:#f5edde}
 html:not(.lx-on) .card .nm{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 16%,#f2ede4),color-mix(in srgb,var(--c) 32%,#dcd3c4))}
 html:not(.lx-on) .card.unowned .nm{color:#2a2731}
-html:not(.lx-on) .vn .vn-name{background:var(--nc,#625976);text-shadow:0 1px 2px rgba(24,18,40,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 0 0 1px rgba(24,18,40,.35),0 4px 14px rgba(24,18,40,.5)}
+html:not(.lx-on) .vn .vn-name{color:#fff;background:var(--nc,#625976);text-shadow:0 1px 2px rgba(24,18,40,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),0 0 0 1px rgba(24,18,40,.35),0 4px 14px rgba(24,18,40,.5)}
 html:not(.lx-on) .vn-name.shimi{--nc:#513a88}
 html:not(.lx-on) .vn-name.other{--nc:#565065}
 html:not(.lx-on) .scenecut{background:#08060e}
@@ -8267,7 +8274,7 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "l", "s": "シミ", "x": "うん、それで十分。俺も一緒だから。"},
     {"t": "jump", "to": 84}
   ]},
-  {"title": "世界初の男", "ev": [
+  {"title": "世界初の男", "sec": [0, 24, 47, 76, 95, 116, 132], "qz": [2, 4, 6], "ev": [
     {"t": "bg", "v": "背景_書庫_書架"},
     {"t": "d", "x": "オリエントの本棚を見上げる。そのうちの一冊が、ほかとは比べものにならないほど強く光っている。", "fx": "flash"},
     {"t": "l", "s": "主人公", "x": "あの本、さっき見た本よりも光ってますね。"},
@@ -11941,19 +11948,22 @@ function kbPool(k){const ks=Object.values(K).filter(x=>x&&x.id&&/^P\d/.test(x.id
  const add=x=>{const l=kbFromK(x);if(l.t)L.push(l);const w=kbMkWaves(x);if(w)w.forEach(v=>v.lines.forEach(m=>{if(!m.add&&!m.fixed)L.push(m)}))};
  ks.filter(x=>x.ch===k.ch).forEach(add);
  const own=kbMkWaves(k);if(own)own.forEach(v=>v.lines.forEach(m=>{if(!m.add&&!m.fixed)L.push(m)}));
- for(let c=k.ch-1;c>=1&&L.length<8&&partOf(c)===partOf(k.ch);c--)ks.filter(x=>x.ch===c).forEach(add);
+ for(let c=k.ch-1;c>=1&&L.length<16&&partOf(c)===partOf(k.ch);c--)ks.filter(x=>x.ch===c).forEach(add);
  const seen=new Set();return L.filter(l=>{if(seen.has(l.t))return false;seen.add(l.t);return true})}
+/* 文を cnt 行えらぶ。まだ流れていない文を先に使い、足りないときだけ流れた回数の少ない文で埋める（波ごとに同じ文がくり返されないように） */
+function kbDraw(pool,cnt,used){const n=l=>used.get(l.t)||0;const L=shuffle(pool.slice()).sort((a,b)=>n(a)-n(b)).slice(0,cnt);L.forEach(l=>used.set(l.t,n(l)+1));return L}
 /* 波の台本：mk があればそのまま。なければ、台本の誤植の行＋同じ章の文 */
-function kbScript(k,pool){const mw=kbMkWaves(k);if(mw&&mw.some(w=>w.lines.length))return mw;
+function kbScript(k,pool,used){const mw=kbMkWaves(k);if(mw&&mw.some(w=>w.lines.length))return mw;
  const me=Object.assign(kbFromK(k),{fixed:true});const n=k.boss?5:4;
  const avoid=me.main?[me.main.who]:[];
- const others=cnt=>{const ok=pool.filter(l=>!avoid.some(w=>l.t.includes(w)));const src=ok.length>=cnt?ok:pool;return shuffle(src.slice()).slice(0,cnt)};
+  const others=cnt=>{const ok=pool.filter(l=>!avoid.some(w=>l.t.includes(w)));const src=ok.length>=cnt?ok:pool;return kbDraw(src,cnt,used)};
  const wave=fixed=>{const L=others(fixed?n-1:n);if(fixed)L.push(me);return {open:kbPick(KB_OPEN),lines:L.sort((a,b)=>a.ord-b.ord)}};
  return k.boss?[wave(false),wave(true)]:[wave(true)]}
 /* 1つの波の行を決める（どの行を誤植にするか） */
 function kbBuildWave(wi){const k=KB.k;const scripted=wi<KB.script.length;let open,src;
  if(scripted){open=KB.script[wi].open;src=KB.script[wi].lines}
- else{open=kbPick(KB_OPEN);const n=k.boss?5:4;src=shuffle(KB.pool.slice()).slice(0,n).sort((a,b)=>a.ord-b.ord)}
+ else{open=kbPick(KB_OPEN);const n=k.boss?5:4;src=kbDraw(KB.pool,n,KB.used).sort((a,b)=>a.ord-b.ord)}
+ if(scripted&&!KB.opt.tutorial)src.forEach(l=>{if(!l.add)KB.used.set(l.t,Math.max(KB.used.get(l.t)||0,1))})
  const out=src.filter(l=>!l.add).map(l=>({t:l.t,ngs:l.ngs||[],bad:!!l.fixed&&!!l.main,ng:l.fixed?l.main:null,fixed:!!l.fixed&&!!l.main}));
  if(KB.opt.tutorial)return {open,lines:out};
  const nFix=out.filter(r=>r.fixed).length;let extra=nFix?(Math.random()<.5?1:0):(Math.random()<.5?1:2);extra=Math.min(extra,Math.max(0,2-nFix));
@@ -11976,10 +11986,10 @@ const KB_TUT_LINES=[{t:'メソポタミア南部では、シュメール人が�
  {t:'ハンムラビ法典は、楔形文字で石碑に刻まれた。',ord:2}];
 
 /* バトルを始める（ストーリーの act:battle／チュートリアル） */
-function Battle(k,opt){opt=opt||{};const tut=!!opt.tutorial;if(KB&&KB.raf)cancelAnimationFrame(KB.raf);const pool=tut?KB_TUT_LINES:kbPool(k);
- let script;if(tut){const me=Object.assign(kbFromK(k),{fixed:true,ord:1});script=[{open:'この法典、書き換えてやった！',lines:[KB_TUT_LINES[0],me,KB_TUT_LINES[1]]}]}else script=kbScript(k,pool);
+function Battle(k,opt){opt=opt||{};const tut=!!opt.tutorial;if(KB&&KB.raf)cancelAnimationFrame(KB.raf);const pool=tut?KB_TUT_LINES:kbPool(k);const used=new Map();
+ let script;if(tut){const me=Object.assign(kbFromK(k),{fixed:true,ord:1});script=[{open:'この法典、書き換えてやった！',lines:[KB_TUT_LINES[0],me,KB_TUT_LINES[1]]}]}else script=kbScript(k,pool,used);
  const max=tut?50:kbHP(k.ch,k.boss);
- KB={k,opt,ch:k.ch||1,max,hp:max,hp0:max,ink:KB_INK,wave:-1,script,pool,queue:[],cur:null,raf:0,paused:false,busy:false,fixedHit:0,fixedNeed:script.reduce((a,w)=>a+w.lines.filter(l=>l.fixed&&l.main).length,0),log:[],miss:0,wrong:0,t0:Date.now(),
+ KB={k,opt,used,ch:k.ch||1,max,hp:max,hp0:max,ink:KB_INK,wave:-1,script,pool,queue:[],cur:null,raf:0,paused:false,busy:false,fixedHit:0,fixedNeed:script.reduce((a,w)=>a+w.lines.filter(l=>l.fixed&&l.main).length,0),log:[],miss:0,wrong:0,t0:Date.now(),
   sp:tut?0:(KB_SPEEDS[CFG.kbs]?+CFG.kbs:1)};
  kbRender();
  const go=()=>kbIntro(()=>{KB.t0=Date.now();kbNextWave()});
