@@ -3032,15 +3032,16 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
 
 /* ===== THEME-SKY END ===== */
 #story .flipcut{position:absolute;inset:0;z-index:40;overflow:hidden;pointer-events:auto}
-#story .flipcut .fc-old,#story .flipcut .fc-sheet{position:absolute;inset:0;transition:transform .45s cubic-bezier(.55,0,.35,1);will-change:transform}
-#story .flipcut .fc-old{overflow:hidden;box-shadow:calc(14*var(--u)) 0 calc(30*var(--u)) rgba(20,12,4,.35)}
-#story .flipcut .fp-img{position:absolute;inset:-12px;background:#0b1230 center/cover no-repeat;filter:blur(3px) brightness(.62) saturate(.9)}
-#story .flipcut.go .fc-old{transform:translateX(-104%)}
-#story .flipcut .fc-sheet{transform:translateX(18%)}
+#story .flipcut .fc-old,#story .flipcut .fc-sheet{position:absolute;top:0;bottom:0;transition:transform .45s cubic-bezier(.55,0,.35,1);will-change:transform}
+#story .flipcut .fc-rim,#story .flipcut .fc-body{position:absolute;inset:0;overflow:hidden}
+#story .flipcut .fc-rim{background:rgba(70,50,28,.55)}
+#story .flipcut .fp-img{position:absolute;top:-12px;bottom:-12px;background:#0b1230 center/cover no-repeat;filter:blur(3px) brightness(.62) saturate(.9)}
+#story .flipcut.go .fc-old{transform:translateX(var(--out))}
+#story .flipcut .fc-sheet{transform:translateX(var(--in))}
 #story .flipcut.go .fc-sheet{transform:none}
-#story .flipcut.away .fc-sheet{transform:translateX(-104%)}
+#story .flipcut.away .fc-sheet{transform:translateX(var(--out))}
 #story .flipcut .fc-paper{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 45%,rgba(255,252,240,.55),rgba(255,252,240,0) 60%),linear-gradient(90deg,#d9ccae,#ece3cf 12%,#efe7d5 70%,#e2d6bb);box-shadow:inset 0 0 calc(80*var(--u)) rgba(110,80,40,.25)}
-#story .flipcut .fc-edges{position:absolute;inset:0;width:100%;height:100%}
+#story .flipcut .fc-edges{position:absolute;top:0;height:100%}
 #story .flipcut .fc-ban{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,7,15,.35);animation:scin .3s ease-out both}
 #story .flipcut .fc-ban .sc-ban{display:flex;flex-direction:column;align-items:center;gap:calc(10*var(--u));padding:calc(18*var(--u)) calc(70*var(--u));background:linear-gradient(90deg,transparent,rgba(8,6,14,.7) 20%,rgba(8,6,14,.7) 80%,transparent);border-top:1px solid #c9a24a;border-bottom:1px solid #c9a24a;animation:scban .9s ease-out both}
 #story .flipcut .sc-a{font-family:var(--sans);font-size:max(12px,calc(17*var(--u)));letter-spacing:.5em;color:#c9a24a}
@@ -11719,24 +11720,29 @@ function bookCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){swap();
  o.onclick=ev=>{ev.stopPropagation();if(!shown){ban();return}end()}}
 /* ---------- 本のページがぱらぱらとめくれていく場面転換（【演出：頁送り】） ----------
    いまの景色が左へすべって紙面に切り替わり、ページの端（反った紙の縁）が右から左へ斜めに次々と流れる。
-   最後に紙面が左へすべって、新しい景色が出る */
+   最後に紙面が左へすべって、新しい景色が出る。ページの端・景色・紙面のふちは、どれも時計の1時と7時を結ぶ線の傾き */
 const FLIP_EDGES=60;   /* 流れるページの端の本数 */
 const FLIP_MS=1500;    /* ページの端が流れる時間（ミリ秒） */
 function flipCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){sceneCut(lb,swap,done);return}
  const bg=$('#vnbg');const old=bg?bg.style.backgroundImage:'';
  const o=document.createElement('div');o.className='flipcut';o.id='scenecut';
- o.innerHTML=`<div class="fc-sheet"><div class="fc-paper"></div><canvas class="fc-edges"></canvas></div><div class="fc-old"><div class="fp-img" style="background-image:${old.replace(/"/g,'&quot;')}"></div></div>`;
- st.appendChild(o);
  const W=st.clientWidth,H=st.clientHeight,U=Math.min(H/768,W/1024),D=Math.min(devicePixelRatio||1,2);
+ const S=Math.round(H*Math.tan(Math.PI/6)),R=Math.max(2,Math.round(4*U)),SW=W+2*S; /* 1時〜7時の傾き（縦から30度）・ふちの太さ・斜めにした紙の幅 */
+ const poly=r=>`polygon(${-r}px ${H}px,${S-r}px 0,${SW+r}px 0,${W+S+r}px ${H}px)`;
+ const box=`left:${-S}px;width:${SW}px;--in:${Math.round(W*.25)}px;--out:${-(SW+R+10)}px`;
+ const page=inner=>`<div class="fc-rim" style="clip-path:${poly(R)}"></div><div class="fc-body" style="clip-path:${poly(0)}">${inner}</div>`;
+ o.innerHTML=`<div class="fc-sheet" style="${box}">${page(`<div class="fc-paper"></div><canvas class="fc-edges" style="left:${S}px;width:${W}px"></canvas>`)}</div>`+
+  `<div class="fc-old" style="${box}">${page(`<div class="fp-img" style="left:${S-12}px;width:${W+24}px;background-image:${old.replace(/"/g,'&quot;')}"></div>`)}</div>`;
+ st.appendChild(o);
  const cv=o.querySelector('canvas'),c=cv.getContext('2d');cv.width=Math.round(W*D);cv.height=Math.round(H*D);
  const sw=()=>{swap();const y=$('#say'),n=$('#nxt'),p=$('#np');if(y)y.textContent='';if(n)n.classList.remove('on');if(p)p.hidden=true};
  /* ページの端：下が右・上が左に傾いた、ゆるく反った線。右側に紙の厚みの影を付ける */
- const SL=H*.32,SP=(W+SL+120*U)/0.42; /* 傾き・1本が画面を横切る速さ（約0.42秒） */
+ const SL=-S,SP=(W+S+120*U)/0.42; /* 傾き・1本が画面を横切る速さ（約0.42秒） */
  const E=[];for(let i=0;i<FLIP_EDGES;i++){const f=i/(FLIP_EDGES-1);
-  E.push({t:(1-Math.cos(f*Math.PI))/2*FLIP_MS,bow:(18+Math.random()*26)*U,sh:(14+Math.random()*26)*U,a:.35+Math.random()*.35,sl:SL*(.85+Math.random()*.3)})}
+  E.push({t:(1-Math.cos(f*Math.PI))/2*FLIP_MS,bow:(18+Math.random()*26)*U,sh:(14+Math.random()*26)*U,a:.35+Math.random()*.35,sl:SL*(.9+Math.random()*.2)})}
  let t0=0,raf=0,fin=false,shown=false,t1,t2,t3,t4;
  const draw=ts=>{if(!o.isConnected)return;if(!t0)t0=ts;const t=ts-t0;c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
-  for(const e of E){const x=W+40*U-(t-e.t)/1000*SP;if(t<e.t||x<-e.sl-60*U)continue;
+  for(const e of E){const x=W+40*U-(t-e.t)/1000*SP;if(t<e.t||x<-60*U-S)continue;
    const x0=x,x1=x-e.sl;
    const n=5,st=e.sh/n;c.lineWidth=st+1;for(let k=n;k>=1;k--){const d=k*st;c.beginPath();c.moveTo(x0+d,H+10);c.quadraticCurveTo((x0+x1)/2+e.bow+d,H/2,x1+d,-10);c.strokeStyle=`rgba(70,50,28,${(e.a*.32*(1-(k-1)/n)).toFixed(3)})`;c.stroke()}
    c.beginPath();c.moveTo(x0,H+10);c.quadraticCurveTo((x0+x1)/2+e.bow,H/2,x1,-10);c.lineWidth=Math.max(1,1.4*U);c.strokeStyle=`rgba(95,70,42,${e.a})`;c.stroke()}
