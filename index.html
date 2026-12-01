@@ -3035,7 +3035,11 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
 #story .flipcut .fp{position:absolute;inset:0;transform-origin:0 50%;background:#ece3cf;overflow:hidden;box-shadow:inset calc(10*var(--u)) 0 calc(24*var(--u)) rgba(60,40,20,.22),inset calc(-2*var(--u)) 0 0 rgba(120,95,60,.35);
  animation:fcturn var(--du) var(--dl) cubic-bezier(.45,.05,.55,.95) both;will-change:transform}
 #story .flipcut .fp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(20,12,4,.45));opacity:0;animation:fcshade var(--du) var(--dl) ease-in both}
-#story .flipcut .fp p{margin:0;position:absolute;inset:9% 11% 10% 13%;overflow:hidden;font-family:var(--serif),"Noto Sans",sans-serif;font-size:max(11px,calc(17*var(--u)));line-height:1.95;letter-spacing:.12em;color:rgba(58,42,26,.42);word-break:break-all}
+#story .flipcut .fp p{margin:0;position:absolute;inset:17% 12% 10% 14%;overflow:hidden;font-family:var(--serif),"Noto Sans",sans-serif;font-size:max(12px,calc(21*var(--u)));line-height:2.05;letter-spacing:.08em;color:rgba(50,36,22,.78);text-align:justify;line-break:strict}
+#story .flipcut .fp-h{position:absolute;left:14%;right:12%;top:8%;padding-bottom:calc(10*var(--u));border-bottom:1px solid rgba(120,95,60,.45);font-family:var(--serif),serif;font-weight:600;font-size:max(14px,calc(28*var(--u)));letter-spacing:.14em;color:#3a2a1a}
+#story .flipcut .fp-no{position:absolute;right:12%;bottom:4.5%;font-family:var(--serif),serif;font-size:max(11px,calc(15*var(--u)));color:rgba(70,52,32,.6)}
+#story .flipcut .fp.edge{right:auto;background:linear-gradient(90deg,rgba(236,227,207,0),#ece3cf 55%,#d6c8aa);border-right:1px solid rgba(110,85,55,.55);box-shadow:none}
+#story .flipcut .fp.edge::after{display:none}
 #story .flipcut .fp.scene{background:#070c1f}
 #story .flipcut .fp-img{position:absolute;inset:-12px;background:#0b1230 center/cover no-repeat;filter:blur(3px) brightness(.62) saturate(.9)}
 #story .flipcut .fp.scene{animation-timing-function:cubic-bezier(.6,0,.6,1)}
@@ -11578,7 +11582,7 @@ function step(){const ev=PL.ev;PL.pages=null;
    const go=()=>{b.after(o);void o.offsetWidth;o.style.opacity=1;setTimeout(fin,1650)};o.onclick=ev=>{ev.stopPropagation();fin()};
    PL.fading=1;if(FX.reduce()){fin();return}if(e.fade==='white'){FX.whiteout();setTimeout(()=>{b.after(o);o.style.transition='none';o.style.opacity=1;setTimeout(fin,700)},520)}else go();return}
  if(e.t==='bg'){const prev=PL.bg;PL.bg=e.v;const b=$('#vnbg');const u=bgOf(PL.ch,e.v);if(b)b.classList.toggle('white',e.v==='背景_白い空間');if(b&&u&&prev!==e.v&&(e.cut||(e.v in BGL))){stopType();const swap=()=>{b.style.backgroundImage=`url(${u})`;castClear();STORM.sync()},next=()=>{if(PL)step()};
-   if(PL.flipNext){PL.flipNext=false;flipCut(e.cut?null:BGL[e.v],swap,next)}else if(!e.cut&&isLibBg(prev)&&!isLibBg(e.v))bookCut(BGL[e.v],swap,next);else sceneCut(e.cut?null:BGL[e.v],swap,next);return}if(b&&u)b.style.backgroundImage=`url(${u})`;STORM.sync();return step()}
+   if(PL.flipNext){PL.flipNext=false;flipCut(e.cut?null:BGL[e.v],swap,next,e.v)}else if(!e.cut&&isLibBg(prev)&&!isLibBg(e.v))bookCut(BGL[e.v],swap,next);else sceneCut(e.cut?null:BGL[e.v],swap,next);return}if(b&&u)b.style.backgroundImage=`url(${u})`;STORM.sync();return step()}
  if(e.t==='choice'){showChoice(e);return}
  if(e.t==='act'){runAct(e);return}
  renderLine(e)}
@@ -11718,23 +11722,68 @@ function bookCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){swap();
  const t1=setTimeout(ban,2150),t2=setTimeout(end,lb?3500:2500);
  o.onclick=ev=>{ev.stopPropagation();if(!shown){ban();return}end()}}
 /* ---------- 景色が本のページになって、何枚もめくれていく場面転換（【演出：頁送り】） ----------
-   いまの景色が1枚目のページになって左へめくれ、その下から本文の書かれたページが次々にめくれて、最後に新しい景色が出る */
-const FLIP_N=28; /* 景色のあとにめくれるページの枚数 */
-function flipCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){sceneCut(lb,swap,done);return}
- const bg=$('#vnbg');const old=bg?bg.style.backgroundImage:'';const G=[...(GLYPH_SRC[0]+GLYPH_SRC[3]+GLYPH_SRC[3]+GLYPH_SRC[4])];
- const txt=()=>{let t='';for(let i=0;i<340;i++)t+=G[Math.floor(Math.random()*G.length)];return esc(t)};
+   いまの景色が1枚目のページになって左へめくれ、その下から行き先の時代の解説が書かれたページが数枚めくれる。
+   そのあとはページの端だけが次々にめくれていき（軽くするため）、そのすきまから新しい景色が見えてくる */
+const FLIP_TXT_N=4;   /* 文字の書かれたページの枚数 */
+const FLIP_EDGE_N=23; /* 端だけ見せるページの枚数（景色＋文字＋端で28枚） */
+/* 頁送りでめくれるページの本文（行き先の背景ごと。h＝見出し、t＝本文。はじめの4枚に使う。ないときは文字を並べるだけ） */
+const FLIP_TEXT={
+'背景_バビロン':[
+{h:'古バビロニア王国の成立',t:'前19世紀初め、アムル人がバビロンを拠点に王朝を開いた（バビロン第1王朝）。第6代の王ハンムラビ（在位前1792ごろ〜前1750ごろ）は、ラルサやマリなど周辺の諸国家を次々に併合し、前18世紀半ばにはメソポタミアの大半を統一した。シュメール人以来の都市国家の分立に終止符が打たれ、バビロンは以後二千年近くにわたって、メソポタミアの政治と文化の中心であり続けることになる。'},
+{h:'ハンムラビ法典',t:'ハンムラビは治世の末年、282条からなる法を玄武岩の石碑に刻ませた。1901〜02年にエラムの都スサで発見されたこの碑は、前12世紀にエラム人が戦利品として持ち去ったものである。「目には目を、歯には歯を」で知られる同害復讐の原則は、身分によって適用が異なり、自由人・半自由人（ムシュケーヌム）・奴隷の間で刑罰に差が設けられていた。'},
+{h:'法典の性格をめぐって',t:'法典の条文が実際の裁判で適用された記録は、ほとんど見つかっていない。そのため現在では、成文法として機能したというより、王が神シャマシュから正義を託された「正義の王」であることを示す、記念碑的な性格が強かったとする見方が有力である。前文と後文では、弱者を強者から守るという王の理念が繰り返し語られている。'},
+{h:'楔形文字と粘土板の世界',t:'古バビロニア期には、楔形文字で書かれるアッカド語がオリエントの共通語として広く用いられた。書記学校（エドゥッバ）ではシュメール語の文学作品が書き写されて学ばれ、六十進法にもとづく高度な数学や天文観測の記録も残された。粘土板は焼かれることで長く保存され、膨大な行政文書や契約文書が今日まで伝わっている。'}],
+'背景_ニネヴェ':[
+{h:'アッシリアの世界帝国',t:'北メソポタミアのアッシュルを拠点としたアッシリアは、鉄製の武器と戦車・騎兵を備えた軍事力で勢力を広げ、前7世紀前半のエサルハドンの時代にはエジプトまで征服して、オリエント世界を初めて一つの支配のもとに統合した。広大な領土は属州に分けられて総督が置かれ、駅伝制によって王の命令が各地に届けられた。'},
+{h:'強制移住と恐怖による支配',t:'アッシリアは、反抗した住民を大規模に別の地域へ移住させる政策をとった。前722年に北のイスラエル王国を滅ぼした際にも、住民の多くが帝国内の各地へ移された。王宮の浮彫には征服と処刑の場面が誇らしげに刻まれている。恐怖による支配は服属民の反発を招き、のちの急速な崩壊の一因となった。'},
+{h:'アッシュルバニパルの図書館',t:'前7世紀の王アッシュルバニパルは、ニネヴェの宮殿に各地から集めた粘土板を収めた。19世紀半ばの発掘で出土した粘土板とその断片は数万点にのぼり、その中には『ギルガメシュ叙事詩』の写本も含まれていた。王はみずから楔形文字を読めることを誇り、占い・医学・文学などの知識を体系的に集めさせたとされる。'},
+{h:'帝国の崩壊とその後',t:'アッシュルバニパルの死後まもなく、アッシリアは内紛と服属民の反乱によって急速に衰えた。前612年、新バビロニアとメディアの連合軍によって都ニネヴェは陥落し、帝国は滅亡した。その後のオリエントは、エジプト・リディア・新バビロニア・メディアの四つの王国が並び立つ時代に入る。'}],
+'背景_ガンジス':[
+{h:'ガンジス川流域への進出',t:'前1000年ごろから、アーリヤ人はパンジャーブ地方からガンジス川流域へと移動し、鉄器を用いて森林を切り開き、稲作を中心とする農耕社会を築いた。前6世紀ごろになると、交易と手工業の発展を背景に各地に都市が生まれ、コーサラ国やマガダ国をはじめとする十六の国々が覇権を争う時代を迎えた。'},
+{h:'ヴァルナ制とバラモンの権威',t:'アーリヤ人の社会では、バラモン（司祭）・クシャトリヤ（王侯・武人）・ヴァイシャ（庶民）・シュードラ（隷属民）の四つの身分（ヴァルナ）が形成された。祭式を独占するバラモンは最上位に立ち、ヴェーダにもとづく複雑な祭祀によって権威を保った。のちにこれが職業や出生の集団（ジャーティ）と結びつき、カースト制度へと展開していく。'},
+{h:'祭式主義への批判',t:'都市の発展によって力をつけたクシャトリヤやヴァイシャの間には、バラモンの祭式中心の宗教への不満が広がった。バラモン教の内部でも、祭式より内面の思索を重んじるウパニシャッド哲学が生まれ、宇宙の根本原理ブラフマンと個人の本質アートマンが一体であると悟ること（梵我一如）によって、輪廻からの解脱をめざす思想が説かれた。'},
+{h:'仏教とジャイナ教の誕生',t:'前6〜前5世紀ごろ、シャカ族の王子ガウタマ＝シッダールタ（ブッダ）は、ヴァルナの区別を否定し、八正道の実践によって苦から解き放たれると説いた。同じころ、ヴァルダマーナ（マハーヴィーラ）はジャイナ教を開き、厳しい苦行と徹底した不殺生を説いた。どちらも、クシャトリヤや商人層の支持を得て広まった。'}],
+'背景_長城':[
+{h:'秦の統一',t:'戦国時代の西方の国秦は、前4世紀の商鞅の改革によって法にもとづく富国強兵を進め、しだいに東方の六国を圧倒した。前221年、秦王政は斉を最後に中国を統一し、みずから「始皇帝」と称した。「皇帝」の称号は、こののち二千年以上にわたって、中国の君主の称号として用いられることになる。'},
+{h:'郡県制と統一政策',t:'始皇帝は丞相李斯の進言を入れて封建制を採らず、全国を郡と県に分けて中央から官僚を派遣する郡県制をしいた。また、度量衡・貨幣（半両銭）・文字（小篆）・車軌を統一し、思想を統制するために焚書・坑儒を行った。これらの政策は、広大な領域を一元的に支配する中央集権国家の原型となった。'},
+{h:'長城と匈奴',t:'北方では、騎馬遊牧民の匈奴が勢力を強めていた。始皇帝は将軍蒙恬を派遣して匈奴をオルドス地方から退け、戦国時代の燕・趙・秦が築いていた長城をつなぎ合わせて修築した。現在見られる煉瓦づくりの長城の多くは明代のもので、秦の長城は主に土を突き固める版築でつくられ、位置もより北にあった。'},
+{h:'大土木事業と秦の滅亡',t:'長城の修築に加え、阿房宮や驪山の陵墓の造営には数十万の人々が動員された。過酷な労役と厳しい法による支配は民衆の不満を高め、始皇帝の死の翌年、前209年に陳勝・呉広の乱が起こる。反乱は各地に広がり、秦は前206年、統一からわずか15年で滅亡した。'}],
+'背景_西域':[
+{h:'オアシスの道',t:'タリム盆地には、天山・崑崙の山々から流れ出る雪どけ水に支えられたオアシス都市が点在していた。亀茲（クチャ）・于闐（ホータン）・楼蘭などの都市は、東西を結ぶ交易路の中継地として栄えた。のちに「絹の道（シルク＝ロード）」と呼ばれるこの道を通って、中国の絹や西方の文物が行き交った。'},
+{h:'張騫の西域遠征',t:'前漢の武帝は、匈奴を挟み撃ちにするため、かつて匈奴に追われて西方へ移った大月氏との同盟をめざし、張騫を派遣した。張騫は途中で匈奴に捕らえられるなど十数年におよぶ旅の末に帰国した。同盟は実現しなかったものの、西域の地理や諸国の事情が初めて中国に詳しく伝えられた。'},
+{h:'漢の西域経営',t:'武帝は衛青・霍去病らに匈奴を討たせ、河西回廊に敦煌など四郡を置いた。さらに、汗血馬を求めて大宛（フェルガナ）に李広利を遠征させ、西域諸国への影響力を強めた。前1世紀半ばには西域都護が置かれ、オアシス諸国は漢の保護のもとで交易を続けた。後漢の時代には、班超が西域都護として活躍した。'},
+{h:'交わる文化',t:'オアシスの道は、物資だけでなく宗教や技術の通り道でもあった。インドから中央アジアを経た仏教は紀元前後に中国へ伝わったとされ、のちに亀茲出身の鳩摩羅什が多くの仏典を漢訳した。西方からはぶどうやうまごやしがもたらされ、中国からは絹とともに、やがて製紙法などの技術が西へ伝わっていく。'}],
+'背景_アテネ':[
+{h:'ペルシア戦争',t:'前500年、ペルシアの支配下にあったイオニア地方のギリシア人諸都市が反乱を起こし、アテネがこれを支援したことから、ペルシア戦争が始まった。アテネはマラトンの戦い（前490年）でペルシア軍を退け、前480年のサラミスの海戦では、テミストクレスの率いる艦隊が大勝した。翌年のプラタイアの戦いを経て、ギリシア側の勝利が確定した。'},
+{h:'民主政の完成',t:'サラミスの海戦で三段櫂船の漕ぎ手として活躍した無産市民の発言力が高まり、アテネの民主政は前5世紀半ば、ペリクレスの指導のもとで完成した。成年男性市民が民会で国政を直接決定し、役人の多くは抽選で選ばれた。一方で、女性・在留外人（メトイコイ）・奴隷は政治から排除されていた。'},
+{h:'デロス同盟とアテネの繁栄',t:'ペルシアの再来に備えて、前478年ごろアテネを盟主とするデロス同盟が結成された。アテネは同盟の金庫をデロス島から自国に移し、その資金をパルテノン神殿の再建にも用いた。同盟は事実上アテネの支配の道具となり、加盟市の離脱は武力で阻まれた。こうした「アテネ帝国」化が、スパルタとの対立を深めていく。'},
+{h:'アゴラと市民の生活',t:'アテネのアゴラは、市場であると同時に、評議会の議場や法廷、役所が集まる政治の中心でもあった。柱廊（ストア）の下では市民が議論を交わし、のちにソクラテスもここで人々と問答を重ねた。僭主になるおそれのある人物の名を陶片に書いて投票する陶片追放（オストラキスモス）が行われたのも、このアゴラである。'}],
+'背景_ムセイオン':[
+{h:'アレクサンドロスの東方遠征',t:'マケドニア王アレクサンドロスは、前334年に東方遠征を開始し、イッソスの戦い（前333年）とアルベラの戦い（前331年）でペルシア軍を破って、アケメネス朝を滅ぼした。遠征はインダス川流域にまで及び、ギリシアからインドに至る大帝国が築かれたが、前323年、王はバビロンで急死した。'},
+{h:'ヘレニズム諸国',t:'王の死後、後継者（ディアドコイ）たちの争いによって帝国は分裂し、アンティゴノス朝マケドニア・セレウコス朝シリア・プトレマイオス朝エジプトなどが成立した。これらの国々では、ギリシア人の支配層のもとでギリシア文化とオリエント文化が融合し、ギリシア語（コイネー）が東地中海世界の共通語となった。'},
+{h:'アレクサンドリアとムセイオン',t:'プトレマイオス朝の都アレクサンドリアには、王の保護のもとで学術研究所ムセイオンが設けられ、付属の図書館には数十万巻ともいわれる巻物が集められた。カリマコスは蔵書を分類した目録『ピナケス』を編み、図書館長を務めたエラトステネスは地球の周囲の長さを測定した。学者たちは王から俸給を受け、研究に専念することができた。'},
+{h:'ヘレニズムの学問',t:'ヘレニズム時代には自然科学が大きく発展した。エウクレイデスは平面幾何学を体系化し、アルキメデスは浮力の原理やてこの原理を明らかにした。アリスタルコスは太陽中心説を唱えたが、当時は広く受け入れられなかった。哲学では、ポリスの枠を離れて個人の心の平安を求めるストア派やエピクロス派が生まれた。'}]
+};
+function flipCut(lb,swap,done,key){const st=$('#story');if(!st||FX.reduce()){sceneCut(lb,swap,done);return}
+ const bg=$('#vnbg');const old=bg?bg.style.backgroundImage:'';const W=st.clientWidth;const U=Math.min(st.clientHeight/768,W/1024);
+ const G=[...(GLYPH_SRC[0]+GLYPH_SRC[3]+GLYPH_SRC[3]+GLYPH_SRC[4])];
+ const pages=(FLIP_TEXT[key]||[]).slice(0,FLIP_TXT_N);
+ const body=i=>{const pg=pages[i];if(pg)return `<div class="fp-h">${esc(pg.h)}</div><p>${esc(pg.t)}</p>`;let t='';for(let k=0;k<300;k++)t+=G[Math.floor(Math.random()*G.length)];return `<p>${esc(t)}</p>`};
  const o=document.createElement('div');o.className='flipcut';o.id='scenecut';
- let html=`<div class="fp scene" style="z-index:${FLIP_N+2};--dl:0ms;--du:640ms"><div class="fp-img" style="background-image:${old.replace(/"/g,'&quot;')}"></div></div>`;
- for(let i=0;i<FLIP_N;i++){const dl=170+Math.round(i*45+i*i*.6),du=480+Math.round(i*5);
-  html+=`<div class="fp" style="z-index:${FLIP_N-i};--dl:${dl}ms;--du:${du}ms"><p>${txt()}</p></div>`}
+ const TOT=1+FLIP_TXT_N+FLIP_EDGE_N;let z=TOT,html='',end0=0;
+ const add=(cls,inner,dl,du,extra)=>{html+=`<div class="fp${cls}" style="z-index:${z--};--dl:${dl}ms;--du:${du}ms;${extra||''}">${inner}</div>`;end0=Math.max(end0,dl+du)};
+ add(' scene',`<div class="fp-img" style="background-image:${old.replace(/"/g,'&quot;')}"></div>`,0,640);
+ for(let i=0;i<FLIP_TXT_N;i++)add('',body(i)+`<span class="fp-no">${i*2+1}</span>`,260+i*190,560);
+ const ew=Math.max(8,Math.round(14*U)),e0=260+FLIP_TXT_N*190;
+ for(let i=0;i<FLIP_EDGE_N;i++){const dl=e0+Math.round(i*44-i*i*.35),off=Math.round(Math.random()*3*U);
+  add(' edge','',dl,430,`left:${W-ew-off}px;width:${ew}px;transform-origin:${-(W-ew-off)}px 50%;top:${Math.round(Math.random()*4*U)}px;bottom:${Math.round(Math.random()*4*U)}px`)}
  o.innerHTML=html;st.appendChild(o);
  let fin=false,shown=false,t1,t2,t3;
  const sw=()=>{swap();const y=$('#say'),n=$('#nxt'),p=$('#np');if(y)y.textContent='';if(n)n.classList.remove('on');if(p)p.hidden=true};t1=setTimeout(sw,60);
- const total=170+Math.round((FLIP_N-1)*45+(FLIP_N-1)**2*.6)+480+(FLIP_N-1)*5;
  const ban=()=>{if(shown)return;shown=true;o.querySelectorAll('.fp').forEach(x=>x.remove());
   if(lb){const b=document.createElement('div');b.className='fc-ban';b.innerHTML=`<div class="sc-ban"><span class="sc-a">${esc(lb[0])}</span><span class="sc-b">${esc(lb[1])}</span></div>`;o.appendChild(b)}};
  const end=()=>{if(fin)return;fin=true;[t1,t2,t3].forEach(clearTimeout);sw();ban();o.classList.add('out');setTimeout(()=>{o.remove();done()},320)};
- t2=setTimeout(ban,total-80);t3=setTimeout(end,total+(lb?1300:150));
+ t2=setTimeout(ban,end0-60);t3=setTimeout(end,end0+(lb?1300:150));
  o.onclick=ev=>{ev.stopPropagation();end()}}
 /* ---------- 背景がぼろぼろと崩れてバトルへ ---------- */
 const BG_SIZE={};
