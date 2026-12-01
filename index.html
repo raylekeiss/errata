@@ -3031,6 +3031,7 @@ html:not(.lx-on) .vn-choices{background:rgba(42,35,64,.3)}
 html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.94);border-radius:12px;box-shadow:inset 0 0 0 2px rgba(201,164,92,.8),0 8px 20px rgba(42,35,64,.3)}
 
 /* ===== THEME-SKY END ===== */
+#story .storm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#story .storm-b{z-index:0}#story .storm-f,#story .storm-x{z-index:2}
 </style>
 </head>
 <body>
@@ -8914,7 +8915,7 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "l", "s": "ヌル", "x": "話を聞いてあげると、声が少しだけ静かになる。だから、そうしてきた。人が字を書きはじめてから、歴史が人々の手元に降りて来てから、いままで、ずっと。"},
     {"t": "l", "s": "ヌル", "x": "でも、ここ何百年かで、人が増えすぎた。声も増えすぎた。……もう、もうこれ以上、抱えきれない。"},
     {"t": "l", "s": "シミ", "x": "そうか、あの図書館の無数の本の中で、”人類”が読み切れない無数の行間や余白を、君一人で抱え続けてきたんだね。それで、最近になって、一気に誤植があふれたんだね。"},
-    {"t": "d", "x": "巻物から名前が次々と抜けていき、巻物から現れた、真っ白な本のページが竜巻のように舞い上がった。【演出：大きく揺れ】"},
+    {"t": "d", "x": "巻物から名前が次々と抜けていき、巻物から現れた、真っ白な本のページが竜巻のように舞い上がった。【演出：大きく揺れ】【紙嵐：120,40】"},
     {"t": "d", "x": "そのとき、閲覧室の入口から、聞き慣れた声がした。"},
     {"t": "l", "s": "コンラッド", "x": "待ちたまえ！"},
     {"t": "d", "x": "コンラッドが、分厚いノートを何冊も抱えて駆けこんでくる。息が上がっている。"},
@@ -8941,13 +8942,13 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "l", "s": "シミ", "x": "俺が覚えていられるのは、あの本の中に記述としてある歴史だけだ。ヌルが博士を吸収してしまっていたから、出した論文も、学説も余白の中に溶け込んで、なかったことにされてしまっていたんだ。"},
     {"t": "l", "s": "コンラッド", "x": "なに！？なら彼女の影響下から抜け出しさえすれば、私は歴史の中に戻れるということか！いなかったことにはならないのか。"},
     {"t": "l", "s": "シミ", "x": "多分ね。"},
-    {"t": "d", "x": "ヌルの手が止まる。けれど、舞い上がった白いページは止まらない。ページは閲覧室の真ん中で渦を巻き、巨大な誤植になる。【演出：大きく揺れ】"},
+    {"t": "d", "x": "ヌルの手が止まる。けれど、舞い上がった白いページは止まらない。ページは閲覧室の真ん中で渦を巻き、巨大な誤植になる。【演出：大きく揺れ】【紙嵐：140,50】"},
     {"t": "l", "s": "シミ", "x": "止められなくなってるね。新人さん、博士、いくよ。"},
     {"t": "l", "s": "コンラッド", "x": "言われずとも。「われ思う故に我あり」。私はここに存在している。このまま消されてたまるか。"},
     {"t": "act", "a": "battle", "v": "P1-27"},
     {"t": "l", "s": "エウクレイデス", "x": "（王に「もっと楽に幾何学を学ぶ方法はないのか」と聞かれてな。幾何学に王道なし、とお答えした。）"},
     {"t": "l", "s": "コンラッド", "x": "アカデメイアはプラトンの学園、リュケイオンはアリストテレスの学園だ。どちらもアテネにあった。"},
-    {"t": "d", "x": "渦は少しだけ小さくなる。けれど、白いページはまだヌルのまわりを轟音とともに回りつづけている。轟音の中から、不確かな怨嗟の声が聞こえたような気がした。"},
+    {"t": "d", "x": "渦は少しだけ小さくなる。けれど、白いページはまだヌルのまわりを轟音とともに回りつづけている。轟音の中から、不確かな怨嗟の声が聞こえたような気がした。【紙嵐：100,35】"},
     {"t": "l", "s": "ヌル", "x": "うるさい！うるさい！消さないと。消さないと、また声が……。"},
     {"t": "d", "x": "○○は、ヌルに向かって駆け出した。"},
     {"t": "l", "s": "シミ", "x": "おい！なにをしてる！待て！"},
@@ -8981,7 +8982,7 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "bg", "v": "背景_ムセイオン", "cut": 1},
     {"t": "d", "x": "ヌルの頬を、なにかがつたう。"},
     {"t": "d", "x": "「焼きたてのパンがおいしかった」「あの人に気持ちが通じた」「孫が歩いた」"},
-    {"t": "d", "x": "暴れ回る白いページが次々と、小さな声で埋まっていく。書き込まれたページは、一枚、また一枚と地面に落ちていく。"},
+    {"t": "d", "x": "暴れ回る白いページが次々と、小さな声で埋まっていく。書き込まれたページは、一枚、また一枚と地面に落ちていく。【紙嵐：60,25】"},
     {"t": "l", "s": "ヌル", "x": "……怒ってる声しか、聞いてこなかった。そうすれば、黙ってくれる、って。"},
     {"t": "l", "s": "ヌル", "x": "ちゃんと、笑ってたんだ。"},
     {"t": "d", "x": "コンラッドが、震える手でページを一枚拾い上げ、眼鏡越しにのぞきこむ。"},
@@ -8995,11 +8996,11 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "l", "s": "シミ", "x": "ギリシアのアテネで民主政が確立したのも、無名の無産市民たちがペルシア戦争に従軍し、船をこぎ、戦い、死に、勝ったからだ。歴史を消し去るということは、その裏に隠された名もなき人々の営みさえ、無かったことにしてしまうということなんだよ。"},
     {"t": "d", "x": "ヌルは、ピナケスの巻物を、そっと棚に戻す。"},
     {"t": "l", "s": "ヌル", "x": "……分かった。もう、もう消さない。"},
-    {"t": "d", "x": "けれど、閲覧室の天井近くで、行き場をなくした白いページがもう一度集まり、大きな形をとる。【演出：大きく揺れ】"},
+    {"t": "d", "x": "けれど、閲覧室の天井近くで、行き場をなくした白いページがもう一度集まり、大きな形をとる。【演出：大きく揺れ】【紙嵐：130,50】"},
     {"t": "l", "s": "コンラッド", "x": "しぶといな。もうひと押しだ。"},
     {"t": "act", "a": "battle", "v": "P1-28"},
     {"t": "l", "s": "アレクサンドロス大王", "x": "（師のアリストテレスが注釈をつけてくれた『イリアス』は、遠征のあいだ、ずっと枕もとに置いていた。）"},
-    {"t": "d", "x": "嵐がやみ、白いページがもとの巻物に戻っていく。閲覧室の光が、静かに消える。"},
+    {"t": "d", "x": "嵐がやみ、白いページがもとの巻物に戻っていく。閲覧室の光が、静かに消える。【紙嵐：止む】"},
     {"t": "d", "x": "コンラッドの輪郭も、もとに戻っている。コンラッドは自分の手を何度か握ったり開いたりして、ふんと鼻を鳴らした。"},
     {"t": "d", "x": "机の上には、コンラッドのノートと、声の書かれた白いページの束。ヌルは、それを大切そうに胸に抱える。"},
     {"t": "l", "s": "ヌル", "x": "今まで、本当に、ごめんなさい。"},
@@ -10614,6 +10615,11 @@ const IMG={
      FX.flash()            画面が光る              【演出：閃光】
      FX.spotlight(要素)    キャラを強調する        【演出：強調】
      FX.pageTurn(次の処理) ページを捲って切り替え  【演出：頁めくり】
+   紙の嵐（STORM）…白い紙がキャラの奥と手前を逆向きの斜めに流れて、渦を巻いて見える
+     【紙嵐：120,40】  枚数120・速さ40％で吹かせる（途中で数字を変えた行を置けば、その行から強さが変わる）
+     【紙嵐：止む】    新しい紙を出さず、いま舞っている紙が流れ去って終わる
+     枚数は奥の層の目安（奥＝1.3倍・手前＝0.45倍・最前面＝0.06倍、最前面は最低2枚）。速さは0〜100％
+     吹き始めた時の背景でだけ見える（回想などで背景が変わると隠れ、もとの背景に戻ると再び見える）
    ===================================================================== */
 if(IMG_BASE)for(const k in IMG)if(!/^(data:|https?:)/.test(IMG[k]))IMG[k]=IMG_BASE+IMG[k];
 /* 表情差分は先に読み込んでおく（切り替え時のちらつき防止） */
@@ -10635,6 +10641,63 @@ const FX={
  whiteout(){const d=document.createElement('div');d.className='fx-white';document.body.appendChild(d);setTimeout(()=>d.remove(),1500)},
  dim(){const d=document.createElement('div');d.className='fx-dim';(document.querySelector('.vn')||document.body).appendChild(d);setTimeout(()=>d.remove(),1700)},
  run(name){({whiteout:()=>FX.whiteout(),dim:()=>FX.dim(),shake:()=>FX.shake(),shakeBig:()=>FX.shake(null,'big'),glow:()=>FX.glow(),flash:()=>FX.flash(),spotlight:()=>FX.spotlight(),pageTurn:()=>FX.pageTurn()})[name]?.()}
+};
+/* ---------- 紙の嵐：奥（小さい紙・右上へ）／立ち絵／手前（大きい紙・左上へ）／最前面（さらに大きい紙・ごく少数） ---------- */
+const STORM={
+ on:false,bg:null,n:0,pct:0,spd:0,tspd:0,ending:false,raf:0,L:null,W:0,H:0,U:1,DPR:1,last:0,
+ LAYERS:{b:{z:0,k:1.3,w:[11,10],sp:[195,145],a:.5,dir:1,vr:.12,vf:[.08,.1]},
+  f:{z:2,k:.45,w:[35,27],sp:[485,295],a:.95,dir:-1,vr:.12,vf:[.08,.1]},
+  x:{z:2,k:.06,min:2,w:[143,97],sp:[1070,390],a:.9,dir:-1,vr:.05,vf:[.035,.05],rare:1}},
+ parse(v){v=String(v).trim();if(/^(止む|やむ|止め|なし|off)$/i.test(v))return {stop:true};const m=v.split(/[,，、\s]+/).map(Number);if(!(m[0]>=0))return null;return {n:Math.min(400,m[0]),pct:Math.max(0,Math.min(100,m[1]>=0?m[1]:40))}},
+ mul(p){return .3+2.2*p/100},
+ cnt(g,n){return Math.max(g.min||0,Math.round(n*g.k))},
+ /* 場面を開き直したとき（続きから・バトル後）は、その行までの【紙嵐】をたどって状態を戻す */
+ restore(ev,upto){let st=null,bg=null,sbg=null;for(let k=0;k<upto&&k<ev.length;k++){const e=ev[k];if(e.t==='bg')bg=e.v;if(e.x&&e.x.includes('【紙嵐')){const t=tagsOf(e.x);if(t.storm){if(t.storm.stop)st=null;else{if(!st)sbg=bg;st=t.storm}}}}
+  STORM.kill();if(st){STORM.bg=sbg;STORM.apply(st,true)}},
+ apply(o,instant){if(!o)return;if(o.stop){STORM.stop();return}if(FX.reduce())return;
+  if(!STORM.on||STORM.ending){if(!STORM.on||!STORM.bg)STORM.bg=PL?PL.bg:null;STORM.on=true;STORM.ending=false}
+  STORM.n=o.n;STORM.pct=o.pct;STORM.tspd=STORM.mul(o.pct);if(instant||!STORM.spd)STORM.spd=STORM.tspd;
+  if(!STORM.mount())return;STORM.fill(instant);STORM.sync();if(!STORM.raf){STORM.last=0;STORM.raf=requestAnimationFrame(STORM.frame)}},
+ stop(){if(!STORM.on)return;STORM.ending=true},
+ kill(){STORM.on=false;STORM.ending=false;STORM.bg=null;STORM.spd=0;if(STORM.raf)cancelAnimationFrame(STORM.raf);STORM.raf=0;STORM.L=null;document.querySelectorAll('#story .storm').forEach(c=>c.remove())},
+ mount(){const st=$('#story');if(!st)return false;if(STORM.L&&STORM.L.b.cv.isConnected)return true;
+  st.querySelectorAll('.storm').forEach(c=>c.remove());STORM.L={};
+  const shade=st.querySelector('.vn-shade'),box=st.querySelector('#tb');
+  for(const k in STORM.LAYERS){const cv=document.createElement('canvas');cv.className='storm storm-'+k;cv.setAttribute('aria-hidden','true');
+   STORM.L[k]=Object.assign({cv,ctx:cv.getContext('2d'),ps:[]},STORM.LAYERS[k]);
+   if(k==='b')shade.after(cv);else st.insertBefore(cv,box)}
+  STORM.size();if(!STORM._rs){STORM._rs=1;addEventListener('resize',()=>{if(STORM.L)STORM.size()})}return true},
+ size(){const st=$('#story');if(!st||!STORM.L)return;const W=st.clientWidth,H=st.clientHeight;STORM.W=W;STORM.H=H;STORM.U=Math.min(H/768,W/1024);STORM.DPR=Math.min(devicePixelRatio||1,2);
+  for(const k in STORM.L){const c=STORM.L[k].cv;c.width=Math.round(W*STORM.DPR);c.height=Math.round(H*STORM.DPR)}},
+ R(a,b){return a+Math.random()*b},
+ mk(g,instant){const R=STORM.R,U=STORM.U;const p={w:R(g.w[0],g.w[1])*U,sp:R(g.sp[0],g.sp[1])*U,rot:R(0,6.28),vr:(Math.random()-.5)*g.vr,ph:R(0,6.28),vf:R(g.vf[0],g.vf[1]),wob:R(0,6.28)};
+  if(instant){p.x=R(-STORM.W*.2,STORM.W*1.4);p.y=R(-STORM.H*.2,STORM.H*1.4);if(g.rare)p.x+=STORM.W*1.2}else STORM.spawn(p,g,true);return p},
+ /* 吹き始めは画面の外から入ってくる（first：最初の一陣は早めに入るよう近くに置く） */
+ spawn(p,g,first){const R=STORM.R,W=STORM.W,H=STORM.H,m=p.w*1.2;
+  if(g.rare){p.x=W+m+R(0,W*(first?.6:1.5));p.y=R(H*.25,H*1.1);return}
+  const far=first?R(0,W*.5):0;
+  if(Math.random()<.5){p.x=g.dir>0?-m-far:W+m+far;p.y=R(0,H*1.2)}else{p.x=g.dir>0?R(-W*.3,W):R(0,W*1.3);p.y=H+m+(first?R(0,H*.5):0)}},
+ fill(instant){for(const k in STORM.L){const g=STORM.L[k],want=STORM.cnt(g,STORM.n);
+  g.ps.forEach(p=>{p.dead=false});
+  while(g.ps.length<want)g.ps.push(STORM.mk(g,instant));
+  g.ps.forEach((p,i)=>{if(i>=want)p.dead=true})}},
+ /* 背景が吹き始めのものでないあいだは隠す */
+ sync(){if(!STORM.L)return;const vis=!STORM.bg||!PL||PL.bg===STORM.bg;for(const k in STORM.L)STORM.L[k].cv.style.visibility=vis?'':'hidden'},
+ frame(t){if(!STORM.L||!STORM.L.b.cv.isConnected){STORM.raf=0;STORM.L=null;STORM.on=false;return}
+  const dt0=STORM.last?Math.min(.05,(t-STORM.last)/1000):0;STORM.last=t;
+  STORM.spd+=(STORM.tspd-STORM.spd)*Math.min(1,dt0*1.5);
+  const dt=dt0*STORM.spd,k60=dt*60,W=STORM.W,H=STORM.H,D=STORM.DPR;let alive=0;
+  for(const k in STORM.L){const g=STORM.L[k],c=g.ctx;c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,c.canvas.width,c.canvas.height);
+   for(const p of g.ps){if(p.gone)continue;
+    p.x+=g.dir*p.sp*.85*dt;p.y-=p.sp*.55*dt;p.wob+=.04*k60;p.y+=Math.sin(p.wob)*.8*STORM.U*k60;p.rot+=p.vr*k60;p.ph+=p.vf*k60;
+    const m=p.w*1.3;
+    if(p.y<-m||(g.dir<0&&p.x<-m)||(g.dir>0&&p.x>W+m)){if(STORM.ending||p.dead){p.gone=true;continue}STORM.spawn(p,g,false)}
+    alive++;
+    const sx=Math.cos(p.ph),h=p.w*1.35;c.setTransform(D,0,0,D,0,0);c.translate(p.x,p.y);c.rotate(p.rot);c.scale(sx,1);
+    c.globalAlpha=g.a;c.fillStyle=sx>0?'#f6f2e6':'#d8d1c0';c.fillRect(-p.w/2,-h/2,p.w,h)}
+   g.ps=g.ps.filter(p=>!p.gone)}
+  if(STORM.ending&&!alive){STORM.kill();return}
+  STORM.raf=requestAnimationFrame(STORM.frame)}
 };
 const FX_LIST=[['揺れ','shake','FX.shake()'],['大きく揺れ','shakeBig',"FX.shake(null,'big')"],['光る','glow','FX.glow(要素)'],['閃光','flash','FX.flash()'],['強調','spotlight','FX.spotlight(要素)'],['ページめくり','pageTurn','FX.pageTurn(次の処理)'],['白転','whiteout','FX.whiteout()'],['光が消える','dim','FX.dim()']];
 try{document.documentElement.classList.toggle('embedded',!CLOUD&&window.self!==window.top)}catch(e){document.documentElement.classList.add('embedded')}
@@ -11476,6 +11539,7 @@ function playChapter(ch){preloadCh(ch);const resume=S.prog&&S.prog.ch===ch?S.pro
   <div class="vn-tools">${ch===0?'<button id="skipP">序章をとばす</button>':''}${TOUCH?'':'<button id="fsS">全画面</button>'}<button id="quitS">中断する</button></div>
   <div class="vn-box" id="tb" aria-live="polite"><span class="vn-name" id="np" hidden></span><p class="vn-text" id="say"></p><span class="vn-next" id="nxt"></span></div>
  </div>`);
+ STORM.restore(PL.ev,resume);
  $('#story').addEventListener('click',e=>{if(e.target.closest('.vn-tools,.vn-choices'))return;advance()});
  $('#quitS').onclick=()=>{stopType();S.prog={ch:PL.ch,i:Math.max(0,PL.i-1)};saveNow();const toMap=S.pst&&S.pst.ch===ch;PL=null;FX.pageTurn(ch===0&&!S.prologue?Title:toMap?()=>StoryMap(partOf(ch)):Home)};
  {const fb=$('#fsS');if(fb)fb.onclick=toggleFS}
@@ -11494,11 +11558,11 @@ function step(){const ev=PL.ev;PL.pages=null;
  if(e.t==='jump'){PL.i=e.to;return step()}
  if(e.t==='bg'&&e.fade){const prev=PL.bg;PL.bg=e.v;const b=$('#vnbg');const u=bgOf(PL.ch,e.v);if(!b||!u||prev===e.v)return step();stopType();
    const wh=e.v==='背景_白い空間';const o=b.cloneNode(false);o.removeAttribute('id');o.classList.add('bgfade');o.classList.toggle('white',wh);o.style.backgroundImage=`url(${u})`;
-   const fin=()=>{if(o.dataset.done)return;o.dataset.done=1;PL&&(PL.fading=0);b.style.backgroundImage=`url(${u})`;b.classList.toggle('white',wh);castClear();o.remove();if(PL)step()};
+   const fin=()=>{if(o.dataset.done)return;o.dataset.done=1;PL&&(PL.fading=0);b.style.backgroundImage=`url(${u})`;b.classList.toggle('white',wh);castClear();STORM.sync();o.remove();if(PL)step()};
    const go=()=>{b.after(o);void o.offsetWidth;o.style.opacity=1;setTimeout(fin,1650)};o.onclick=ev=>{ev.stopPropagation();fin()};
    PL.fading=1;if(FX.reduce()){fin();return}if(e.fade==='white'){FX.whiteout();setTimeout(()=>{b.after(o);o.style.transition='none';o.style.opacity=1;setTimeout(fin,700)},520)}else go();return}
- if(e.t==='bg'){const prev=PL.bg;PL.bg=e.v;const b=$('#vnbg');const u=bgOf(PL.ch,e.v);if(b)b.classList.toggle('white',e.v==='背景_白い空間');if(b&&u&&prev!==e.v&&(e.cut||(e.v in BGL))){stopType();const swap=()=>{b.style.backgroundImage=`url(${u})`;castClear()},next=()=>{if(PL)step()};
-   if(!e.cut&&isLibBg(prev)&&!isLibBg(e.v))bookCut(BGL[e.v],swap,next);else sceneCut(e.cut?null:BGL[e.v],swap,next);return}if(b&&u)b.style.backgroundImage=`url(${u})`;return step()}
+ if(e.t==='bg'){const prev=PL.bg;PL.bg=e.v;const b=$('#vnbg');const u=bgOf(PL.ch,e.v);if(b)b.classList.toggle('white',e.v==='背景_白い空間');if(b&&u&&prev!==e.v&&(e.cut||(e.v in BGL))){stopType();const swap=()=>{b.style.backgroundImage=`url(${u})`;castClear();STORM.sync()},next=()=>{if(PL)step()};
+   if(!e.cut&&isLibBg(prev)&&!isLibBg(e.v))bookCut(BGL[e.v],swap,next);else sceneCut(e.cut?null:BGL[e.v],swap,next);return}if(b&&u)b.style.backgroundImage=`url(${u})`;STORM.sync();return step()}
  if(e.t==='choice'){showChoice(e);return}
  if(e.t==='act'){runAct(e);return}
  renderLine(e)}
@@ -11549,11 +11613,11 @@ function setFig(html,cls){const f=$('#fig');if(f.dataset.html===html)return;f.da
 const FX_NAME={'揺れ':'shake','大きく揺れ':'shakeBig','光る':'glow','閃光':'flash','強調':'spotlight','白転':'whiteout','光が消える':'dim'};
 const MEMO_SVG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><g transform="rotate(-4 150 110)"><rect x="40" y="30" width="220" height="160" fill="#f3ead6" stroke="#b8923f" stroke-width="3"/><text x="150" y="80" font-size="26" text-anchor="middle" fill="#3a2a1a" font-family="serif" font-weight="700">辞　令</text><text x="150" y="118" font-size="13" text-anchor="middle" fill="#3a2a1a" font-family="serif">本日付で史書庫司書に任ずる</text><text x="225" y="160" font-size="14" text-anchor="end" fill="#3a2a1a" font-family="serif">館長</text><path d="M232 20c22 18 30 50 22 86-14-22-24-54-22-86z" fill="#fafafa" stroke="#222" stroke-width="2"/><path d="M243 30c4 26 4 50 11 76" stroke="#111" stroke-width="2" fill="none"/><path d="M240 60c6 4 10 10 13 18" stroke="#111" stroke-width="4" fill="none"/></g></svg>');
 function ITEM_FB(n){if(n==='誤植ミニサイズ')return IMG['道具_誤植ミニサイズ']||IMG['誤植']||null;if(n==='館長のメモ')return MEMO_SVG;return null}
-function tagsOf(t){const r={fx:[],text:String(t)};r.text=r.text.replace(/【道具：([^】]*)】/g,(m,n)=>{n=n.trim();r.item=(n==='なし'||!n)?null:n;return ''}).replace(/【演出：([^】]*)】/g,(m,n)=>{if(FX_NAME[n.trim()])r.fx.push(FX_NAME[n.trim()]);return ''}).replace(/【表情：([^】]*)】/g,(m,n)=>{n=n.trim();r.ex=(n==='通常'||!n)?null:n;return ''}).trim();return r}
+function tagsOf(t){const r={fx:[],text:String(t)};r.text=r.text.replace(/【道具：([^】]*)】/g,(m,n)=>{n=n.trim();r.item=(n==='なし'||!n)?null:n;return ''}).replace(/【演出：([^】]*)】/g,(m,n)=>{if(FX_NAME[n.trim()])r.fx.push(FX_NAME[n.trim()]);return ''}).replace(/【表情：([^】]*)】/g,(m,n)=>{n=n.trim();r.ex=(n==='通常'||!n)?null:n;return ''}).replace(/【紙嵐：([^】]*)】/g,(m,n)=>{const o=STORM.parse(n);if(o)r.storm=o;return ''}).trim();return r}
 function setItem(n){const el=$('#item');if(!el)return;const src=n&&(IMG['道具_'+n]||ITEM_FB(n));if(PL)PL.item=n||null;
  if(!src){el.hidden=true;el.innerHTML='';el.dataset.n='';return}if(el.dataset.n===n)return;el.dataset.n=n;el.innerHTML=`<img src="${src}" alt="${esc(n)}">`;el.hidden=false}
 function renderLine(e){const np=$('#np'),say=$('#say');PL.ln++;{const tb=$('#tb');if(tb)tb.classList.toggle('sys',e.t==='sys')}
- say.className='vn-text';const tg=tagsOf(sp(e.x));let txt=tg.text;if(tg.item!==undefined)setItem(tg.item);
+ say.className='vn-text';const tg=tagsOf(sp(e.x));let txt=tg.text;if(tg.item!==undefined)setItem(tg.item);if(tg.storm)STORM.apply(tg.storm);
  let tgt=null; /* 光る・強調の対象 */
  let who=null; /* 表情を変える人 */
  if(e.t==='sys'){np.hidden=false;np.textContent='SYSTEM';np.className='vn-name sys';if(!PL.solo)castRender(null)}
