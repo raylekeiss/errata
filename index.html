@@ -11719,18 +11719,18 @@ function bookCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){swap();
  o.onclick=ev=>{ev.stopPropagation();if(!shown){ban();return}end()}}
 /* ---------- 景色が本のページになって、何枚もめくれていく場面転換（【演出：頁送り】） ----------
    いまの景色が1枚目のページになって左へめくれ、その下から本文の書かれたページが次々にめくれて、最後に新しい景色が出る */
-const FLIP_N=14; /* 景色のあとにめくれるページの枚数 */
+const FLIP_N=28; /* 景色のあとにめくれるページの枚数 */
 function flipCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){sceneCut(lb,swap,done);return}
  const bg=$('#vnbg');const old=bg?bg.style.backgroundImage:'';const G=[...(GLYPH_SRC[0]+GLYPH_SRC[3]+GLYPH_SRC[3]+GLYPH_SRC[4])];
  const txt=()=>{let t='';for(let i=0;i<340;i++)t+=G[Math.floor(Math.random()*G.length)];return esc(t)};
  const o=document.createElement('div');o.className='flipcut';o.id='scenecut';
  let html=`<div class="fp scene" style="z-index:${FLIP_N+2};--dl:0ms;--du:640ms"><div class="fp-img" style="background-image:${old.replace(/"/g,'&quot;')}"></div></div>`;
- for(let i=0;i<FLIP_N;i++){const dl=170+Math.round(i*62+i*i*1.2),du=500+Math.round(i*8);
+ for(let i=0;i<FLIP_N;i++){const dl=170+Math.round(i*45+i*i*.6),du=480+Math.round(i*5);
   html+=`<div class="fp" style="z-index:${FLIP_N-i};--dl:${dl}ms;--du:${du}ms"><p>${txt()}</p></div>`}
  o.innerHTML=html;st.appendChild(o);
  let fin=false,shown=false,t1,t2,t3;
  const sw=()=>{swap();const y=$('#say'),n=$('#nxt'),p=$('#np');if(y)y.textContent='';if(n)n.classList.remove('on');if(p)p.hidden=true};t1=setTimeout(sw,60);
- const total=170+Math.round((FLIP_N-1)*62+(FLIP_N-1)**2*1.2)+500+(FLIP_N-1)*8;
+ const total=170+Math.round((FLIP_N-1)*45+(FLIP_N-1)**2*.6)+480+(FLIP_N-1)*5;
  const ban=()=>{if(shown)return;shown=true;o.querySelectorAll('.fp').forEach(x=>x.remove());
   if(lb){const b=document.createElement('div');b.className='fc-ban';b.innerHTML=`<div class="sc-ban"><span class="sc-a">${esc(lb[0])}</span><span class="sc-b">${esc(lb[1])}</span></div>`;o.appendChild(b)}};
  const end=()=>{if(fin)return;fin=true;[t1,t2,t3].forEach(clearTimeout);sw();ban();o.classList.add('out');setTimeout(()=>{o.remove();done()},320)};
