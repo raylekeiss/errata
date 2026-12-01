@@ -11720,14 +11720,15 @@ function bookCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){swap();
  o.onclick=ev=>{ev.stopPropagation();if(!shown){ban();return}end()}}
 /* ---------- 本のページがぱらぱらとめくれていく場面転換（【演出：頁送り】） ----------
    いまの景色が左へすべって紙面に切り替わり、ページの端（反った紙の縁）が右から左へ斜めに次々と流れる。
-   最後に紙面が左へすべって、新しい景色が出る。ページの端・景色・紙面のふちは、どれも時計の1時と7時を結ぶ線の傾き */
+   最後に紙面が左へすべって、新しい景色が出る。ページの端・景色・紙面のふちは、どれも同じ傾き（FLIP_DEG） */
 const FLIP_EDGES=60;   /* 流れるページの端の本数 */
 const FLIP_MS=1500;    /* ページの端が流れる時間（ミリ秒） */
+const FLIP_DEG=10;     /* ページの端・ふちの傾き（縦から何度か。上が右に倒れる。30で時計の1時と7時を結ぶ線） */
 function flipCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){sceneCut(lb,swap,done);return}
  const bg=$('#vnbg');const old=bg?bg.style.backgroundImage:'';
  const o=document.createElement('div');o.className='flipcut';o.id='scenecut';
  const W=st.clientWidth,H=st.clientHeight,U=Math.min(H/768,W/1024),D=Math.min(devicePixelRatio||1,2);
- const S=Math.round(H*Math.tan(Math.PI/6)),R=Math.max(2,Math.round(4*U)),SW=W+2*S; /* 1時〜7時の傾き（縦から30度）・ふちの太さ・斜めにした紙の幅 */
+ const S=Math.round(H*Math.tan(FLIP_DEG*Math.PI/180)),R=Math.max(2,Math.round(4*U)),SW=W+2*S; /* 傾き（縦からFLIP_DEG度）・ふちの太さ・斜めにした紙の幅 */
  const poly=r=>`polygon(${-r}px ${H}px,${S-r}px 0,${SW+r}px 0,${W+S+r}px ${H}px)`;
  const box=`left:${-S}px;width:${SW}px;--in:${Math.round(W*.25)}px;--out:${-(SW+R+10)}px`;
  const page=inner=>`<div class="fc-rim" style="clip-path:${poly(R)}"></div><div class="fc-body" style="clip-path:${poly(0)}">${inner}</div>`;
