@@ -3031,6 +3031,21 @@ html:not(.lx-on) .vn-choices{background:rgba(42,35,64,.3)}
 html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.94);border-radius:12px;box-shadow:inset 0 0 0 2px rgba(201,164,92,.8),0 8px 20px rgba(42,35,64,.3)}
 
 /* ===== THEME-SKY END ===== */
+#story .flipcut{position:absolute;inset:0;z-index:40;overflow:hidden;perspective:calc(2200*var(--u));perspective-origin:30% 50%;pointer-events:auto}
+#story .flipcut .fp{position:absolute;inset:0;transform-origin:0 50%;background:#ece3cf;overflow:hidden;box-shadow:inset calc(10*var(--u)) 0 calc(24*var(--u)) rgba(60,40,20,.22),inset calc(-2*var(--u)) 0 0 rgba(120,95,60,.35);
+ animation:fcturn var(--du) var(--dl) cubic-bezier(.45,.05,.55,.95) both;will-change:transform}
+#story .flipcut .fp::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.0),rgba(20,12,4,.45));opacity:0;animation:fcshade var(--du) var(--dl) ease-in both}
+#story .flipcut .fp p{margin:0;position:absolute;inset:9% 11% 10% 13%;overflow:hidden;font-family:var(--serif),"Noto Sans",sans-serif;font-size:max(11px,calc(17*var(--u)));line-height:1.95;letter-spacing:.12em;color:rgba(58,42,26,.42);word-break:break-all}
+#story .flipcut .fp.scene{background:#070c1f}
+#story .flipcut .fp-img{position:absolute;inset:-12px;background:#0b1230 center/cover no-repeat;filter:blur(3px) brightness(.62) saturate(.9)}
+#story .flipcut .fp.scene{animation-timing-function:cubic-bezier(.6,0,.6,1)}
+@keyframes fcturn{0%{transform:rotateY(0)}100%{transform:rotateY(-118deg);visibility:hidden}}
+@keyframes fcshade{0%{opacity:0}100%{opacity:1}}
+#story .flipcut .fc-ban{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(5,7,15,.35);animation:scin .3s ease-out both}
+#story .flipcut .fc-ban .sc-ban{display:flex;flex-direction:column;align-items:center;gap:calc(10*var(--u));padding:calc(18*var(--u)) calc(70*var(--u));background:linear-gradient(90deg,transparent,rgba(8,6,14,.7) 20%,rgba(8,6,14,.7) 80%,transparent);border-top:1px solid #c9a24a;border-bottom:1px solid #c9a24a;animation:scban .9s ease-out both}
+#story .flipcut .sc-a{font-family:var(--sans);font-size:max(12px,calc(17*var(--u)));letter-spacing:.5em;color:#c9a24a}
+#story .flipcut .sc-b{font-family:var(--serif);font-size:max(20px,calc(36*var(--u)));letter-spacing:.16em;color:#f3ead6}
+#story .flipcut.out{opacity:0;transition:opacity .32s ease-in}
 #story .storm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#story .storm-b{z-index:0}#story .storm-f,#story .storm-x{z-index:2}
 </style>
 </head>
@@ -8303,7 +8318,7 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "l", "s": "シミ", "x": "世界初、っていう言葉が好きなんだろうね。"},
     {"t": "l", "s": "主人公", "x": "これって、このコンラッド博士って人が誤植の犯人なんでしょうか。"},
     {"t": "l", "s": "シミ", "x": "うーん、決めつけはよくないけど、まあ、まず間違いないだろうね。"},
-    {"t": "d", "x": "紙魚が道ばたの黒い虫をまとめてつまみ上げると、景色がページをめくるように流れ、時代が先へ進んでいく。", "fx": "shake"},
+    {"t": "d", "x": "紙魚が道ばたの黒い虫をまとめてつまみ上げると、景色がページをめくるように流れ、時代が先へ進んでいく。【演出：頁送り】", "fx": "shake"},
     {"t": "bg", "v": "背景_バビロン"},
     {"t": "d", "x": "高い城壁に囲まれた都。広場の真ん中に、人の背丈を超える黒い石碑が立っている。その石碑が、ひときわ強く光っている。", "fx": "flash"},
     {"t": "d", "x": "石碑の一番下に、新しい条文が刻まれている。「第283条　コンラッド博士の学説を否定した者は、溺死刑に処す」"},
@@ -8396,7 +8411,7 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "act", "a": "battle", "v": "P1-04"},
     {"t": "l", "s": "シミ", "x": "フェニキア文字は、もともとフェニキアの商人たちが商売の帳簿をつけるために使っていた文字なんだ。子音しかなかったから、ギリシア人が母音を書き足して使うようになったんだよ。"},
     {"t": "act", "a": "quiz", "v": ["ORI-Q04-001", "ORI-Q04-004", "ORI-Q04-006", "ORI-Q04-008", "ORI-Q04-015"]},
-    {"t": "d", "x": "コンラッドの足あとを追って港を走りぬけると、景色がページをめくるように流れていく。"},
+    {"t": "d", "x": "コンラッドの足あとを追って港を走りぬけると、景色がページをめくるように流れていく。【演出：頁送り】"},
     {"t": "bg", "v": "背景_ニネヴェ"},
     {"t": "d", "x": "ここはアッシリアの都ニネヴェ。王宮の一室に、粘土板の目録がずらりと並ぶ巨大な書庫がある。その一角が、まぶしく光っている。", "fx": "flash"},
     {"t": "d", "x": "目録の粘土板の間に、場違いな革装の本が何冊も差し込まれている。背表紙には「著：コンラッド」と書かれている。"},
@@ -8467,7 +8482,7 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "l", "s": "シミ", "x": "本は、読む人によって「意味」も「価値」も180度変わるものだからね。【改行】もし俺たちではなく、当時の人がこの本を読んだら、もっと活気ある街になっているんだろうね。【改行】……ここは、誤植で消えたわけじゃない。……光ってたのは、この先みたいだ。"},
     {"t": "l", "s": "シミ", "x": "ああそうだ。せっかくだから、インダス文明とアーリヤ人のことも、クイズでおさらいしておこうか。"},
     {"t": "act", "a": "quiz", "v": ["IND-Q01-001", "IND-Q01-002", "IND-Q01-003", "IND-Q01-004", "IND-Q01-006"]},
-    {"t": "d", "x": "前に進んでいくと、景色が本のページをめくるように流れ、時代が先へ進んでいく。"},
+    {"t": "d", "x": "前に進んでいくと、景色が本のページをめくるように流れ、時代が先へ進んでいく。【演出：頁送り】"},
     {"t": "bg", "v": "背景_ガンジス"},
     {"t": "d", "x": "次に現れたのは、目の前を横切るようにゆったりと流れる大河だ。川岸の石段が水際まで続き、さっきとは違い、沐浴する人々の姿が見える。川沿いには、城壁に囲まれた町がいくつも並んでいる。"},
     {"t": "l", "s": "シミ", "x": "ここはガンジス川の流域だよ。前6世紀ごろ、このあたりの都市国家で、新しい教えがいくつも生まれたんだ。"},
@@ -8609,7 +8624,7 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "d", "x": "学舎の木簡に残っていた名前が、三人の目の前で、ひとつ、またひとつと白く抜けていく。【演出：光る】"},
     {"t": "l", "s": "シミ", "x": "このペースで誤植が増えているのなら、犯人は、すぐ近くにいると思うよ。"},
     {"t": "l", "s": "コンラッド", "x": "この先は秦だ。急ぐぞ。"},
-    {"t": "d", "x": "景色が本のページをめくるように流れ、時代が先へ進んでいく。"},
+    {"t": "d", "x": "景色が本のページをめくるように流れ、時代が先へ進んでいく。【演出：頁送り】"},
     {"t": "bg", "v": "背景_長城"},
     {"t": "d", "x": "山の稜線に沿って、どこまでも背の高い城壁が続いている。乾いた風が吹きつける。城壁の石が、ゆっくりと明滅している。【演出：光る】"},
     {"t": "d", "x": "城壁に刻まれた文字。「（　　）が築かせた長城は、北方の匈奴を防いだ。設計者（　　）」"},
@@ -8716,7 +8731,7 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "d", "x": "宮廷の奥から、また別のにじむ光がもれている。【演出：光る】"},
     {"t": "l", "s": "シミ", "x": "今度は、もっと西のほうだね。"},
     {"t": "act", "a": "quiz", "v": ["CHN-Q04-002", "CHN-Q04-005", "CHN-Q04-009", "CHN-Q04-014", "CHN-Q04-012"]},
-    {"t": "d", "x": "景色がページをめくるように流れ、乾いた風が吹きこんでくる。"},
+    {"t": "d", "x": "景色がページをめくるように流れ、乾いた風が吹きこんでくる。【演出：頁送り】"},
     {"t": "bg", "v": "背景_西域"},
     {"t": "d", "x": "砂漠の中に、ぽつんと緑が広がるオアシスの町。日干しれんがの城壁の外に、ラクダの隊商がつながったまま歩いていく。"},
     {"t": "l", "s": "シミ", "x": "ここは、西域のオアシス都市だよ。敦煌のさらに西、亀茲（クチャ）のような町だね。前漢の武帝が河西回廊に敦煌などの四郡を置いて、西への影響力を強めて以降、様々な使者や商人が、ここを通って西へと向かったんだ。"},
@@ -8847,7 +8862,7 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "l", "s": "ソロン", "x": "（オリンピアで勝ったアテネ市民には、500ドラクマの褒美を出すことにした。ずいぶん気前がいいと言われたものだ。）"},
     {"t": "l", "s": "シミ", "x": "ギリシア人はポリスごとにばらばらだったけど、オリンピアの祭典や神々への信仰で、同じ「ヘレネス」だっていう意識を持っていたんだ。"},
     {"t": "act", "a": "quiz", "v": ["GRM-Q01-001", "GRM-Q01-003", "GRM-Q01-007", "GRM-Q01-009", "GRM-Q01-015"]},
-    {"t": "d", "x": "景色がページをめくるように流れ、にぎやかな人の声が近づいてくる。"},
+    {"t": "d", "x": "景色がページをめくるように流れ、にぎやかな人の声が近づいてくる。【演出：頁送り】"},
     {"t": "bg", "v": "背景_アテネ"},
     {"t": "d", "x": "柱廊に囲まれた広場。見上げると、丘の上にパルテノン神殿が白く輝いている。"},
     {"t": "l", "s": "シミ", "x": "アテネのアゴラ。政治の話も商売も、みんなここでしたんだよ。"},
@@ -8900,7 +8915,7 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
     {"t": "l", "s": "主人公", "x": "美しい時代ですね。"},
     {"t": "l", "s": "シミ", "x": "うん、でも平和は続かなかった。ペリクレスがパルテノン神殿の建設にデロス同盟の軍資金を流用したこともあって、アテネは他ポリスの支持を失ってね。やがてスパルタとアテネが対立する「ペロポネソス戦争」という内乱が起こり、アレクサンドロス大王の時代までギリシアはバラバラになってしまうんだ。"},
     {"t": "act", "a": "quiz", "v": ["GRM-Q03-013", "GRM-Q03-012", "GRM-Q05-014", "GRM-Q05-015", "GRM-Q05-017"]},
-    {"t": "d", "x": "景色が流れ、海の向こうへ、時代が先へ進んでいく。"},
+    {"t": "d", "x": "景色が流れ、海の向こうへ、時代が先へ進んでいく。【演出：頁送り】"},
     {"t": "bg", "v": "背景_ムセイオン"},
     {"t": "d", "x": "巨大な円形の閲覧室。天井まで届く棚に、巻物がぎっしりと収められている。アレクサンドリアのムセイオンだ。"},
     {"t": "d", "x": "棚という棚に詰め込まれたあらゆる巻物が、にじむように光っている。光の中心には、ヌルがいる。手には、仰々しく、細長い巻物の束を持っている。【演出：光る】"},
@@ -10615,6 +10630,7 @@ const IMG={
      FX.flash()            画面が光る              【演出：閃光】
      FX.spotlight(要素)    キャラを強調する        【演出：強調】
      FX.pageTurn(次の処理) ページを捲って切り替え  【演出：頁めくり】
+   【演出：頁送り】…この行の次の背景の切り替えを、景色が本のページになって何枚もめくれていく場面転換にする（flipCut）
    紙の嵐（STORM）…白い紙がキャラの奥と手前を逆向きの斜めに流れて、渦を巻いて見える
      【紙嵐：120,40】  枚数120・速さ40％で吹かせる（途中で数字を変えた行を置けば、その行から強さが変わる）
      【紙嵐：止む】    新しい紙を出さず、いま舞っている紙が流れ去って終わる
@@ -11562,7 +11578,7 @@ function step(){const ev=PL.ev;PL.pages=null;
    const go=()=>{b.after(o);void o.offsetWidth;o.style.opacity=1;setTimeout(fin,1650)};o.onclick=ev=>{ev.stopPropagation();fin()};
    PL.fading=1;if(FX.reduce()){fin();return}if(e.fade==='white'){FX.whiteout();setTimeout(()=>{b.after(o);o.style.transition='none';o.style.opacity=1;setTimeout(fin,700)},520)}else go();return}
  if(e.t==='bg'){const prev=PL.bg;PL.bg=e.v;const b=$('#vnbg');const u=bgOf(PL.ch,e.v);if(b)b.classList.toggle('white',e.v==='背景_白い空間');if(b&&u&&prev!==e.v&&(e.cut||(e.v in BGL))){stopType();const swap=()=>{b.style.backgroundImage=`url(${u})`;castClear();STORM.sync()},next=()=>{if(PL)step()};
-   if(!e.cut&&isLibBg(prev)&&!isLibBg(e.v))bookCut(BGL[e.v],swap,next);else sceneCut(e.cut?null:BGL[e.v],swap,next);return}if(b&&u)b.style.backgroundImage=`url(${u})`;STORM.sync();return step()}
+   if(PL.flipNext){PL.flipNext=false;flipCut(e.cut?null:BGL[e.v],swap,next)}else if(!e.cut&&isLibBg(prev)&&!isLibBg(e.v))bookCut(BGL[e.v],swap,next);else sceneCut(e.cut?null:BGL[e.v],swap,next);return}if(b&&u)b.style.backgroundImage=`url(${u})`;STORM.sync();return step()}
  if(e.t==='choice'){showChoice(e);return}
  if(e.t==='act'){runAct(e);return}
  renderLine(e)}
@@ -11613,11 +11629,11 @@ function setFig(html,cls){const f=$('#fig');if(f.dataset.html===html)return;f.da
 const FX_NAME={'揺れ':'shake','大きく揺れ':'shakeBig','光る':'glow','閃光':'flash','強調':'spotlight','白転':'whiteout','光が消える':'dim'};
 const MEMO_SVG='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><g transform="rotate(-4 150 110)"><rect x="40" y="30" width="220" height="160" fill="#f3ead6" stroke="#b8923f" stroke-width="3"/><text x="150" y="80" font-size="26" text-anchor="middle" fill="#3a2a1a" font-family="serif" font-weight="700">辞　令</text><text x="150" y="118" font-size="13" text-anchor="middle" fill="#3a2a1a" font-family="serif">本日付で史書庫司書に任ずる</text><text x="225" y="160" font-size="14" text-anchor="end" fill="#3a2a1a" font-family="serif">館長</text><path d="M232 20c22 18 30 50 22 86-14-22-24-54-22-86z" fill="#fafafa" stroke="#222" stroke-width="2"/><path d="M243 30c4 26 4 50 11 76" stroke="#111" stroke-width="2" fill="none"/><path d="M240 60c6 4 10 10 13 18" stroke="#111" stroke-width="4" fill="none"/></g></svg>');
 function ITEM_FB(n){if(n==='誤植ミニサイズ')return IMG['道具_誤植ミニサイズ']||IMG['誤植']||null;if(n==='館長のメモ')return MEMO_SVG;return null}
-function tagsOf(t){const r={fx:[],text:String(t)};r.text=r.text.replace(/【道具：([^】]*)】/g,(m,n)=>{n=n.trim();r.item=(n==='なし'||!n)?null:n;return ''}).replace(/【演出：([^】]*)】/g,(m,n)=>{if(FX_NAME[n.trim()])r.fx.push(FX_NAME[n.trim()]);return ''}).replace(/【表情：([^】]*)】/g,(m,n)=>{n=n.trim();r.ex=(n==='通常'||!n)?null:n;return ''}).replace(/【紙嵐：([^】]*)】/g,(m,n)=>{const o=STORM.parse(n);if(o)r.storm=o;return ''}).trim();return r}
+function tagsOf(t){const r={fx:[],text:String(t)};r.text=r.text.replace(/【演出：(頁送り|ページ送り)】/g,()=>{r.flip=true;return ''}).replace(/【道具：([^】]*)】/g,(m,n)=>{n=n.trim();r.item=(n==='なし'||!n)?null:n;return ''}).replace(/【演出：([^】]*)】/g,(m,n)=>{if(FX_NAME[n.trim()])r.fx.push(FX_NAME[n.trim()]);return ''}).replace(/【表情：([^】]*)】/g,(m,n)=>{n=n.trim();r.ex=(n==='通常'||!n)?null:n;return ''}).replace(/【紙嵐：([^】]*)】/g,(m,n)=>{const o=STORM.parse(n);if(o)r.storm=o;return ''}).trim();return r}
 function setItem(n){const el=$('#item');if(!el)return;const src=n&&(IMG['道具_'+n]||ITEM_FB(n));if(PL)PL.item=n||null;
  if(!src){el.hidden=true;el.innerHTML='';el.dataset.n='';return}if(el.dataset.n===n)return;el.dataset.n=n;el.innerHTML=`<img src="${src}" alt="${esc(n)}">`;el.hidden=false}
 function renderLine(e){const np=$('#np'),say=$('#say');PL.ln++;{const tb=$('#tb');if(tb)tb.classList.toggle('sys',e.t==='sys')}
- say.className='vn-text';const tg=tagsOf(sp(e.x));let txt=tg.text;if(tg.item!==undefined)setItem(tg.item);if(tg.storm)STORM.apply(tg.storm);
+ say.className='vn-text';const tg=tagsOf(sp(e.x));let txt=tg.text;if(tg.item!==undefined)setItem(tg.item);if(tg.storm)STORM.apply(tg.storm);PL.flipNext=!!tg.flip;
  let tgt=null; /* 光る・強調の対象 */
  let who=null; /* 表情を変える人 */
  if(e.t==='sys'){np.hidden=false;np.textContent='SYSTEM';np.className='vn-name sys';if(!PL.solo)castRender(null)}
@@ -11701,6 +11717,25 @@ function bookCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){swap();
  const end=()=>{if(fin)return;fin=true;clearTimeout(t1);clearTimeout(t2);ban();o.classList.add('out');setTimeout(()=>{o.remove();done()},320)};
  const t1=setTimeout(ban,2150),t2=setTimeout(end,lb?3500:2500);
  o.onclick=ev=>{ev.stopPropagation();if(!shown){ban();return}end()}}
+/* ---------- 景色が本のページになって、何枚もめくれていく場面転換（【演出：頁送り】） ----------
+   いまの景色が1枚目のページになって左へめくれ、その下から本文の書かれたページが次々にめくれて、最後に新しい景色が出る */
+const FLIP_N=14; /* 景色のあとにめくれるページの枚数 */
+function flipCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){sceneCut(lb,swap,done);return}
+ const bg=$('#vnbg');const old=bg?bg.style.backgroundImage:'';const G=[...(GLYPH_SRC[0]+GLYPH_SRC[3]+GLYPH_SRC[3]+GLYPH_SRC[4])];
+ const txt=()=>{let t='';for(let i=0;i<340;i++)t+=G[Math.floor(Math.random()*G.length)];return esc(t)};
+ const o=document.createElement('div');o.className='flipcut';o.id='scenecut';
+ let html=`<div class="fp scene" style="z-index:${FLIP_N+2};--dl:0ms;--du:640ms"><div class="fp-img" style="background-image:${old.replace(/"/g,'&quot;')}"></div></div>`;
+ for(let i=0;i<FLIP_N;i++){const dl=170+Math.round(i*62+i*i*1.2),du=500+Math.round(i*8);
+  html+=`<div class="fp" style="z-index:${FLIP_N-i};--dl:${dl}ms;--du:${du}ms"><p>${txt()}</p></div>`}
+ o.innerHTML=html;st.appendChild(o);
+ let fin=false,shown=false,t1,t2,t3;
+ const sw=()=>{swap();const y=$('#say'),n=$('#nxt'),p=$('#np');if(y)y.textContent='';if(n)n.classList.remove('on');if(p)p.hidden=true};t1=setTimeout(sw,60);
+ const total=170+Math.round((FLIP_N-1)*62+(FLIP_N-1)**2*1.2)+500+(FLIP_N-1)*8;
+ const ban=()=>{if(shown)return;shown=true;o.querySelectorAll('.fp').forEach(x=>x.remove());
+  if(lb){const b=document.createElement('div');b.className='fc-ban';b.innerHTML=`<div class="sc-ban"><span class="sc-a">${esc(lb[0])}</span><span class="sc-b">${esc(lb[1])}</span></div>`;o.appendChild(b)}};
+ const end=()=>{if(fin)return;fin=true;[t1,t2,t3].forEach(clearTimeout);sw();ban();o.classList.add('out');setTimeout(()=>{o.remove();done()},320)};
+ t2=setTimeout(ban,total-80);t3=setTimeout(end,total+(lb?1300:150));
+ o.onclick=ev=>{ev.stopPropagation();end()}}
 /* ---------- 背景がぼろぼろと崩れてバトルへ ---------- */
 const BG_SIZE={};
 function crumbleCut(done){const st=$('#story'),bg=$('#vnbg');if(!st||!bg||FX.reduce()){done();return}
