@@ -2501,6 +2501,10 @@ button.coin.gcoin span{color:#7a2a1e}
 .pg-lv{display:flex;flex-direction:column;gap:4px}
 .pg-lv span b{font-family:var(--serif);font-size:1.6em;margin-left:2px}
 .pg-pow{margin:8px 0 0;font-size:14px}
+.pg-d.pg-up .pg-card,.pg-d.pg-up .pg-lv{animation:pg-up .9s ease-out}
+.pg-d.pg-up #pgLvN{animation:pg-upn .9s ease-out}
+@keyframes pg-up{0%{filter:none}25%{filter:drop-shadow(0 0 10px rgba(255,214,120,.9)) brightness(1.08)}100%{filter:none}}
+@keyframes pg-upn{0%{color:inherit}25%{color:#c8902a;text-shadow:0 0 8px rgba(255,214,120,.9)}100%{color:inherit;text-shadow:none}}
 .pg-pow b{font-family:var(--serif);font-size:1.4em;margin:0 4px}
 .pg-pow small{color:#6c6250;font-size:12px}
 .pg-sw{margin-top:12px;border-top:1px solid rgba(150,110,50,.35);padding-top:10px}
@@ -2979,7 +2983,7 @@ html:not(.lx-on) .card .plv{background:rgba(40,32,60,.82);color:#eddcc0}
 html:not(.lx-on) .pg-f{color:#362d4d}
 html:not(.lx-on) .pg-pow small{color:#554b71}
 html:not(.lx-on) .pg-seg button{color:#261f39}
-html:not(.lx-on) .pg-seg button.on{background:#3a3053}
+html:not(.lx-on) .pg-seg button.on{color:#fff;background:#3a3053}
 html:not(.lx-on) .pg-it{background:rgba(252,248,243,.75);color:#221e2c}
 html:not(.lx-on) .pg-it.same{background:#f8f2e8}
 html:not(.lx-on) .pg-in small{color:#554b71}
@@ -11902,16 +11906,33 @@ let PG_N=1;
 function pgDetail(n,back){const c=CARD[n];if(!c||!lv(n))return;const o=pgOf(n);const inP=(S.party||[]).includes(n);const e=eraOfCard(n);
  const keys=[];for(const s of SWEETS)for(const k of [e,...[0,1,2].filter(x=>x!==e)])keys.push(s.t+k);
  modal(`<div class="pg-d"><div class="pg-card">${cardHTML(n,{plv:1})}</div><div class="pg-info"><h3>${esc(n)}</h3><p class="pg-f">${esc(c.f||'')}</p>
-   <div class="pg-lv"><span>Lv<b>${o.lv}</b><small>／${PG_MAX}</small></span><div class="pg-bar"><i style="width:${o.max?100:Math.round(100*o.cur/o.need)}%"></i></div><small>${o.max?'最大レベル':`次のレベルまで あと${o.need-o.cur}`}</small></div>
-   <p class="pg-pow">校正の力 <b>${pgPow(n)}</b><small>★${c.r}・${lv(n)-1}凸・${ERAS[e].k}の頁</small></p></div></div>
+   <div class="pg-lv"><span>Lv<b id="pgLvN">${o.lv}</b><small>／${PG_MAX}</small></span><div class="pg-bar"><i id="pgBarI" style="width:${o.max?100:Math.round(100*o.cur/o.need)}%"></i></div><small id="pgNext">${o.max?'最大レベル':`次のレベルまで あと${o.need-o.cur}`}</small></div>
+   <p class="pg-pow">校正の力 <b id="pgPowN">${pgPow(n)}</b><small>★${c.r}・${lv(n)-1}凸・${ERAS[e].k}の頁</small></p></div></div>
   ${o.max?'<p class="pg-maxed">最大レベルです。</p>':`<div class="pg-sw"><div class="pg-swh"><b>お菓子を使う</b><span class="pg-seg">${[1,5,10].map(k=>`<button data-pgn="${k}" class="${PG_N===k?'on':''}">${k}個ずつ</button>`).join('')}</span></div>
-   <div class="pg-sws">${keys.map(k=>{const s=swOf(k),cnt=swN(k),same=s.e===e;return `<button class="pg-it${cnt?'':' none'}${same?' same':''}" data-sw="${k}"${cnt?'':' disabled'}>${swIcon(k)}<span class="pg-in">${SW_COL[s.e].n}の${s.n}<small>×${cnt}</small></span><span class="pg-xp">＋${pgSwExp(n,k)}${same?'<em>×3</em>':''}</span></button>`}).join('')}</div>
+   <div class="pg-sws">${keys.map(k=>{const s=swOf(k),cnt=swN(k),same=s.e===e;return `<button class="pg-it${cnt?'':' none'}${same?' same':''}" data-sw="${k}"${cnt?'':' disabled'}>${swIcon(k)}<span class="pg-in">${SW_COL[s.e].n}の${s.n}<small class="pg-cnt">×${cnt}</small></span><span class="pg-xp">＋${pgSwExp(n,k)}${same?'<em>×3</em>':''}</span></button>`}).join('')}</div>
    ${keys.some(k=>swN(k))?'':'<p class="pg-none">お菓子を持っていません。ホームの「ショップ」でGと交換できます。</p>'}</div>`}
   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn ${inP?'light':'red'}" id="pgParty">${inP?'編成から外す':'編成に入れる'}</button><button class="btn light" data-close>閉じる</button></div>`,back||(()=>Party()));
  document.querySelectorAll('#modal [data-pgn]').forEach(b=>b.onclick=()=>{PG_N=+b.dataset.pgn;pgDetail(n,back)});
- document.querySelectorAll('#modal [data-sw]').forEach(b=>b.onclick=()=>{const L0=pgLv(n);const u=pgFeed(n,b.dataset.sw,PG_N);if(!u){toast(pgOf(n).max?'最大レベルです':'そのお菓子を持っていません');return}
-  save();const L1=pgLv(n);toast(L1>L0?`${n}　Lv${L0} → Lv${L1}！`:`${swName(b.dataset.sw)}を${u}個使った`);pgDetail(n,back)});
+ document.querySelectorAll('#modal [data-sw]').forEach(b=>b.onclick=()=>{const o0=pgOf(n);const u=pgFeed(n,b.dataset.sw,PG_N);if(!u){toast(o0.max?'最大レベルです':'そのお菓子を持っていません');return}
+  save();const o1=pgOf(n);
+  /* 画面を作り直さず、その場で数を更新して経験値の棒を伸ばす */
+  document.querySelectorAll('#modal [data-sw]').forEach(x=>{const c=swN(x.dataset.sw);const t=x.querySelector('.pg-cnt');if(t)t.textContent='×'+c;x.disabled=!c;x.classList.toggle('none',!c)});
+  pgGrow(n,o0,o1,()=>{if(o1.max)pgDetail(n,back)})});
  $('#pgParty').onclick=()=>{S.party=S.party||[];if(inP)S.party=S.party.filter(x=>x!==n);else{if(partyList().length>=PARTY_N){toast(`編成は${PARTY_N}枚までです。先に外す頁を選んでください`);return}S.party=partyList().concat([n])}save();closeModal()}}
+
+/* 経験値の棒を o0 から o1 までのばす。レベルが上がるたびに棒が満タン→0にもどり、まわりがうっすら光る */
+let PG_ANIM=0;
+function pgGrow(n,o0,o1,done){const bar=$('#pgBarI'),lvN=$('#pgLvN'),nx=$('#pgNext'),pw=$('#pgPowN');if(!bar)return;const tok=++PG_ANIM;
+ const pct=o=>o.max?100:100*o.cur/o.need;
+ const segs=[];for(let L=o0.lv;L<o1.lv;L++)segs.push({to:100,lv:L+1});segs.push({to:pct(o1),lv:o1.lv,last:true});
+ const per=Math.max(70,Math.min(450,1200/segs.length));
+ const finish=()=>{if(tok!==PG_ANIM)return;bar.style.transition='none';bar.style.width=pct(o1)+'%';lvN.textContent=o1.lv;nx.textContent=o1.max?'最大レベル':`次のレベルまで あと${o1.need-o1.cur}`;pw.textContent=pgPow(n);const cd=$('#modal .pg-card');if(cd&&o1.lv>o0.lv)cd.innerHTML=cardHTML(n,{plv:1});done&&done()};
+ const step=i=>{if(tok!==PG_ANIM)return;const g=segs[i];if(!g){finish();return}
+  bar.style.transition=`width ${per}ms cubic-bezier(.3,.6,.4,1)`;bar.style.width=g.to+'%';
+  setTimeout(()=>{if(tok!==PG_ANIM)return;if(g.last){finish();return}
+   lvN.textContent=g.lv;pw.textContent=pgPow(n);const box=$('#modal .pg-d');if(box){box.classList.remove('pg-up');void box.offsetWidth;box.classList.add('pg-up')}
+   bar.style.transition='none';bar.style.width='0%';void bar.offsetWidth;step(i+1)},per+30)};
+ step(0)}
 
 /* =====================================================================
    校正バトル（旧：見抜きバトル。ストーリーの誤植とのバトル）
