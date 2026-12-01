@@ -11721,8 +11721,8 @@ function bookCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){swap();
 /* ---------- 本のページがぱらぱらとめくれていく場面転換（【演出：頁送り】） ----------
    いまの景色が左へすべって紙面に切り替わり、ページの端（反った紙の縁）が右から左へ斜めに次々と流れる。
    最後に紙面が左へすべって、新しい景色が出る。ページの端・景色・紙面のふちは、どれも同じ傾き（FLIP_DEG） */
-const FLIP_EDGES=60;   /* 流れるページの端の本数 */
-const FLIP_MS=1500;    /* ページの端が流れる時間（ミリ秒） */
+const FLIP_EDGES=40;   /* 流れるページの端の本数 */
+const FLIP_MS=1000;    /* ページの端が流れる時間（ミリ秒） */
 const FLIP_DEG=10;     /* ページの端・ふちの傾き（縦から何度か。上が右に倒れる。30で時計の1時と7時を結ぶ線） */
 function flipCut(lb,swap,done){const st=$('#story');if(!st||FX.reduce()){sceneCut(lb,swap,done);return}
  const bg=$('#vnbg');const old=bg?bg.style.backgroundImage:'';
