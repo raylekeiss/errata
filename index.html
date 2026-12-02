@@ -358,13 +358,13 @@ textarea,input[type=text]{width:100%;font-size:18px;padding:12px;border:1px soli
 .tome.lead .ic{color:#e6c77a}
 .tome.lead .nx{font-family:var(--sans);font-weight:400;font-size:12px;letter-spacing:.04em;opacity:.85}
 .tome.lead .ribbon{position:absolute;left:30%;bottom:-16px;width:14px;height:26px;background:#a51d22;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
-.drift i{position:absolute;z-index:1;width:42px;height:54px;background:linear-gradient(160deg,#f2ead8,#d9cbad);opacity:.5;border-radius:1px;
+.drift>i{position:absolute;z-index:1;width:42px;height:54px;background:linear-gradient(160deg,#f2ead8,#d9cbad);opacity:.5;border-radius:1px;
   box-shadow:0 4px 10px rgba(0,0,0,.35);animation:drift 14s ease-in-out infinite}
-.drift i:nth-child(1){left:12%;top:32%;rotate:-18deg}
-.drift i:nth-child(2){right:8%;top:48%;width:56px;height:72px;animation-delay:-5s}
-.drift i:nth-child(3){left:30%;top:14%;width:30px;height:40px;animation-delay:-9s;opacity:.3}
+.drift>i:nth-child(1){left:12%;top:32%;rotate:-18deg}
+.drift>i:nth-child(2){right:8%;top:48%;width:56px;height:72px;animation-delay:-5s}
+.drift>i:nth-child(3){left:30%;top:14%;width:30px;height:40px;animation-delay:-9s;opacity:.3}
 @keyframes drift{0%,100%{transform:translate(0,0) rotate(-6deg)}50%{transform:translate(10px,-18px) rotate(8deg)}}
-@media (prefers-reduced-motion:reduce){.drift i{animation:none}}
+@media (prefers-reduced-motion:reduce){.drift>i{animation:none}}
 @media (orientation:portrait){
   :root{--shelf-h:min(26vh,300px)}
   .shelf{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;height:var(--shelf-h)}
@@ -2588,7 +2588,7 @@ html:not(.lx-on) .oshi-chg{color:#ede9e1;border:1px solid rgba(237,233,225,.45);
 html:not(.lx-on) .tome{color:#221e2c;background:radial-gradient(ellipse at 55% 45%,#f0ebe3 0,#e2dacc 60%,#d6c39e 100%);box-shadow:inset 12px 0 0 #261f39,inset 13px 0 0 #b8923f,inset 15px 0 0 #261f39,inset 0 0 0 1px rgba(90,60,30,.35),0 10px 22px rgba(24,18,40,.5)}
 html:not(.lx-on) .tome .ic{color:#221e2c}
 html:not(.lx-on) .tome.lead{color:#ebe2d2;box-shadow:inset 12px 0 0 #3b0c0e,inset 13px 0 0 #c9a24a,inset 15px 0 0 #3b0c0e,inset 0 0 0 4px #561114,inset 0 0 0 5px #c9a24a,0 12px 28px rgba(24,18,40,.6)}
-html:not(.lx-on) .drift i{background:linear-gradient(160deg,#eee9e1,#d9cbad);box-shadow:0 4px 10px rgba(24,18,40,.35)}
+html:not(.lx-on) .drift>i{background:linear-gradient(160deg,#eee9e1,#d9cbad);box-shadow:0 4px 10px rgba(24,18,40,.35)}
 html:not(.lx-on) .vn{background:#100b1b;color:#f0ece4}
 html:not(.lx-on) .vn-bg{background:#191229 center/cover no-repeat}
 html:not(.lx-on) .vn-shade{background:linear-gradient(180deg,rgba(16,11,27,.25) 0,rgba(16,11,27,0) 30%,rgba(16,11,27,.15) 62%,rgba(16,11,27,.7) 100%)}
@@ -3166,17 +3166,26 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
 
 /* ===== ホーム：背景をぼかす・ゆらゆらする紙（編成の頁）・人物選びのタブ 2026-12 ===== */
 .home .home-bg{filter:blur(5px);transform:scale(1.05)}
-.home .drift i{width:78px;height:102px;opacity:.92;border-radius:2px;overflow:hidden;padding:5px;box-sizing:border-box;rotate:0deg}
-.home .drift i.pp{background:linear-gradient(160deg,#fbf6ea,#e6d9bb)}
-.home .drift i img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:sepia(.25) contrast(.95);transform:none}
-.home .drift i:nth-child(1){left:4%;top:24%;right:auto;animation-delay:0s}
-.home .drift i:nth-child(2){right:4%;left:auto;top:46%;width:88px;height:114px;animation-delay:-5s}
-.home .drift i:nth-child(3){left:27%;top:30%;right:auto;width:66px;height:86px;animation-delay:-9s}
-.home .drift i:nth-child(4){right:26%;left:auto;top:54%;width:70px;height:92px;animation-delay:-3s}
-.home .drift i:nth-child(5){left:12%;top:56%;right:auto;width:72px;height:94px;animation-delay:-11s}
-@media (max-width:760px){.home .drift i{transform-origin:center;scale:.7}}
+.home .drift>i{width:92px;height:120px;opacity:.92;border-radius:2px;overflow:hidden;padding:5px;box-sizing:border-box;rotate:0deg}
+.home .drift>i.pp{background:linear-gradient(160deg,#fbf6ea,#e6d9bb)}
+.home .drift>i img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:sepia(.25) contrast(.95);transform:none}
+.home .drift>i:nth-child(1){left:4%;top:24%;right:auto;animation-delay:0s}
+.home .drift>i:nth-child(2){right:4%;left:auto;top:44%;width:104px;height:135px;animation-delay:-5s}
+.home .drift>i:nth-child(3){left:27%;top:30%;right:auto;width:80px;height:104px;animation-delay:-9s}
+.home .drift>i:nth-child(4){right:26%;left:auto;top:54%;width:84px;height:110px;animation-delay:-3s}
+.home .drift>i:nth-child(5){left:12%;top:56%;right:auto;width:86px;height:112px;animation-delay:-11s}
+@media (max-width:760px){.home .drift>i{transform-origin:center;scale:.7}}
 html .modal .zf .zf-row button{background:#fff;border:1px solid #8a7444;color:#342b4f;box-shadow:0 1px 2px rgba(0,0,0,.15)}
 html .modal .zf .zf-row button.on{background:#3a3053;border-color:#3a3053;color:#fff}
+
+/* 頁：持っていない頁は下の帯に「未所持」 */
+.pg2 .pg-ft.no{justify-content:center;letter-spacing:.2em;opacity:.85}
+/* ホームのゆらゆらする頁はカードのデザインのまま */
+.home .drift>i.pp{background:none;padding:0;height:auto;overflow:visible;box-shadow:none;opacity:.95}
+.home .drift>i.pp .card{width:100%;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+/* 図鑑などの絞り込みタブ：選んでいるタブの文字が背景と同化しないように */
+html .zf .zf-row button{background:rgba(20,14,34,.72);color:#f3e6c8;border-color:#c9a24a}
+html .zf .zf-row button.on{background:#e4c06a;color:#1a1408;border-color:#e4c06a;font-weight:700}
 </style>
 </head>
 <body>
@@ -10930,12 +10939,12 @@ function silhouette(){return `<svg viewBox="0 0 120 160" preserveAspectRatio="xM
 function cardHTML(n,opt={}){const c=CARD[n];const l=lv(n);const own=opt.forceOwn||l>0;
   const art=IMG[n]?`<img src="${IMG[n]}"${fcAttr(n)} alt="" loading="lazy" decoding="async">`:silhouette();
   const sp=isSP(n);
-  const ft=own&&!sp?`<span>Lv.${pgLv(n)}</span><i></i><span>${Math.max(0,l-1)}凸</span>`:'';
+  const ft=sp?'':l>0?`<span>Lv.${pgLv(n)}</span><i></i><span>${l-1}凸</span>`:'<span class="pg-no">未所持</span>';
   return `<div class="card pg2 ${sp?'special':'r'+c.r} ${ATTR_CLASS(c.a)} ${sp?'special':''} ${own?'':'unowned'}" ${opt.attrs||''}><div class="pg-ring"><div class="pg-fr">
   <div class="pg-top"><span class="pg-st">${sp?'特別な頁':'★'.repeat(c.r)}</span></div>
   <div class="art pg-art">${art}</div>
   <div class="pg-plate"><span class="pg-nm" data-n="${esc(n)}">${esc(n)}</span></div>
-  <div class="pg-ft">${ft}</div></div>
+  <div class="pg-ft${l>0||sp?'':' no'}">${ft}</div></div>
   <i class="pg-o tl"></i><i class="pg-o tr"></i><i class="pg-o bl"></i><i class="pg-o br"></i></div></div>`}
 /* 頁の名前を枠に収める：まず1行で縮め、小さくなりすぎるなら2行（「＝」があればそこで改行） */
 const PGF={max1:.115,min1:.068,max2:.075,min2:.045,floor:7};
@@ -11011,7 +11020,7 @@ function homeBubble(){const o=oshiName();
  return `<span class="who">シミ</span>${esc(all[homeLine])}`}
 /* ホームでゆらゆらする紙：いまの編成の頁（5枚）。空き枠と、ホームに飾っている人物と同じ頁は白紙 */
 function homeDrift(o){let P=[];try{P=partyList()}catch(e){}
- return Array.from({length:5},(_,i)=>{const n=P[i];return n&&n!==o&&IMG[n]?`<i class="pp"><img src="${IMG[n]}"${fcAttr(n)} alt="" draggable="false"></i>`:'<i></i>'}).join('')}
+ return Array.from({length:5},(_,i)=>{const n=P[i];return n&&n!==o?`<i class="pp">${cardHTML(n)}</i>`:'<i></i>'}).join('')}
 function Home(){const nx=nextChapter();const o=oshiName();stMigrate();const cst=stCurrent();
  const oshiHTML=(o==='シミ'||CHARA[o])?(IMG[o]?`<img src="${IMG[o]}" alt="${esc(o)}">`:`<div class="ph-char">${esc(o)}</div>`):cardHTML(o);
  const lk=schoolLocked();const btn=(cls,go,ic,label,extra='')=>`<button class="tome ${cls}${lk&&SCHOOL_GO[go]?' locked':''}" data-go="${go}"><span class="tic">${ICON[ic]}</span><span class="tl">${label}</span>${extra}</button>`;
