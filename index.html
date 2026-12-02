@@ -3163,6 +3163,20 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
 .bt-ld{pointer-events:none;position:absolute;z-index:3;left:calc(28*var(--u));bottom:calc(env(safe-area-inset-bottom,0px) + 14*var(--u) + max(64px,calc(110*var(--u))));background:rgba(20,14,34,.78);color:#e8dcc0;border:1px solid rgba(201,162,74,.6);border-radius:4px;font-size:max(11px,calc(14*var(--u)));padding:2px 10px}
 .bt-ld.on{color:#fff3cf;border-color:#e4c06a}
 .dmgnum.sub{font-size:calc(44*var(--u));top:calc(230*var(--u))}
+
+/* ===== ホーム：背景をぼかす・ゆらゆらする紙（編成の頁）・人物選びのタブ 2026-12 ===== */
+.home .home-bg{filter:blur(5px);transform:scale(1.05)}
+.home .drift i{width:78px;height:102px;opacity:.92;border-radius:2px;overflow:hidden;padding:5px;box-sizing:border-box;rotate:0deg}
+.home .drift i.pp{background:linear-gradient(160deg,#fbf6ea,#e6d9bb)}
+.home .drift i img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 15%;filter:sepia(.25) contrast(.95);transform:none}
+.home .drift i:nth-child(1){left:4%;top:24%;right:auto;animation-delay:0s}
+.home .drift i:nth-child(2){right:4%;left:auto;top:46%;width:88px;height:114px;animation-delay:-5s}
+.home .drift i:nth-child(3){left:27%;top:30%;right:auto;width:66px;height:86px;animation-delay:-9s}
+.home .drift i:nth-child(4){right:26%;left:auto;top:54%;width:70px;height:92px;animation-delay:-3s}
+.home .drift i:nth-child(5){left:12%;top:56%;right:auto;width:72px;height:94px;animation-delay:-11s}
+@media (max-width:760px){.home .drift i{transform-origin:center;scale:.7}}
+html .modal .zf .zf-row button{background:#fff;border:1px solid #8a7444;color:#342b4f;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+html .modal .zf .zf-row button.on{background:#3a3053;border-color:#3a3053;color:#fff}
 </style>
 </head>
 <body>
@@ -10995,12 +11009,15 @@ function homeBubble(){const o=oshiName();
  const all=ctx.concat(SHIMI_IDLE);
  homeLine=homeLine<0&&ctx.length?0:homeLine<0?ctx.length+Math.floor(Math.random()*SHIMI_IDLE.length):(homeLine+1)%all.length;
  return `<span class="who">シミ</span>${esc(all[homeLine])}`}
+/* ホームでゆらゆらする紙：いまの編成の頁（5枚）。空き枠と、ホームに飾っている人物と同じ頁は白紙 */
+function homeDrift(o){let P=[];try{P=partyList()}catch(e){}
+ return Array.from({length:5},(_,i)=>{const n=P[i];return n&&n!==o&&IMG[n]?`<i class="pp"><img src="${IMG[n]}"${fcAttr(n)} alt="" draggable="false"></i>`:'<i></i>'}).join('')}
 function Home(){const nx=nextChapter();const o=oshiName();stMigrate();const cst=stCurrent();
  const oshiHTML=(o==='シミ'||CHARA[o])?(IMG[o]?`<img src="${IMG[o]}" alt="${esc(o)}">`:`<div class="ph-char">${esc(o)}</div>`):cardHTML(o);
  const lk=schoolLocked();const btn=(cls,go,ic,label,extra='')=>`<button class="tome ${cls}${lk&&SCHOOL_GO[go]?' locked':''}" data-go="${go}"><span class="tic">${ICON[ic]}</span><span class="tl">${label}</span>${extra}</button>`;
  show(`<div class="home" id="home">
   <div class="home-bg" ${IMG['背景_ホーム']?`style="background-image:url(${IMG['背景_ホーム']})"`:''}></div>
-  <div class="drift" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="drift" aria-hidden="true">${homeDrift(o)}</div>
   <div class="home-shade"></div>
   <header class="h-logo"><div class="lg-wrap"><img class="lg-img" src="${IMG_BASE}img/logo.webp" alt="エラータ ERRATA" draggable="false"></div>
    <p class="lg-sub">― 世界史探究 ―</p></header>
