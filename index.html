@@ -3094,6 +3094,75 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
 /* 場面ごとの調整 */
 .gcell,.slot-empty{aspect-ratio:100/142}
 .bt-party .card.pg2 .pg-ft{display:none}
+
+/* ===== 編成（5セット）・頁を選ぶ・スキル 2026-12 ===== */
+.pt2>.scroll{max-width:1180px}
+.pt2-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 12px}
+.pt2-tabs button{position:relative;border:1px solid #c9a24a;border-radius:6px;background:rgba(30,22,48,.82);color:#f3e6c8;font-family:var(--serif);font-weight:700;font-size:17px;padding:10px 4px 16px;cursor:pointer;letter-spacing:.08em}
+.pt2-tabs button.on{background:linear-gradient(180deg,#fff0bd,#e4c06a);color:#2a1d12;box-shadow:0 0 0 1px #fff3cf inset,0 2px 8px rgba(0,0,0,.3)}
+.pt2-use-t{position:absolute;left:0;right:0;bottom:3px;display:flex;gap:4px;justify-content:center}
+.pt2-use-t i,.psk-tag,.pt2-cap i{font-style:normal;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.05em;padding:0 5px;border-radius:3px;line-height:1.6;color:#fff}
+.pt2-use-t i.k,.psk-tag.k,.pt2-cap i.k{background:#2f5d8a}.pt2-use-t i.h,.psk-tag.h,.pt2-cap i.h{background:#9a3a2e}
+.psk-tag{margin-right:4px;vertical-align:1px}
+.pt2-bar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;color:#f3e6c8;font-family:var(--serif);border-bottom:1px solid rgba(201,162,74,.5);padding:0 2px 8px;margin-bottom:22px}
+.pt2-bar b{font-size:20px;color:#fff3cf}
+.pt2-use{display:flex;gap:6px;align-items:center;font-size:14px}
+.pt2-use button{border:1px solid #c9a24a;border-radius:999px;background:rgba(30,22,48,.8);color:#e8dcc0;font:inherit;font-size:13px;padding:4px 12px;cursor:pointer}
+.pt2-use button.on{background:#e4c06a;color:#2a1d12;font-weight:700}
+.pt2-use button.on::before{content:"✓ "}
+.pt2-pow{font-size:14px}.pt2-pow b{font-size:22px;margin-right:6px}
+.pt2-q{width:24px;height:24px;border-radius:50%;border:1px solid #c9a24a;background:transparent;color:#e4c06a;font-weight:700;cursor:pointer;margin-left:4px}
+.pt2-slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;max-width:920px;margin:0 auto;padding-top:16px}
+.pt2-slot{position:relative;cursor:pointer}
+.pt2-slot.empty{aspect-ratio:100/142;border:2px dashed rgba(228,192,106,.7);border-radius:8px;background:rgba(20,14,34,.5);color:#f3e6c8;font-family:var(--serif);font-size:15px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.pt2-slot.empty b{font-size:44px;line-height:1;color:#e4c06a;font-weight:400}
+.pt2-slot.empty.off{border-color:rgba(228,192,106,.25);cursor:default}
+.pt2-ldr{position:absolute;z-index:2;left:50%;top:-21px;transform:translateX(-50%);background:linear-gradient(180deg,#fff0bd,#d9b04c);color:#2a1d12;font-family:var(--serif);font-weight:700;font-size:13px;padding:1px 16px;clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%,6% 50%);white-space:nowrap}
+.pt2-cap{margin-top:5px;font-size:12px;line-height:1.35;color:#e8dcc0;text-align:center;min-height:1.4em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pt2-cap i{margin-right:4px}
+.pt2-hint{text-align:center;color:#d9cdb0;font-size:13px;margin:12px 0 18px}
+.pt2-sk{display:grid;grid-template-columns:1fr 1.35fr;gap:16px}
+@media (max-width:760px){.pt2-sk{grid-template-columns:1fr}.pt2-slots{gap:8px}.pt2-tabs button{font-size:14px}}
+.pt2-box{background:#f6efe0;border-radius:8px;padding:14px 16px;color:#2a1d12;box-shadow:0 0 0 1px #c9a24a inset}
+.pt2-box h4{margin:0 0 10px;font-family:var(--serif);font-size:18px;display:flex;align-items:baseline;gap:8px;border-bottom:1px solid #d8c69c;padding-bottom:6px}
+.pt2-box h4 small{font-size:12px;color:#7a6a50;font-weight:400}
+.pt2-ld{display:flex;gap:14px;align-items:flex-start}
+.pt2-face{flex:none;width:84px;height:84px;border-radius:50%;background:#3a2f4a center/cover;box-shadow:0 0 0 3px #d9b04c,0 0 0 4px #7a5410}
+.pt2-nm{display:inline-block;font-size:13px;border:1px solid #c9a24a;border-radius:4px;padding:0 8px;background:#fff8e6}
+.pt2-skn{font-family:var(--serif);font-weight:700;font-size:20px;margin:6px 0 2px}
+.pt2-skd{margin:0;font-size:15px}
+.pt2-cond{margin:6px 0 0;font-size:13px;color:#8a2a25;font-weight:700}.pt2-cond.on{color:#2f6a3a}
+.pt2-cond small{display:block;font-weight:400;color:#5a4a36}
+.pt2-none{margin:0;font-size:14px;line-height:1.7;color:#5a4a36}
+.pt2-ki{display:grid;grid-template-columns:28px minmax(120px,.9fr) 1.4fr;gap:10px;align-items:center;border:1px solid #d8c69c;border-radius:6px;padding:8px 10px;margin-bottom:6px;background:#fffaf0}
+.pt2-ki:not(.on){opacity:.6}
+.pt2-ck{width:24px;height:24px;border-radius:4px;background:#3a2f53;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.pt2-ki:not(.on) .pt2-ck{background:#bdb3a0}
+.pt2-ki b{display:block;font-family:var(--serif);font-size:15px}.pt2-ki small{font-size:12px;color:#6b5a44}
+.pt2-ki p{margin:0;font-size:13px;line-height:1.5}.pt2-ki em{font-style:normal;color:#8a2a25;font-size:12px}
+.pt2-pickh{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;color:#f3e6c8;font-family:var(--serif);font-size:16px;margin-bottom:10px}
+.pt2-pickh span{font-size:14px;color:#d9cdb0}
+.pt2-panel{background:#f6efe0;border-radius:8px;padding:14px;box-shadow:0 0 0 1px #c9a24a inset}
+.pt2-fl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pt2-fl .pt-filter{margin:0}
+.pt2-sel{display:flex;flex-wrap:wrap;gap:6px}
+.pt2-sel select,.pt2-sel input{font:inherit;font-size:13px;padding:5px 8px;border:1px solid #c9a24a;border-radius:6px;background:#fffaf0;color:#2a1d12}
+.pt2-sel input{width:150px}
+.pt2-grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.pt2-grid>*{min-width:0}
+.pt2-pc{position:relative;cursor:pointer}
+.pt2-pc .pt2-cap{color:#3a2f2a}
+.pt2-inb{position:absolute;z-index:2;left:8%;top:14%;background:rgba(40,30,70,.88);color:#fff;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
+.pt2-pc.in .card{opacity:.75}
+.pg-skl{margin:6px 0 0;font-size:14px;line-height:1.6}.pg-skl small{color:#6b5a44}
+/* バトル中のスキル表示 */
+.kb-sk{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:2px}
+.kb-sk span{font-size:max(10px,calc(12*var(--u)));background:rgba(20,30,60,.7);color:#dfe9ff;border:1px solid rgba(160,190,255,.5);border-radius:3px;padding:0 6px}
+.kb-mok{display:block;margin:6px auto 0;border:1px solid #9fb6e8;background:#22325a;color:#e6eeff;border-radius:999px;padding:5px 16px;font:inherit;font-size:14px;cursor:pointer}
+.kb-mok:disabled{opacity:.45;cursor:default}
+.kb-card.gone{opacity:.15;filter:grayscale(1);pointer-events:none}
+.bt-ld{pointer-events:none;position:absolute;z-index:3;left:calc(28*var(--u));bottom:calc(env(safe-area-inset-bottom,0px) + 14*var(--u) + max(64px,calc(110*var(--u))));background:rgba(20,14,34,.78);color:#e8dcc0;border:1px solid rgba(201,162,74,.6);border-radius:4px;font-size:max(11px,calc(14*var(--u)));padding:2px 10px}
+.bt-ld.on{color:#fff3cf;border-color:#e4c06a}
+.dmgnum.sub{font-size:calc(44*var(--u));top:calc(230*var(--u))}
 </style>
 </head>
 <body>
@@ -10957,7 +11026,7 @@ const TOUR=[['[data-go="story"]','ストーリー','部を選ぶと、史書庫�
  ['[data-go="quiz"]','問題演習','章ごとに10問ずつ出るよ。正解すると栞がもらえる。テストの前は「マイ範囲」で試験範囲の章や王朝にチェックを入れておくと、範囲の問題だけを解けるよ。'],
  ['[data-go="gacha"]','ガチャ','栞は古代・中世・近世の3種類。問題演習で正解した問題の時代の栞がもらえて、5枚で1回、50枚で10回めくれる。誰が出るかは、めくってみるまでわからないよ。'],
  ['[data-go="lib"]','カードゲーム','手に入れた頁でデッキを組んで、書架の奥の誤植と戦うんだ。頁の種類が多いほど戦い方が広がるよ。最後まで進むと栞が1枚もらえる。'],
- ['[data-go="party"]','編成','校正バトルに連れていく頁を、5枚まで選べるんだ。頁をタップすると、お菓子で育てられるよ。'],
+ ['[data-go="party"]','編成','バトルに連れていく頁を5枚ずつ、5つまで保存できるんだ。頁には校正バトル用か改変バトル用のスキルがある。頁をタップすると、お菓子で育てられるよ。'],
  ['[data-go="niwa"]','マイルーム','君の書斎を好きに飾れるよ。家具は栞と交換できるし、手に入れた頁は額に入れて壁に掛けられるんだ。'],
  ['#burger','図鑑','手に入れた頁の人物のことを読めるよ。まだ持っていない頁も、どんな人かだけは見られるんだ。'],
  ['#oshiChg','人物を変更する','手に入れた頁の人物を、ホームに飾れるよ。'],
@@ -12016,8 +12085,7 @@ function closeModal(silent){const m=$('#modal');if(m)m.remove();const cb=modalCb
 
 /* ---------- cards ---------- */
 function giveCard(n){const l=lv(n);if(l===0){S.cards[n]=1;return ''}if(l<5){S.cards[n]=l+1;return `（${l}凸 → ${l+1}凸）`}S.shiryo++;return '（4凸済みのため、史料片を1つ手に入れた）'}
-function autoParty(){S.party=S.party.filter(n=>lv(n)&&!isSP(n)).slice(0,PARTY_N);if(S.party.length<PARTY_N){const owned=CARDS.filter(c=>lv(c.n)&&!isSP(c.n)&&!S.party.includes(c.n)).sort((a,b)=>b.r-a.r||lv(b.n)-lv(a.n));
- for(const c of owned){if(S.party.length>=PARTY_N)break;S.party.push(c.n)}}}
+/* autoParty は編成セットの処理（ptNorm の近く）へ移した */
 
 /* =====================================================================
    G（共通のお金）・プレイヤーレベル・育成アイテム（お菓子）・頁のレベル
@@ -12069,8 +12137,345 @@ function pgSwExp(n,key){const s=swOf(key);return s?s.x*(eraOfCard(n)===s.e?SW_SA
 /* 頁 n にお菓子を cnt 個まで使う（最大レベルに届いたら、それ以上は使わない）。使った数を返す */
 function pgFeed(n,key,cnt){const per=pgSwExp(n,key);if(!per||!lv(n)||isSP(n))return 0;if(!S.pe||typeof S.pe!=='object')S.pe={};let used=0;
  while(used<cnt&&swN(key)>0&&(S.pe[n]||0)<PG_TOTAL){S.pe[n]=Math.min(PG_TOTAL,(S.pe[n]||0)+per);swAdd(key,-1);used++}return used}
-function partyList(){return (S.party||[]).filter(n=>lv(n)&&!isSP(n)).slice(0,PARTY_N)}
-function kbFollowPow(){return Math.round(partyList().reduce((a,n)=>a+pgPow(n)*KB_FOLLOW,0))}
+const PSK={
+"アメンホテプ4世":"h:会盟",
+"エヴァンズ":"h:属性",
+"カーター":"k:弁明",
+"クフ王":"h:保護者",
+"シャンポリオン":"h:属性",
+"シュリーマン":"h:学派",
+"ソロモン":"k:檄文",
+"ツタンカーメン":"h:属性",
+"ネブカドネザル2世":"k:雄弁",
+"ハンムラビ":"k:檄文",
+"ヘロドトス":"k:朱筆",
+"モーセ":"h:帝師",
+"ラメス2世":"h:保護者",
+"アショーカ王":"h:朝廷",
+"カニシカ王":"k:包囲",
+"カーリダーサ":"h:学派",
+"チャンドラグプタ":"h:属性",
+"チャンドラグプタ2世":"k:檄文",
+"ナーガールジュナ":"k:弁明",
+"ハルシャ王":"h:保護者",
+"ヴァルダマーナ":"h:弟子",
+"法顕":"h:属性",
+"玄奘":"h:遍歴",
+"義浄":"k:弁明",
+"墨子":"h:属性",
+"始皇帝":"k:雄弁",
+"孔子":"k:朱筆",
+"孟子":"k:目録",
+"張儀":"h:属性",
+"斉の桓公":"h:属性",
+"武王":"k:雄弁",
+"老子":"h:帝師",
+"荀子":"k:朱筆",
+"荘子":"k:目録",
+"蒙恬":"k:雄弁",
+"蘇秦":"h:属性",
+"陳勝":"k:檄文",
+"韓非":"h:弟子",
+"仏図澄":"h:属性",
+"光武帝":"h:会盟",
+"冒頓単于":"h:属性",
+"劉備":"k:包囲",
+"劉邦":"h:朝廷",
+"卑弥呼":"k:包囲",
+"司馬炎":"h:保護者",
+"司馬遷":"h:サロン",
+"太武帝":"k:檄文",
+"孝文帝":"h:属性",
+"張騫":"h:忠臣",
+"昭明太子":"k:朱筆",
+"武帝":"k:檄文",
+"王羲之":"k:目録",
+"王莽":"k:雄弁",
+"班固":"h:学派",
+"班超":"k:包囲",
+"董仲舒":"k:朱筆",
+"蔡倫":"h:忠臣",
+"諸葛亮":"h:軍閥",
+"陶淵明":"k:弁明",
+"項羽":"h:保護者",
+"顧愷之":"h:属性",
+"鳩摩羅什":"k:弁明",
+"アイスキュロス":"k:目録",
+"アリストテレス":"h:遍歴",
+"アリストファネス":"h:属性",
+"アルキメデス":"h:学派",
+"アレクサンドロス大王":"h:会盟",
+"エウクレイデス":"k:朱筆",
+"エウリピデス":"k:弁明",
+"エピクロス":"h:属性",
+"クレイステネス":"k:雄弁",
+"ゼノン":"k:弁明",
+"ソクラテス":"k:弁明",
+"ソフォクレス":"h:学派",
+"ソロン":"h:忠臣",
+"テミストクレス":"k:檄文",
+"トゥキディデス":"k:目録",
+"ドラコン":"h:属性",
+"フィリッポス2世":"k:包囲",
+"フェイディアス":"h:学派",
+"プラトン":"h:遍歴",
+"ペイシストラトス":"h:属性",
+"ペリクレス":"k:雄弁",
+"ホメロス":"k:弁明",
+"ミルティアデス":"k:包囲",
+"レオニダス":"k:檄文",
+"アントニウス":"h:忠臣",
+"オクタウィアヌス":"k:雄弁",
+"オドアケル":"k:包囲",
+"カエサル":"h:朝廷",
+"キュロス2世":"h:保護者",
+"クラッスス":"h:属性",
+"クレオパトラ":"k:包囲",
+"グラックス兄弟":"h:忠臣",
+"コンスタンティヌス":"h:会盟",
+"シャープール1世":"k:雄弁",
+"スキピオ":"k:雄弁",
+"スパルタクス":"h:忠臣",
+"スラ":"k:雄弁",
+"ゾロアスター":"h:帝師",
+"ダレイオス1世":"k:檄文",
+"テオドシウス":"h:朝廷",
+"ディオクレティアヌス":"h:属性",
+"トラヤヌス":"k:包囲",
+"ハドリアヌス":"h:保護者",
+"ハンニバル":"h:軍閥",
+"プルタルコス":"h:属性",
+"ホスロー1世":"k:檄文",
+"ホルテンシウス":"h:属性",
+"ポンペイウス":"k:檄文",
+"マニ":"h:属性",
+"マリウス":"k:檄文",
+"マルクス＝アウレリウス＝アントニヌス":"k:雄弁",
+"アウグスティヌス":"k:目録",
+"アルクイン":"k:朱筆",
+"ウィリアム1世":"h:属性",
+"ウラディミル1世":"k:雄弁",
+"オットー1世":"h:会盟",
+"カール大帝":"k:包囲",
+"カール＝マルテル":"h:忠臣",
+"クローヴィス":"h:保護者",
+"タキトゥス":"h:学派",
+"パウロ":"h:弟子",
+"ピピン3世":"k:包囲",
+"プトレマイオス":"h:属性",
+"レオ3世":"k:朱筆",
+"ロロ":"h:属性",
+"アブー＝バクル":"k:目録",
+"アリー":"h:帝師",
+"イブン＝シーナー":"k:朱筆",
+"イブン＝バットゥータ":"h:学派",
+"ウスマーン":"k:弁明",
+"ウマル":"h:属性",
+"ガザーリー":"h:弟子",
+"ニザーム＝アル＝ムルク":"k:包囲",
+"フワーリズミー":"k:目録",
+"ムアーウィヤ":"h:属性",
+"ラシード＝アッディーン":"h:学派",
+"ソンツェン＝ガンポ":"k:檄文",
+"則天武后":"h:朝廷",
+"太宗":"k:檄文",
+"孔穎達":"k:目録",
+"安禄山":"k:包囲",
+"朱全忠":"h:保護者",
+"李淵":"k:雄弁",
+"李白":"k:弁明",
+"杜甫":"h:サロン",
+"楊堅":"h:会盟",
+"煬帝":"h:属性",
+"玄宗":"k:包囲",
+"白居易":"k:弁明",
+"顔真卿":"h:属性",
+"黄巣":"h:属性",
+"インノケンティウス3世":"k:目録",
+"ウィクリフ":"k:目録",
+"ウルバヌス2世":"h:遍歴",
+"エドワード黒太子":"k:雄弁",
+"グレゴリウス7世":"k:朱筆",
+"サラディン":"h:保護者",
+"シモン＝ド＝モンフォール":"h:属性",
+"ジャンヌ＝ダルク":"k:檄文",
+"ジョン":"k:雄弁",
+"トリボニアヌス":"k:檄文",
+"フィリップ4世":"k:檄文",
+"フス":"h:帝師",
+"ボニファティウス8世":"k:朱筆",
+"メフメト2世":"h:属性",
+"ユスティニアヌス":"h:朝廷",
+"ルブルック":"h:属性",
+"レオン3世":"k:雄弁",
+"オゴデイ＝ハン":"h:保護者",
+"チンギス＝ハン":"k:包囲",
+"ティムール":"k:包囲",
+"バトゥ":"h:属性",
+"フビライ＝ハン":"h:会盟",
+"フラグ":"k:檄文",
+"マルコ＝ポーロ":"h:忠臣",
+"司馬光":"k:雄弁",
+"周敦頤":"k:朱筆",
+"完顔阿骨打":"h:保護者",
+"岳飛":"h:忠臣",
+"徽宗":"k:雄弁",
+"朱熹":"h:遍歴",
+"李元昊":"k:檄文",
+"王安石":"h:軍閥",
+"秦檜":"k:包囲",
+"耶律大石":"h:属性",
+"耶律阿保機":"h:属性",
+"蘇軾":"h:学派",
+"趙匡胤":"k:檄文",
+"郭守敬":"k:弁明",
+"高宗":"k:包囲",
+"アダム＝シャール":"h:弟子",
+"カスティリオーネ":"k:朱筆",
+"フェルビースト":"h:属性",
+"フランシスコ＝ザビエル":"k:弁明",
+"ブーヴェ":"k:弁明",
+"プラノ＝カルピニ":"h:属性",
+"マテオ＝リッチ":"h:遍歴",
+"モンテ＝コルヴィノ":"k:目録",
+"乾隆帝":"h:朝廷",
+"呉三桂":"h:属性",
+"宋応星":"h:属性",
+"康熙帝":"k:雄弁",
+"張居正":"k:檄文",
+"徐光啓":"h:忠臣",
+"李時珍":"k:朱筆",
+"李自成":"h:保護者",
+"永楽帝":"h:会盟",
+"洪武帝":"k:包囲",
+"王陽明":"k:弁明",
+"鄭和":"k:包囲",
+"雍正帝":"k:檄文",
+"アウラングゼーブ":"h:属性",
+"アクバル":"h:朝廷",
+"アッバース1世":"k:雄弁",
+"イサベル":"h:保護者",
+"イスマーイール1世":"k:包囲",
+"イブン＝ルシュド":"h:学派",
+"エラスムス":"k:目録",
+"オスマン1世":"h:属性",
+"コルテス":"h:忠臣",
+"コロンブス":"k:包囲",
+"シェイクスピア":"h:学派",
+"シャー＝ジャハーン":"k:檄文",
+"スレイマン1世":"k:檄文",
+"セリム1世":"h:保護者",
+"セルバンテス":"h:属性",
+"ダンテ":"k:朱筆",
+"トマス＝アクィナス":"h:帝師",
+"トマス＝モア":"k:弁明",
+"ナーナク":"k:目録",
+"バヤジット1世":"k:雄弁",
+"バーブル":"k:雄弁",
+"ピサロ":"k:雄弁",
+"ボッカチオ":"h:学派",
+"ボッティチェリ":"k:朱筆",
+"マキャベリ":"h:学派",
+"マゼラン":"h:忠臣",
+"ラス＝カサス":"h:弟子",
+"アンリ4世":"h:属性",
+"イグナティウス＝ロヨラ":"k:朱筆",
+"イヴァン4世":"k:包囲",
+"ウィレム3世":"h:保護者",
+"エカチェリーナ2世":"h:会盟",
+"エリザベス1世":"k:檄文",
+"エンリケ航海王子":"k:雄弁",
+"オラニエ公ウィレム":"h:属性",
+"カルヴァン":"k:目録",
+"カール5世":"k:雄弁",
+"クロムウェル":"h:軍閥",
+"グスタフ＝アドルフ":"k:雄弁",
+"ジェームズ1世":"h:保護者",
+"ジョージ1世":"h:属性",
+"チャールズ1世":"k:包囲",
+"ツヴィングリ":"h:属性",
+"ドレーク":"h:属性",
+"バルトロメウ＝ディアス":"k:檄文",
+"ピョートル1世":"h:朝廷",
+"フェリペ2世":"k:包囲",
+"フリードリヒ2世":"h:会盟",
+"ヘンリ8世":"k:檄文",
+"マリア＝テレジア":"h:朝廷",
+"ルター":"h:遍歴",
+"レオ10世":"h:帝師",
+"ヴァスコ＝ダ＝ガマ":"k:檄文",
+"アダム＝スミス":"k:弁明",
+"グロティウス":"h:弟子",
+"シェイエス":"k:目録",
+"ジェファソン":"h:忠臣",
+"ジョン＝ケイ":"k:目録",
+"スティーヴンソン":"k:目録",
+"デカルト":"k:朱筆",
+"トマス＝ペイン":"h:帝師",
+"ナポレオン":"k:雄弁",
+"ニュートン":"h:サロン",
+"ネッケル":"h:属性",
+"フランシス＝ベーコン":"k:朱筆",
+"マリ＝アントワネット":"h:会盟",
+"ラファイエット":"k:包囲",
+"ルイ16世":"k:包囲",
+"ルソー":"h:遍歴",
+"ロック":"k:弁明",
+"ロベスピエール":"k:雄弁",
+"ワシントン":"h:朝廷",
+"ワット":"k:目録"
+};
+/* ===== 編成セット（5つ）と頁のスキル =====
+   S.pts＝編成1〜5（各5枚まで、先頭がリーダー）。S.ptI＝編成画面で開いているセット。S.ptUse＝{k:校正バトルで使うセット, h:改変バトルで使うセット}
+   頁のスキルは1枚に1つ（PSK）。"h:…"＝改変バトル用（リーダーのときだけ効く）、"k:…"＝校正バトル用（編成に入っていれば効く。同じ種類は強い方だけ）
+   スキルの名前は頁の sk、効き目は種類と★で決まる（PSK_H・PSK_K） */
+const PT_SETS=5;
+function ptNorm(){if(!Array.isArray(S.pts))S.pts=[(S.party||[]).slice(0,PARTY_N),[],[],[],[]];
+ while(S.pts.length<PT_SETS)S.pts.push([]);S.pts=S.pts.slice(0,PT_SETS).map(a=>Array.isArray(a)?a:[]);
+ if(!S.ptUse||typeof S.ptUse!=='object')S.ptUse={k:0,h:0};['k','h'].forEach(x=>{if(!(S.ptUse[x]>=0&&S.ptUse[x]<PT_SETS))S.ptUse[x]=0});
+ if(!(S.ptI>=0&&S.ptI<PT_SETS))S.ptI=0}
+function ptSet(i){ptNorm();return S.pts[i].filter(n=>CARD[n]&&lv(n)&&!isSP(n)).slice(0,PARTY_N)}
+function partyList(sys){ptNorm();return ptSet(sys==='k'?S.ptUse.k:sys==='h'?S.ptUse.h:S.ptI)}
+function autoParty(){ptNorm();[...new Set([S.ptUse.k,S.ptUse.h])].forEach(i=>{const P=ptSet(i);if(P.length<PARTY_N){
+  const owned=CARDS.filter(c=>lv(c.n)&&!isSP(c.n)&&!P.includes(c.n)).sort((a,b)=>b.r-a.r||lv(b.n)-lv(a.n));
+  for(const c of owned){if(P.length>=PARTY_N)break;P.push(c.n)}}S.pts[i]=P})}
+const PK_A=(P,a)=>P.filter(n=>CARD[n]&&CARD[n].a===a).length;
+const PSK_H={
+ '属性':{c:()=>'条件なし',st:()=>({ok:true,p:''}),m:(n,r,a)=>a==='思想家'?[1.1,1.12,1.15][r-1]:(CARD[n].a===a?[1.2,1.25,1.3][r-1]:1),
+  d:(r,a)=>a==='思想家'?`全員の追撃 ×${[1.1,1.12,1.15][r-1]}`:`${a}の頁の追撃 ×${[1.2,1.25,1.3][r-1]}`},
+ '保護者':{c:()=>'学者・芸術家が2枚以上',st:P=>{const k=PK_A(P,'学者・芸術家');return {ok:k>=2,p:`学者・芸術家 ${k}／2`}},m:n=>CARD[n].a==='学者・芸術家'?1.6:1,d:()=>'学者・芸術家の頁の追撃 ×1.6'},
+ '会盟':{c:()=>'全員が君主（3枚以上）',st:P=>{const k=PK_A(P,'君主');return {ok:k>=3&&k===P.length,p:`君主 ${k}／${Math.max(3,P.length)}`}},m:()=>1.5,d:()=>'全員の追撃 ×1.5'},
+ '朝廷':{c:()=>'君主はリーダーだけ・ほかの4枚が臣下',st:P=>{const s=PK_A(P,'臣下'),k=PK_A(P,'君主');return {ok:k===1&&s===4,p:`臣下 ${s}／4${k>1?'（君主はリーダーだけ）':''}`}},m:()=>1.45,d:()=>'全員の追撃 ×1.45'},
+ '忠臣':{c:()=>'君主が1枚以上',st:P=>{const k=PK_A(P,'君主');return {ok:k>=1,p:`君主 ${k}／1`}},m:n=>CARD[n].a==='臣下'?1.5:1,d:()=>'臣下の頁の追撃 ×1.5'},
+ '軍閥':{c:()=>'君主がいない・臣下が3枚以上',st:P=>{const k=PK_A(P,'君主'),s=PK_A(P,'臣下');return {ok:!k&&s>=3,p:`臣下 ${s}／3${k?'（君主がいる）':''}`}},m:n=>CARD[n].a==='臣下'?1.7:1,d:()=>'臣下の頁の追撃 ×1.7'},
+ '学派':{c:()=>'学者・芸術家が3枚以上',st:P=>{const k=PK_A(P,'学者・芸術家');return {ok:k>=3,p:`学者・芸術家 ${k}／3`}},m:n=>CARD[n].a==='学者・芸術家'?1.5:1,d:()=>'学者・芸術家の頁の追撃 ×1.5'},
+ 'サロン':{c:()=>'学者・芸術家が3枚以上・君主が1枚以上',st:P=>{const g=PK_A(P,'学者・芸術家'),k=PK_A(P,'君主');return {ok:g>=3&&k>=1,p:`学者・芸術家 ${g}／3・君主 ${k}／1`}},m:()=>1.4,d:()=>'全員の追撃 ×1.4'},
+ '帝師':{c:()=>'君主が1枚以上',st:P=>{const k=PK_A(P,'君主');return {ok:k>=1,p:`君主 ${k}／1`}},m:()=>1.3,d:()=>'全員の追撃 ×1.3'},
+ '弟子':{c:()=>'学者・芸術家が2枚以上',st:P=>{const k=PK_A(P,'学者・芸術家');return {ok:k>=2,p:`学者・芸術家 ${k}／2`}},m:()=>1.3,d:()=>'全員の追撃 ×1.3'},
+ '遍歴':{c:()=>'5枚の国・王朝がすべてちがう',st:P=>{const u=new Set(P.map(n=>CARD[n].rg)).size;return {ok:P.length===5&&u===5,p:`ちがう国・王朝 ${u}／5`}},m:()=>1.45,d:()=>'全員の追撃 ×1.45'}
+};
+const PSK_K={
+ '檄文':{v:[1,1,2],d:v=>`インクの最大 ＋${v}`},
+ '弁明':{v:[1,1,2],d:v=>`インクが減るミスを、1戦に${v}回まで帳消しにする`},
+ '目録':{v:[1,2,3],d:v=>`頁を選ぶとき、ちがう頁を1枚消せる（1戦に${v}回）`},
+ '雄弁':{v:[30,40,50],d:v=>`インクを減らさずに続けるほど、一撃と追撃が強くなる（1つごとに＋5%、最大＋${v}%）`},
+ '朱筆':{v:[3,4,5],d:v=>`正しい文を触らずに通すたび、誤植の体力の${v}%のダメージ`},
+ '包囲':{v:[8,12,15],d:v=>`ボス戦で、誤植の体力 −${v}%`}
+};
+function pskOf(n){const c=CARD[n];const t=PSK[n];if(!c||!t||isSP(n))return null;const [sys,ty]=t.split(':');
+ const def=sys==='h'?PSK_H[ty]:PSK_K[ty];if(!def)return null;const r=Math.min(3,Math.max(1,c.r||1));
+ return {n,sys,t:ty,r,nm:c.sk||ty,d:sys==='h'?def.d(r,c.a):def.d(def.v[r-1]),c:sys==='h'?def.c(r,c.a):'',v:sys==='k'?def.v[r-1]:0}}
+function pskSysName(sys){return sys==='h'?'改変バトル':'校正バトル'}
+function pskLine(n){const s=pskOf(n);if(!s)return '';return `<span class="psk-tag ${s.sys}">${s.sys==='h'?'改変':'校正'}</span>${esc(s.nm)}　<small>${esc(s.d)}${s.sys==='h'?`（リーダーのとき・${esc(s.c)}）`:''}</small>`}
+/* 改変バトル：リーダースキルと追撃 */
+const KH_FOLLOW=.03;
+function khLeader(P){P=P||partyList('h');const L=P[0];if(!L)return null;const s=pskOf(L);if(!s||s.sys!=='h')return {n:L,s,on:false,none:true};
+ const st=PSK_H[s.t].st(P);return {n:L,s,on:st.ok,p:st.p}}
+function khFollowOf(n,P,ld){let m=1;if(ld&&ld.on)m=PSK_H[ld.s.t].m(n,ld.s.r,CARD[ld.n].a);return pgPow(n)*KH_FOLLOW*m}
+function khFollowPow(P){P=P||partyList('h');const ld=khLeader(P);return Math.round(P.reduce((a,n)=>a+khFollowOf(n,P,ld),0))}
+/* 校正バトル：編成に入っている校正スキル（同じ種類は強い方だけ） */
+function kbSkills(P){P=P||partyList('k');const o={};P.forEach(n=>{const s=pskOf(n);if(!s||s.sys!=='k')return;if(!o[s.t]||s.v>o[s.t].v)o[s.t]={v:s.v,n,nm:s.nm}});return o}
+function kbFollowPow(P){return Math.round((P||partyList('k')).reduce((a,n)=>a+pgPow(n)*KB_FOLLOW,0))}
 
 /* ---- ショップ（ホーム）：お菓子をGで買う ---- */
 const SHOP={t:'c',e:0,n:1};
@@ -12096,22 +12501,25 @@ function openShop(){const P=plvOf(S.gt);
 
 /* ---- 頁の育成（編成画面から） ---- */
 let PG_N=1;
-function pgDetail(n,back){const c=CARD[n];if(!c||!lv(n))return;const o=pgOf(n);const inP=(S.party||[]).includes(n);const e=eraOfCard(n);
+function pgDetail(n,back,slot){const c=CARD[n];if(!c||!lv(n))return;const o=pgOf(n);const inS=slot!=null;const e=eraOfCard(n);
  const keys=[];for(const s of SWEETS)for(const k of [e,...[0,1,2].filter(x=>x!==e)])keys.push(s.t+k);
  modal(`<div class="pg-d"><div class="pg-card">${cardHTML(n,{plv:1})}</div><div class="pg-info"><h3>${esc(n)}</h3><p class="pg-f">${esc(c.f||'')}</p>
    <div class="pg-lv"><span>Lv<b id="pgLvN">${o.lv}</b><small>／${PG_MAX}</small></span><div class="pg-bar"><i id="pgBarI" style="width:${o.max?100:Math.round(100*o.cur/o.need)}%"></i></div><small id="pgNext">${o.max?'最大レベル':`次のレベルまで あと${o.need-o.cur}`}</small></div>
-   <p class="pg-pow">校正の力 <b id="pgPowN">${pgPow(n)}</b><small>★${c.r}・${lv(n)-1}凸・${ERAS[e].k}の頁</small></p></div></div>
+   <p class="pg-pow">校正の力 <b id="pgPowN">${pgPow(n)}</b><small>★${c.r}・${lv(n)-1}凸・${ERAS[e].k}の頁</small></p>${pskOf(n)?`<p class="pg-skl">${pskLine(n)}</p>`:''}</div></div>
   ${o.max?'<p class="pg-maxed">最大レベルです。</p>':`<div class="pg-sw"><div class="pg-swh"><b>お菓子を使う</b><span class="pg-seg">${[1,5,10].map(k=>`<button data-pgn="${k}" class="${PG_N===k?'on':''}">${k}個ずつ</button>`).join('')}</span></div>
    <div class="pg-sws">${keys.map(k=>{const s=swOf(k),cnt=swN(k),same=s.e===e;return `<button class="pg-it${cnt?'':' none'}${same?' same':''}" data-sw="${k}"${cnt?'':' disabled'}>${swIcon(k)}<span class="pg-in">${SW_COL[s.e].n}の${s.n}<small class="pg-cnt">×${cnt}</small></span><span class="pg-xp">＋${pgSwExp(n,k)}${same?'<em>×3</em>':''}</span></button>`}).join('')}</div>
    ${keys.some(k=>swN(k))?'':'<p class="pg-none">お菓子を持っていません。ホームの「ショップ」でGと交換できます。</p>'}</div>`}
-  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn ${inP?'light':'red'}" id="pgParty">${inP?'編成から外す':'編成に入れる'}</button><button class="btn light" data-close>閉じる</button></div>`,back||(()=>Party()));
- document.querySelectorAll('#modal [data-pgn]').forEach(b=>b.onclick=()=>{PG_N=+b.dataset.pgn;pgDetail(n,back)});
- document.querySelectorAll('#modal [data-sw]').forEach(b=>b.onclick=()=>{const o0=pgOf(n);const u=pgFeed(n,b.dataset.sw,PG_N);if(!u){toast(o0.max?'最大レベルです':'そのお菓子を持っていません');return}
+  <div class="row" style="justify-content:center;margin-top:12px">${inS?`${slot>0?'<button class="btn red" id="pgLead">リーダーにする</button>':''}<button class="btn" id="pgSwap">入れかえる</button><button class="btn light" id="pgOut">編成から外す</button>`:''}<button class="btn light" data-close>閉じる</button></div>`,back||(()=>Party()));
+ document.querySelectorAll('#modal [data-pgn]').forEach(b=>b.onclick=()=>{PG_N=+b.dataset.pgn;pgDetail(n,back,slot)});
+  document.querySelectorAll('#modal [data-sw]').forEach(b=>b.onclick=()=>{const o0=pgOf(n);const u=pgFeed(n,b.dataset.sw,PG_N);if(!u){toast(o0.max?'最大レベルです':'そのお菓子を持っていません');return}
   save();const o1=pgOf(n);
   /* 画面を作り直さず、その場で数を更新して経験値の棒を伸ばす */
   document.querySelectorAll('#modal [data-sw]').forEach(x=>{const c=swN(x.dataset.sw);const t=x.querySelector('.pg-cnt');if(t)t.textContent='×'+c;x.disabled=!c;x.classList.toggle('none',!c)});
-  pgGrow(n,o0,o1,()=>{if(o1.max)pgDetail(n,back)})});
- $('#pgParty').onclick=()=>{S.party=S.party||[];if(inP)S.party=S.party.filter(x=>x!==n);else{if(partyList().length>=PARTY_N){toast(`編成は${PARTY_N}枚までです。先に外す頁を選んでください`);return}S.party=partyList().concat([n])}save();closeModal()}}
+  pgGrow(n,o0,o1,()=>{if(o1.max)pgDetail(n,back,slot)})});
+ if(inS){const i=S.ptI;const P=ptSet(i);
+  const lb=$('#pgLead');if(lb)lb.onclick=()=>{const Q=P.filter(x=>x!==n);Q.unshift(n);S.pts[i]=Q;save();closeModal()};
+  $('#pgSwap').onclick=()=>{closeModal(true);PartyPick(slot)};
+  $('#pgOut').onclick=()=>{S.pts[i]=P.filter(x=>x!==n);save();closeModal()}}}
 
 /* 経験値の棒を o0 から o1 までのばす。レベルが上がるたびに棒が満タン→0にもどり、まわりがうっすら光る */
 let PG_ANIM=0;
@@ -12204,8 +12612,9 @@ const KB_TUT_LINES=[{t:'メソポタミア南部では、シュメール人が�
 /* バトルを始める（ストーリーの act:battle／チュートリアル） */
 function Battle(k,opt){opt=opt||{};const tut=!!opt.tutorial;if(KB&&KB.raf)cancelAnimationFrame(KB.raf);const pool=tut?KB_TUT_LINES:kbPool(k);const used=new Map();
  let script;if(tut){const me=Object.assign(kbFromK(k),{fixed:true,ord:1});script=[{open:'この法典、書き換えてやった！',lines:[KB_TUT_LINES[0],me,KB_TUT_LINES[1]]}]}else script=kbScript(k,pool,used);
- const max=tut?50:kbHP(k.ch,k.boss);
- KB={k,opt,used,ch:k.ch||1,max,hp:max,hp0:max,ink:KB_INK,wave:-1,script,pool,queue:[],cur:null,raf:0,paused:false,busy:false,fixedHit:0,fixedNeed:script.reduce((a,w)=>a+w.lines.filter(l=>l.fixed&&l.main).length,0),log:[],miss:0,wrong:0,t0:Date.now(),
+ const SK=tut?{}:kbSkills();const inkMax=KB_INK+(SK['檄文']?SK['檄文'].v:0);
+ const max=tut?50:Math.round(kbHP(k.ch,k.boss)*(k.boss&&SK['包囲']?1-SK['包囲'].v/100:1));
+ KB={k,opt,used,ch:k.ch||1,max,hp:max,hp0:max,ink:inkMax,inkMax,sk:SK,save:SK['弁明']?SK['弁明'].v:0,mok:SK['目録']?SK['目録'].v:0,streak:0,wave:-1,script,pool,queue:[],cur:null,raf:0,paused:false,busy:false,fixedHit:0,fixedNeed:script.reduce((a,w)=>a+w.lines.filter(l=>l.fixed&&l.main).length,0),log:[],miss:0,wrong:0,t0:Date.now(),
   sp:tut?0:(KB_SPEEDS[CFG.kbs]?+CFG.kbs:1)};
  kbRender();
  const go=()=>kbIntro(()=>{KB.t0=Date.now();kbNextWave()});
@@ -12215,20 +12624,22 @@ function kbRender(){const k=KB.k,tut=KB.opt.tutorial;let hero='';try{const hk=he
  const bg=tut?(IMG['背景_ホーム']||''):bgOf(KB.ch,PL&&PL.ch===KB.ch?PL.bg:null);
  show(`<div class="kb" id="kb"><div class="kb-bg" style="background-image:url(${bg})"></div><div class="kb-shade"></div>
   <div class="kb-hud"><div class="kb-box"><div class="lb">インク</div><div class="kb-ink" id="kbInk"></div></div>
-   <div class="kb-ctl"><span class="kb-ttl">${tut?'チュートリアル':'校正バトル'}${k.boss&&!tut?'　ボス':''}</span><span class="kb-btns"><button id="kbSp">速さ：${KB_SPEEDS[KB.sp].n}</button>${tut?'':'<button id="kbPause">一時停止</button>'}</span></div>
+   <div class="kb-ctl"><span class="kb-ttl">${tut?'チュートリアル':'校正バトル'}${k.boss&&!tut?'　ボス':''}</span><span class="kb-sk" id="kbSk"></span><span class="kb-btns"><button id="kbSp">速さ：${KB_SPEEDS[KB.sp].n}</button>${tut?'':'<button id="kbPause">一時停止</button>'}</span></div>
    <div class="kb-box kb-hpbox"><div class="lb">${esc(kbFoeName())}<span id="kbWv"></span></div><div class="kb-hp"><i id="kbHpB"></i></div><div class="kb-hpn" id="kbHpN"></div></div></div>
   <div class="kb-book" id="kbBook"><div class="kb-bt">本の頁　―　${tut?'メソポタミア':esc(CHNAME[KB.ch]||'')+(CHT&&CHT[KB.ch]?'　'+esc(CHT[KB.ch]):'')}</div><div id="kbBody"></div></div>
   <div class="kb-hero kb-act" id="kbHero">${hero?`<img id="kbHeroImg" src="${hero}" alt="" draggable="false">`:'<img id="kbHeroImg" alt="" draggable="false">'}</div>
   ${IMG['SD_シミ']?`<div class="kb-shimi kb-act"><img src="${IMG['SD_シミ']}" alt="" draggable="false"></div>`:''}
   <div class="kb-foe kb-act${k.boss?' boss':''}" id="kbFoe">${blobSVG(k.boss,k.en)}</div><div class="kb-fname">${esc(kbFoeName())}</div>
   <div class="kb-lane" id="kbLane"></div><div class="kb-toast" id="kbToast"></div>
-  <div class="kb-hand" id="kbHand"><div class="q" id="kbQ"></div><div class="row" id="kbRow"></div><button class="cancel" id="kbCancel">やっぱり正しい文だった（戻る）</button></div>
+  <div class="kb-hand" id="kbHand"><div class="q" id="kbQ"></div><div class="row" id="kbRow"></div><button class="kb-mok" id="kbMok"></button><button class="cancel" id="kbCancel">やっぱり正しい文だった（戻る）</button></div>
  </div>`);
  $('#kbSp').onclick=()=>{KB.sp=(KB.sp+1)%KB_SPEEDS.length;$('#kbSp').textContent='速さ：'+KB_SPEEDS[KB.sp].n;if(!KB.opt.tutorial){CFG.kbs=KB.sp;saveCfg()}};
  const pb=$('#kbPause');if(pb)pb.onclick=kbPause;kbHud()}
-function kbHud(){const i=$('#kbInk');if(!i)return;i.innerHTML=Array.from({length:KB_INK},(_,j)=>`<span class="${j<KB.ink?'':'off'}"></span>`).join('');
+function kbHud(){const i=$('#kbInk');if(!i)return;i.innerHTML=Array.from({length:KB.inkMax},(_,j)=>`<span class="${j<KB.ink?'':'off'}"></span>`).join('');
  $('#kbHpB').style.width=Math.max(0,100*KB.hp/KB.max)+'%';$('#kbHpN').textContent=`${Math.max(0,KB.hp)}／${KB.max}`;
- const w=$('#kbWv');if(w)w.textContent=KB.wave>=0?`　第${KB.wave+1}波`:''}
+ const w=$('#kbWv');if(w)w.textContent=KB.wave>=0?`　第${KB.wave+1}波`:'';const sk=$('#kbSk');if(sk)sk.innerHTML=kbSkHTML()}
+function kbSkHTML(){const o=KB.sk||{};const L=[];if(o['檄文'])L.push(`檄文 インク＋${o['檄文'].v}`);if(o['包囲']&&KB.k.boss)L.push(`包囲 −${o['包囲'].v}%`);if(o['弁明'])L.push(`弁明 残り${KB.save}`);if(o['目録'])L.push(`目録 残り${KB.mok}`);if(o['雄弁'])L.push(`雄弁 ＋${kbYuben()}%`);if(o['朱筆'])L.push(`朱筆 ${o['朱筆'].v}%`);return L.map(t=>`<span>${t}</span>`).join('')}
+function kbYuben(){const o=KB.sk&&KB.sk['雄弁'];return o?Math.min(o.v,KB.streak*5):0}
 function kbSpeed(){return KB_SPEEDS[KB.sp].v}
 function kbSleep(ms){return new Promise(r=>setTimeout(r,ms))}
 function kbAlive(){return KB&&$('#kb')}
@@ -12251,7 +12662,7 @@ function kbIntro(go){if(!KB.opt.tutorial&&S.kbSeen){go();return}
   <p class="kb-note">間違った文は、1回に1つか2つ。正しい頁を出すと、編成した頁も追撃してくれます。上の「速さ」で、文の流れる速さを変えられます。</p>
   <div class="row" style="justify-content:center"><button class="btn red" id="kbGo">はじめる</button></div>`,()=>{$('#kbGo').onclick=()=>{kbClosePanel();if(!KB.opt.tutorial){S.kbSeen=1;save()}go()}})}
 function kbPause(){if(!kbAlive()||KB.busy||$('#kbPanel'))return;KB.paused=true;
- kbPanel(`<h3>一時停止</h3><p class="kb-note" style="text-align:center">残りインク ${KB.ink}／${KB_INK}　・　誤植の体力 ${Math.max(0,KB.hp)}／${KB.max}</p>
+ kbPanel(`<h3>一時停止</h3><p class="kb-note" style="text-align:center">残りインク ${KB.ink}／${KB.inkMax}　・　誤植の体力 ${Math.max(0,KB.hp)}／${KB.max}</p>
   <div class="row" style="justify-content:center"><button class="btn red" id="kbRes">続ける</button><button class="btn light" id="kbRe">最初からやり直す</button></div>`,()=>{
   $('#kbRes').onclick=()=>{kbClosePanel();KB.paused=false};$('#kbRe').onclick=()=>{cancelAnimationFrame(KB.raf);const k=KB.k,o=KB.opt;kbClosePanel();Battle(k,o)}})}
 
@@ -12271,11 +12682,14 @@ function kbFire(r){const lane=$('#kbLane');if(!lane)return;lane.innerHTML='';con
 function kbWrite(r,fixed){const b=$('#kbBody');if(!b)return;const d=document.createElement('div');d.className='ln'+(fixed?' fx':'');d.innerHTML=fixed?kbFixedHTML(r):esc(r.t);b.appendChild(d);
  const bk=$('#kbBook');if(bk)bk.scrollTop=bk.scrollHeight}
 function kbHurt(msg){if(KB.opt.tutorial&&KB.ink<=1){kbToast(msg+'（練習なのでインクは減らない）','#ffd9a0');return}
+ KB.streak=0;if(KB.save>0){KB.save--;kbHud();kbAnim('#kbHero','hurt');kbToast(msg+`　弁明：インクは減らない（残り${KB.save}回）`,'#cfe3ff');return}
  KB.ink=Math.max(0,KB.ink-1);kbHud();kbAnim('#kbHero','hurt');FX.shake('#kb');kbToast(msg+'　インク −1','#ffb3ad')}
 async function kbArrive(r){r.done=true;cancelAnimationFrame(KB.raf);
  if(r.bad){KB.miss++;r.el.classList.add('flash');kbHurt('書きこまれた！');await kbSleep(700);if(!kbAlive())return;r.el.classList.add('pass');await kbSleep(350);
   if(KB.ink<=0)return kbLose();kbToast('間違った一文が、もう一度来る！','#ffd9a0');await kbSleep(900);KB.queue.push(Object.assign({},r,{el:null,done:false}))}
- else{r.el.classList.add('pass');kbWrite(r,false);await kbSleep(380)}
+ else{r.el.classList.add('pass');kbWrite(r,false);KB.streak++;const sh=KB.sk&&KB.sk['朱筆'];
+  if(sh&&!KB.opt.tutorial){const d=Math.max(1,Math.round(KB.max*sh.v/100));KB.hp-=d;if(KB.hp<=0&&!kbFixedOK())KB.hp=1;kbAnim('#kbFoe','hit');const fr=$('#kbFoe').getBoundingClientRect();kbDmgNum(`朱筆 ${d}`,fr.left+fr.width*.5,fr.top+fr.height*.3,'sub')}
+  kbHud();await kbSleep(380);if(!kbAlive())return;if(KB.hp<=0&&kbFixedOK())return kbWin()}
  kbNext()}
 async function kbTap(r){KB.paused=true;
  if(!r.bad){KB.wrong++;r.el.classList.add('flash');kbHurt('それは正しい文だよ');await kbSleep(800);if(!kbAlive())return;if(KB.ink<=0){cancelAnimationFrame(KB.raf);return kbLose()}KB.paused=false;return}
@@ -12287,6 +12701,9 @@ function kbOpenHand(r){const row=$('#kbRow');if(!row)return;r.hand=r.hand||kbHan
  $('#kbQ').textContent=r.add?'この一文は、この時代にはないこと。それを知っている頁は？':r.ng.kind==='証人'?'この文が本当はいつ・どこのことか、知っている頁は？':'この一文を正せる頁は？';
  $('#kbHand').classList.add('on');
  row.querySelectorAll('.kb-card').forEach(b=>b.onclick=()=>kbPickCard(r,b.dataset.n,b));
+ const mk=$('#kbMok');if(mk){const can=()=>KB.mok>0&&[...row.querySelectorAll('.kb-card')].some(b=>!b.disabled&&b.dataset.n!==r.ng.who);
+  const upd=()=>{mk.style.display=KB.sk&&KB.sk['目録']?'':'none';mk.disabled=!can();mk.textContent=`目録：ちがう頁を1枚消す（残り${KB.mok}回）`};upd();
+  mk.onclick=()=>{if(!can())return;const L=[...row.querySelectorAll('.kb-card')].filter(b=>!b.disabled&&b.dataset.n!==r.ng.who);const b=L[Math.floor(Math.random()*L.length)];b.disabled=true;b.classList.add('gone');KB.mok--;upd();kbHud()}}
  $('#kbCancel').onclick=()=>{$('#kbHand').classList.remove('on');r.el.classList.remove('frozen');r.el.querySelector('.txt').textContent=kbWrongText(r);KB.paused=false}}
 function kbDmgNum(t,x,y,cls=''){const st=$('#kb');if(!st)return;const d=document.createElement('div');d.className='kb-dmg '+cls;d.textContent=t;d.style.left=x+'px';d.style.top=y+'px';st.appendChild(d);setTimeout(()=>d.remove(),1000)}
 async function kbPickCard(r,n,b){if(KB.busy)return;
@@ -12294,7 +12711,7 @@ async function kbPickCard(r,n,b){if(KB.busy)return;
  KB.busy=true;$('#kbHand').classList.remove('on');cancelAnimationFrame(KB.raf);r.done=true;const c=CARD[n]||{};const own=lv(n)>0&&!isSP(n);
  await kbCut({img:IMG[n],n,who:n,small:own?`頁をつきつけた！　Lv${pgLv(n)}`:'写本をつきつけた！',say:esc(c.f||''),ms:1300});if(!kbAlive())return;
  r.el.classList.remove('frozen');r.el.querySelector('.txt').innerHTML=kbFixedHTML(r);kbAnim('#kbHero','slide');await kbSleep(260);if(!kbAlive())return;
- const mul=KB.wave>=3&&!KB.opt.tutorial?2:1;const dmg=(own?pgPow(n):KB_COPY)*mul;const fol=Math.round(kbFollowPow()*mul);
+ KB.streak++;const yb=1+kbYuben()/100;const mul=(KB.wave>=3&&!KB.opt.tutorial?2:1)*yb;const dmg=Math.round((own?pgPow(n):KB_COPY)*mul);const fol=Math.round(kbFollowPow()*mul);if(yb>1)kbToast(`雄弁 ＋${kbYuben()}%`,'#ffe6a8');kbHud();
  if(r.fixed)KB.fixedHit++;
  const fr=$('#kbFoe').getBoundingClientRect();
  KB.hp-=dmg;if(KB.hp<=0&&!kbFixedOK())KB.hp=1;kbHud();kbAnim('#kbFoe','hit');FX.flash('#ffe6a8');kbDmgNum(dmg,fr.left+fr.width*.2,fr.top+fr.height*.2);
@@ -12308,7 +12725,7 @@ function kbWin(){cancelAnimationFrame(KB.raf);const k=KB.k,o=KB.opt,tut=!!o.tuto
  let gmsg='';if(!tut&&k.id){S.kb=S.kb||{};const c=S.kb[k.id]||0;S.kb[k.id]=c+1;const g=c?Math.max(1,Math.round(kbGold(k)*.1)):kbGold(k);boxAdd(`校正バトル　${CHNAME[k.ch]||''}${c?'':'　はじめてクリア'}`,'g',g);gmsg=`${gFmt(g)}G${c?'':'（はじめてのクリア）'}が、ホームの受け取りボックスに届いた。`;saveNow()}
  const sec=Math.round((Date.now()-KB.t0)/1000);const ex=k.mk&&k.mk.extra;
  setTimeout(()=>{if(!kbAlive())return;kbPanel(`<h3>本の頁を直した</h3>
-  <p class="kb-sum">直した誤植 <b>${KB.log.length}</b>か所　・　残りインク <b>${KB.ink}</b>／${KB_INK}　・　見逃し ${KB.miss}回　・　まちがったタップ ${KB.wrong}回　・　${Math.floor(sec/60)}分${sec%60}秒</p>
+  <p class="kb-sum">直した誤植 <b>${KB.log.length}</b>か所　・　残りインク <b>${KB.ink}</b>／${KB.inkMax}　・　見逃し ${KB.miss}回　・　まちがったタップ ${KB.wrong}回　・　${Math.floor(sec/60)}分${sec%60}秒</p>
   ${gmsg?`<p class="kb-gain">${GICO}${gmsg}</p>`:''}
   <div class="kb-fixes">${KB.log.map(x=>`<div class="kb-fix">${kbFixedHTML(x.r)}</div>${x.r.ng.cm?`<p class="kb-cm">${esc(x.r.ng.cm)}</p>`:''}`).join('')}</div>
   ${ex?kbShimiHTML(esc(ex)):''}
@@ -12317,7 +12734,7 @@ function kbLose(){cancelAnimationFrame(KB.raf);const l=$('#kbLane');if(l)l.inner
  kbPanel(`<h3>インクが切れた</h3>${kbShimiHTML('大丈夫、本はまだ直せるよ。人物の名前と、その人が<b>どこで・いつ</b>何をしたかを、もう一度見てみようか。')}
   <div class="row" style="justify-content:center"><button class="btn red" id="kbAgain">この波からやり直す</button></div>`,()=>{$('#kbAgain').onclick=()=>{kbClosePanel();
    /* その波のはじめにもどす（直した台本の誤植の数も戻す） */
-   KB.fixedHit=KB.log.filter(x=>x.r.fixed).length;KB.ink=KB_INK;KB.hp=KB.hp0;KB.paused=false;KB.busy=false;KB.wave--;kbNextWave()}})}
+   KB.fixedHit=KB.log.filter(x=>x.r.fixed).length;KB.ink=KB.inkMax;KB.streak=0;KB.hp=KB.hp0;KB.paused=false;KB.busy=false;KB.wave--;kbNextWave()}})}
 
 /* =====================================================================
    改変バトル（旧バトル。校正バトルと半々で使う）
@@ -12331,19 +12748,18 @@ function kbLose(){cancelAnimationFrame(KB.raf);const l=$('#kbLane');if(l)l.inner
 let KH=null;
 function khMult(){const k=KH.k;const c=CARD[k.who];let m=1;const notes=[];
  if(c&&lv(k.who)&&!isSP(k.who)){const b=.5+.1*(lv(k.who)-1)+.01*(pgLv(k.who)-1);m+=b;notes.push(`頁の持ち主＋${Math.round(b*100)}%`)}
- const pn=partyList().length;if(pn){m+=.05*pn;notes.push(`編成＋${pn*5}%`)}
  return {m,notes}}
-function KaihenBattle(k,opt){opt=opt||{};const max=k.boss?200:100;
+function KaihenBattle(k,opt){opt=opt||{};const max=k.boss?400:200;
  KH={k,opt,hp:max,max,gauge:0,used:new Set(),ch:k.ch||1};khRender();
  const go=()=>{if(k.boss)khBossCut(khAsk);else khAsk()};
  if(S.khSeen){go();return}S.khSeen=1;save();
- modal(`<h3>改変バトル</h3><p style="line-height:1.9">この誤植は、本の一文を書き換えている。<br>① 下線の部分を正せる<b>人物</b>を選ぶ　② 下線の部分を<b>正しい内容</b>に直す<br>体力が残っていたら、問題に答えて追撃しよう。まちがえると改変ゲージがたまり、3つたまると最初からやり直しになる。</p><div class="row" style="justify-content:center"><button class="btn red" data-close>はじめる</button></div>`,go)}
+ modal(`<h3>改変バトル</h3><p style="line-height:1.9">この誤植は、本の一文を書き換えている。<br>① 下線の部分を正せる<b>人物</b>を選ぶ　② 下線の部分を<b>正しい内容</b>に直す<br>正しく直すたびに、改変バトル用の編成の頁が追撃する（リーダースキルで強くなる）。体力が残っていたら、問題に答えてさらに攻撃しよう。まちがえると改変ゲージがたまり、3つたまると最初からやり直しになる。</p><div class="row" style="justify-content:center"><button class="btn red" data-close>はじめる</button></div>`,go)}
 function khBossCut(cb){const bt=$('#battle');if(!bt){cb();return}
  const o=document.createElement('div');o.className='bosscut';
  o.innerHTML=`<div class="bc-band"></div><div class="bc-in"><span class="bc-eye">WARNING</span><b class="bc-t">巨大な誤植が現れた！</b><span class="bc-s">ボス戦　──　改変ゲージに気をつけよう</span></div>`;
  let done=false;const fin=()=>{if(done)return;done=true;o.classList.add('out');setTimeout(()=>{o.remove();cb()},FX.reduce()?0:280)};
  o.onclick=fin;bt.appendChild(o);if(!FX.reduce()){FX.shake('#battle','big');setTimeout(()=>FX.flash('#ff6a5a'),120)}setTimeout(fin,FX.reduce()?900:2100)}
-function khRender(){const k=KH.k;const own=partyList();const hp=HELPER[KH.ch]||HELPER[1];
+function khRender(){const k=KH.k;const own=partyList('h');const ld=khLeader(own);
  show(`<div class="bt" id="battle"><div class="bt-bg" style="background-image:url(${bgOf(KH.ch,PL&&PL.ch===KH.ch?PL.bg:null)})"></div><div class="bt-shade"></div>
   <div class="scr-title">改変バトル${k.boss?'<br>ボス':''}</div>
   <div class="bt-hud"><div class="bt-hp"><i id="hpb" style="width:${100*KH.hp/KH.max}%"></i></div><div class="bt-hpn" id="hpn">${k.boss?'巨大な誤植':'誤植'}　${KH.hp}／${KH.max}</div>
@@ -12351,7 +12767,8 @@ function khRender(){const k=KH.k;const own=partyList();const hp=HELPER[KH.ch]||H
   <div class="gc-top">${coinsHTML([eraOfCh(KH.ch)])}</div>
   <div class="bt-enemy ${k.boss?'boss':''} ${IMG['誤植']?'img':''}" id="enemy"><div class="blob">${blobSVG(k.boss,k.en)}</div></div>
   <div class="bt-ms parch" id="bms"></div><div class="bt-q" id="bq"></div>
-  <div class="bt-party">${own.map(n=>cardHTML(n)).join('')}${hp&&CARD[hp]?`<span class="sep"></span><div class="helper">${cardHTML(hp,{forceOwn:true,noLv:true})}</div>`:''}</div></div>`)}
+  <div class="bt-party">${own.map(n=>cardHTML(n)).join('')}</div>${ld&&!ld.none?`<div class="bt-ld ${ld.on?'on':''}">リーダー ${esc(ld.n)}「${esc(ld.s.nm)}」　${ld.on?esc(ld.s.d):'条件がそろっていない'}</div>`:''}</div>`)}
+function khFollowHit(){const f=khFollowPow();if(f<=0)return 0;setTimeout(()=>{if(!KH)return;KH.hp-=f;khHud();FX.shake('#enemy','');const bt=$('#battle');if(!bt)return;const d=document.createElement('div');d.className='dmgnum sub';d.textContent='追撃 '+f;bt.appendChild(d);setTimeout(()=>d.remove(),1150)},420);return f}
 function khHud(){const k=KH.k;const n=$('#hpn'),b=$('#hpb');if(!n||!b)return;n.textContent=`${k.boss?'巨大な誤植':'誤植'}　${Math.max(0,KH.hp)}／${KH.max}`;b.style.width=Math.max(0,100*KH.hp/KH.max)+'%';
  document.querySelectorAll('.bt-gauge span').forEach((s,i)=>s.classList.toggle('on',i<KH.gauge))}
 function khText(k,state){let t=esc(k.t);const s=esc(k.slot);
@@ -12380,7 +12797,7 @@ function khCut(name,cb){if(FX.reduce()){cb();return}const c=CARD[name];const bt=
 function khWhat(b){const k=KH.k;const v=b.dataset.v;lockSlips('#o2',k.ok);
  const tm=khMult();const ok=v===k.ok;if(!ok){b.classList.add('wrong');KH.gauge++}
  const dmg=Math.round((ok?50:25)*tm.m);
- const after=()=>{khHit(dmg,ok);if(ok)$('#bms').innerHTML=khText(k,'fixed');
+ const after=()=>{khHit(dmg,ok);const fo=ok?khFollowHit():0;if(fo)tm.notes.push(`追撃 ${fo}`);if(ok)$('#bms').innerHTML=khText(k,'fixed');
   setTimeout(()=>{$('#bq').innerHTML=noteHTML(ok?'ok':'ng',ok?'誤植を正した！':'内容がちがう……（人物は正解）',`${dmg}ダメージ${tm.notes.length?'　'+tm.notes.join('、'):''}${ok?'':'　改変ゲージ＋1'}`,`${ok?'':`正しくは「<b>${esc(k.ok)}</b>」。<br>`}${esc(k.cm||'')}`,'つぎへ',false);$('#nx').onclick=khAfter},700)};
  if(ok&&lv(k.who))setTimeout(()=>khCut(k.who,after),350);else setTimeout(after,350)}
 function khAfter(){const nb=$('#nx');if(nb){if(nb.disabled)return;nb.disabled=true}if(KH.hp<=0)return khWin();if(KH.gauge>=3)return khLose();khFollow()}
@@ -12389,8 +12806,8 @@ function khFollow(){const base=Q.filter(q=>q.ch===KH.ch&&q.a&&q.d&&!q.q.includes
  $('#bms').innerHTML=`<p class="lead">追撃！　正しい答えを選んで、誤植を弱らせよう。</p><p class="text">${qHTML(q.q)}</p>`;
  $('#bq').innerHTML=`<p class="prompt">答えを選ぼう</p>${khSlips(shuffle([q.a,...q.d]),'o3',false)}`;
  document.querySelectorAll('#o3 .slip').forEach(b=>b.onclick=()=>{lockSlips('#o3',q.a);const ok=b.dataset.v===q.a;let d=0;
-  if(ok){d=Math.round(20*khMult().m);khHit(d,false)}else{b.classList.add('wrong');KH.gauge++;khHud();FX.shake('#battle')}
-  setTimeout(()=>{$('#bq').innerHTML=noteHTML(ok?'ok':'ng',ok?'正解！':'不正解……',ok?`${d}ダメージ`:'改変ゲージ＋1',`${ok?'':`正しくは<b>${esc(q.a)}</b>。`}${exHTML(q)}`,'つぎへ',!!q.n);$('#nx').onclick=khAfter},650)})}
+  let fo=0;if(ok){d=Math.round(20*khMult().m);khHit(d,false);fo=khFollowHit()}else{b.classList.add('wrong');KH.gauge++;khHud();FX.shake('#battle')}
+  setTimeout(()=>{$('#bq').innerHTML=noteHTML(ok?'ok':'ng',ok?'正解！':'不正解……',ok?`${d}ダメージ${fo?`　追撃 ${fo}`:''}`:'改変ゲージ＋1',`${ok?'':`正しくは<b>${esc(q.a)}</b>。`}${exHTML(q)}`,'つぎへ',!!q.n);$('#nx').onclick=khAfter},650)})}
 function khWin(){const k=KH.k,o=KH.opt;FX.shake('#enemy','big');khInk(true);
  let gmsg='';if(k.id){S.kb=S.kb||{};const c=S.kb[k.id]||0;S.kb[k.id]=c+1;const g=c?Math.max(1,Math.round(kbGold(k)*.1)):kbGold(k);boxAdd(`改変バトル　${CHNAME[k.ch]||''}${c?'':'　はじめてクリア'}`,'g',g);gmsg=`<br>${GICO}${gFmt(g)}G${c?'':'（はじめてのクリア）'}が、ホームの受け取りボックスに届いた。`;saveNow()}
  setTimeout(()=>modal(`<h3>誤植を修正した</h3><p style="line-height:1.8;text-align:center">本の記述が元に戻った。${gmsg}</p><div class="row" style="justify-content:center"><button class="btn" data-close>ストーリーにもどる</button></div>`,()=>{KH=null;if(o.done)o.done()}),700)}
@@ -12893,23 +13310,70 @@ function chooseCard(title,cb,opt={}){const pool=opt.pool||gachaPool();
   $('#cfY').onclick=()=>{closeModal(true);cb(n)};$('#cfN').onclick=()=>{closeModal(true);chooseCard(title,cb,opt)}})}
 
 /* ---------- party ---------- */
-/* 編成（5枚）と頁の育成。頁をタップすると育成の画面（お菓子で経験値・編成の出し入れ） */
-let PT_F=-1;
-function Party(){const all=CARDS.filter(c=>lv(c.n)&&!isSP(c.n));const owned=all.filter(c=>PT_F<0||eraOfCard(c.n)===PT_F).sort((a,b)=>pgPow(b.n)-pgPow(a.n)||b.r-a.r);const P=partyList();
- show(`<div class="screen pt-screen"><button class="gc-back tl" data-go="home">戻る</button><div class="gc-title hd-ttl">編成</div><div class="gc-top">${gCoinHTML()}</div><div class="scroll">
- <div class="pane paper"><h3>連れていく頁（${PARTY_N}枚まで）</h3><div class="slots">${Array.from({length:PARTY_N},(_,i)=>P[i]?`<div data-pc="${esc(P[i])}">${cardHTML(P[i],{plv:1})}</div>`:`<div class="slot-empty">空き</div>`).join('')}</div>
- <p class="bonus">校正バトルで誤植を正すたびに、編成した頁がそれぞれの校正の力の2割で追撃します。いまの追撃の力：<b>${kbFollowPow()}</b><br>頁をタップすると、育成（お菓子で経験値）と、編成の出し入れができます。お菓子はホームの「ショップ」で買えます。</p></div>
- <div class="pane paper"><h3>手持ちの頁</h3><div class="pt-filter">${[[-1,'すべて'],[0,'古代'],[1,'中世'],[2,'近世']].map(([e,t])=>`<button data-pf="${e}" class="${PT_F===e?'on':''}">${t}</button>`).join('')}</div>
- ${owned.length?`<div class="grid">${owned.map(c=>`<div data-pc="${esc(c.n)}">${cardHTML(c.n,{plv:1})}</div>`).join('')}</div>`:all.length?'<p>この時代の頁は、まだ持っていません。</p>':'<p>まだ頁を持っていません。ストーリーを進めるか、頁をめくってみましょう。</p>'}</div></div></div>`);
- document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{PT_F=+b.dataset.pf;Party()});
- document.querySelectorAll('[data-pc]').forEach(d=>d.onclick=()=>pgDetail(d.dataset.pc,()=>Party()))}
+/* 編成（5セット）。頁をタップ＝育成・入れかえ・リーダー、空き枠をタップ＝頁を選ぶ */
+let PT_F=-1,PT_AT='',PT_SY='',PT_SORT='pow',PT_Q='';
+function ptCap(n){const s=pskOf(n);return s?`<div class="pt2-cap"><i class="${s.sys}">${s.sys==='h'?'改変':'校正'}</i>${esc(s.nm)}</div>`:'<div class="pt2-cap"></div>'}
+function Party(){ptNorm();const i=S.ptI;const P=ptSet(i);const ld=khLeader(P);const ks=kbSkills(P);
+ const tabs=Array.from({length:PT_SETS},(_,j)=>`<button data-pts="${j}" class="${j===i?'on':''}">編成${j+1}<span class="pt2-use-t">${S.ptUse.k===j?'<i class="k">校正</i>':''}${S.ptUse.h===j?'<i class="h">改変</i>':''}</span></button>`).join('');
+ const slots=Array.from({length:PARTY_N},(_,j)=>P[j]?`<div class="pt2-slot" data-ps="${j}">${j===0?'<span class="pt2-ldr">リーダー</span>':''}${cardHTML(P[j],{plv:1})}${ptCap(P[j])}</div>`
+  :j===P.length?`<button class="pt2-slot empty" data-pe="${j}"><b>＋</b>頁を追加</button>`:`<div class="pt2-slot empty off"></div>`).join('');
+ let ldH;
+ if(!ld)ldH='<p class="pt2-none">頁を入れると、1枚目がリーダーになります。</p>';
+ else if(ld.none)ldH=`<div class="pt2-ld"><span class="pt2-face" style="background-image:url(${IMG[ld.n]||''})"></span><div><b class="pt2-nm">${esc(ld.n)}</b><p class="pt2-none">このリーダーのスキルは<b>校正バトル用</b>なので、改変バトルのリーダースキルはありません。改変バトルで使うなら、<span class="psk-tag h">改変</span>の頁をリーダーにしましょう。</p></div></div>`;
+ else ldH=`<div class="pt2-ld"><span class="pt2-face" style="background-image:url(${IMG[ld.n]||''})"></span><div><b class="pt2-nm">${esc(ld.n)}</b><div class="pt2-skn">${esc(ld.s.nm)}</div><p class="pt2-skd">${esc(ld.s.d)}</p>
+  <p class="pt2-cond ${ld.on?'on':''}">${ld.on?'✓ 発動中':'条件がそろっていない'}　<small>条件：${esc(ld.s.c)}${ld.p?`（いま ${esc(ld.p)}）`:''}</small></p></div></div>`;
+ const kl=P.map(n=>pskOf(n)).filter(s=>s&&s.sys==='k');
+ const ksH=kl.length?kl.map(s=>{const on=ks[s.t]&&ks[s.t].n===s.n;return `<div class="pt2-ki ${on?'on':''}"><span class="pt2-ck">${on?'✓':''}</span><div><b>${esc(s.nm)}</b><small>${esc(s.n)}</small></div><p>${esc(s.d)}${on?'':'<br><em>同じ種類のスキルが重なっているので、強い方だけが効きます</em>'}</p></div>`}).join('')
+  :'<p class="pt2-none">この編成には、校正バトル用のスキルを持つ頁がいません。</p>';
+ show(`<div class="screen pt-screen pt2"><button class="gc-back tl" data-go="home">戻る</button><div class="gc-title hd-ttl">編成</div><div class="gc-top">${gCoinHTML()}</div><div class="scroll">
+ <div class="pt2-tabs">${tabs}</div>
+ <div class="pt2-bar"><span class="pt2-cnt">連れていく頁 <b>${P.length}／${PARTY_N}</b></span>
+  <span class="pt2-use">この編成を使うバトル <button data-use="k" class="${S.ptUse.k===i?'on':''}">校正バトル</button><button data-use="h" class="${S.ptUse.h===i?'on':''}">改変バトル</button></span>
+  <span class="pt2-pow">追撃の力　校正 <b>${kbFollowPow(P)}</b>　改変 <b>${khFollowPow(P)}</b><button class="pt2-q" id="ptHelp" aria-label="説明">？</button></span></div>
+ <div class="pt2-slots">${slots}</div>
+ <p class="pt2-hint">頁をタップすると、育成・入れかえ・リーダーの変更ができます。</p>
+ <div class="pt2-sk"><section class="pt2-box"><h4>リーダースキル<small>改変バトル</small></h4>${ldH}</section>
+  <section class="pt2-box"><h4>校正スキル<small>校正バトル</small></h4>${ksH}</section></div></div></div>`);
+ document.querySelectorAll('[data-pts]').forEach(b=>b.onclick=()=>{S.ptI=+b.dataset.pts;save();Party()});
+ document.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{S.ptUse[b.dataset.use]=i;save();toast(`${pskSysName(b.dataset.use)}では編成${i+1}を使います`);Party()});
+ document.querySelectorAll('[data-ps]').forEach(d=>d.onclick=()=>pgDetail(P[+d.dataset.ps],()=>Party(),+d.dataset.ps));
+ document.querySelectorAll('[data-pe]').forEach(d=>d.onclick=()=>PartyPick(+d.dataset.pe));
+ $('#ptHelp').onclick=()=>modal(`<h3>編成とスキル</h3><p style="line-height:1.9">編成は5つまで保存できます。「この編成を使うバトル」で、校正バトルと改変バトルにどの編成を連れていくか選びます。<br>
+  頁のスキルは1枚に1つで、<span class="psk-tag k">校正</span>か<span class="psk-tag h">改変</span>のどちらかのバトルでだけ効きます。<br>
+  ・<b>校正スキル</b>：編成に入っていれば効きます。同じ種類が重なったときは強い方だけ。<br>
+  ・<b>リーダースキル</b>：改変バトルで、1枚目（リーダー）のスキルだけが効きます。条件がそろうと、追撃が強くなります。<br>
+  追撃は、誤植を正すたびに編成の頁がそろって攻撃することです。</p><div class="row" style="justify-content:center"><button class="btn" data-close>閉じる</button></div>`,Party)}
+function PartyPick(slot){ptNorm();const i=S.ptI;const P=ptSet(i);
+ const head=slot<P.length?`${slot+1}枠目の${esc(P[slot])}と入れかえ`:`${P.length+1}枠目に追加`;
+ show(`<div class="screen pt-screen pt2"><button class="gc-back tl" id="ppBack">編成に戻る</button><div class="gc-title hd-ttl">頁を選ぶ</div><div class="gc-top">${gCoinHTML()}</div><div class="scroll">
+ <div class="pt2-pickh"><b>編成${i+1}　／　${head}</b><span>頁をタップして決定</span></div>
+ <div class="pt2-panel"><div class="pt2-fl"><div class="pt-filter">${[[-1,'すべて'],[0,'古代'],[1,'中世'],[2,'近世']].map(([e,t])=>`<button data-pf="${e}" class="${PT_F===e?'on':''}">${t}</button>`).join('')}</div>
+  <span class="pt2-sel"><select id="ppA"><option value="">属性：すべて</option>${ATTRS.map(a=>`<option value="${a}"${PT_AT===a?' selected':''}>${a}</option>`).join('')}</select>
+  <select id="ppS"><option value="">スキル：すべて</option><option value="k"${PT_SY==='k'?' selected':''}>校正バトル用</option><option value="h"${PT_SY==='h'?' selected':''}>改変バトル用</option></select>
+  <select id="ppO">${[['pow','並び順：力'],['r','並び順：レア度'],['lv','並び順：レベル'],['st','並び順：時代'],['nm','並び順：名前']].map(([v,t])=>`<option value="${v}"${PT_SORT===v?' selected':''}>${t}</option>`).join('')}</select>
+  <input id="ppQ" type="search" placeholder="名前で検索" value="${esc(PT_Q)}"></span></div>
+  <div class="grid pt2-grid" id="ppGrid"></div></div></div></div>`);
+ const grid=()=>{let L=CARDS.filter(c=>lv(c.n)&&!isSP(c.n)&&(PT_F<0||eraOfCard(c.n)===PT_F)&&(!PT_AT||c.a===PT_AT)&&(!PT_SY||(pskOf(c.n)||{}).sys===PT_SY)&&(!PT_Q||c.n.includes(PT_Q)));
+  const so={pow:(a,b)=>pgPow(b.n)-pgPow(a.n)||b.r-a.r,r:(a,b)=>b.r-a.r||pgPow(b.n)-pgPow(a.n),lv:(a,b)=>pgLv(b.n)-pgLv(a.n)||pgPow(b.n)-pgPow(a.n),st:(a,b)=>(a.st||0)-(b.st||0),nm:(a,b)=>a.n.localeCompare(b.n,'ja')}[PT_SORT]||(()=>0);
+  L=L.slice().sort(so);
+  $('#ppGrid').innerHTML=L.length?L.map(c=>`<div class="pt2-pc${P.includes(c.n)?' in':''}" data-pk="${esc(c.n)}">${P.includes(c.n)?'<span class="pt2-inb">✓ 編成中</span>':''}${cardHTML(c.n,{plv:1})}${ptCap(c.n)}</div>`).join('')
+   :'<p class="pt2-none">条件に合う頁がありません。</p>';
+  document.querySelectorAll('[data-pk]').forEach(d=>d.onclick=()=>{const n=d.dataset.pk;const Q=P.slice();const at=Q.indexOf(n);
+   if(at>=0){if(slot<Q.length&&at!==slot){[Q[at],Q[slot]]=[Q[slot],Q[at]]}else{toast('この頁はもう編成に入っています');return}}
+   else if(slot<Q.length)Q[slot]=n;else Q.push(n);
+   S.pts[i]=Q.slice(0,PARTY_N);save();Party()})};
+ grid();
+ $('#ppBack').onclick=()=>Party();
+ document.querySelectorAll('[data-pf]').forEach(b=>b.onclick=()=>{PT_F=+b.dataset.pf;document.querySelectorAll('[data-pf]').forEach(x=>x.classList.toggle('on',x===b));grid()});
+ $('#ppA').onchange=e=>{PT_AT=e.target.value;grid()};$('#ppS').onchange=e=>{PT_SY=e.target.value;grid()};$('#ppO').onchange=e=>{PT_SORT=e.target.value;grid()};
+ $('#ppQ').oninput=e=>{PT_Q=e.target.value.trim();grid()}}
 
 /* ---------- zukan ---------- */
 function Zukan(){const L=zfList(CARDS);show(`<div class="screen">${topbar('図鑑')}<div class="scroll">${zfBar()}<div class="grid">${L.map(c=>`<div data-z="${esc(c.n)}">${cardHTML(c.n)}</div>`).join('')}</div>${L.length?'':'<p class="muted" style="color:#e9e1cc">この条件の頁はありません。</p>'}</div></div>`);zfBind(Zukan);
  document.querySelectorAll('[data-z]').forEach(d=>d.onclick=()=>{const c=CARD[d.dataset.z];const own=lv(c.n);
   modal(`<div class="detail"><div>${cardHTML(c.n)}</div><div><h3>${own?esc(c.n):'？？？'}</h3><dl>
   <dt>属性</dt><dd><span class="attr ${ATTR_CLASS(c.a)}">${c.a}</span></dd><dt>地域</dt><dd>${own?esc(c.rg):'？？？'}</dd>
-  <dt>どんな人？</dt><dd>${esc(c.f)}</dd>${isSP(c.n)?`<dt>入手</dt><dd>ストーリーで受けとる特別な頁</dd><dt>特別な頁</dt><dd>宗教の創始者の頁です。★や凸はなく、ガチャ・編成・バトルには登場しません。</dd>`:own?`<dt>スキル</dt><dd>${esc(c.sk)}</dd><dt>凸</dt><dd>${lv(c.n)-1}凸（最大4凸）</dd>`:'<dt>入手</dt><dd>'+(c.dist&&c.st<STORY.length?CHNAME[c.st]+'のクリア報酬、またはガチャで出ることがある':'ガチャで出ることがある')+'</dd>'}</dl></div></div>
+  <dt>どんな人？</dt><dd>${esc(c.f)}</dd>${isSP(c.n)?`<dt>入手</dt><dd>ストーリーで受けとる特別な頁</dd><dt>特別な頁</dt><dd>宗教の創始者の頁です。★や凸はなく、ガチャ・編成・バトルには登場しません。</dd>`:own?`<dt>スキル</dt><dd>${pskOf(c.n)?pskLine(c.n):esc(c.sk)}</dd><dt>凸</dt><dd>${lv(c.n)-1}凸（最大4凸）</dd>`:'<dt>入手</dt><dd>'+(c.dist&&c.st<STORY.length?CHNAME[c.st]+'のクリア報酬、またはガチャで出ることがある':'ガチャで出ることがある')+'</dd>'}</dl></div></div>
   <div class="row"><button class="btn" data-close>閉じる</button></div>`)})}
 
 /* ---------- 箱庭 ---------- */
