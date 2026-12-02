@@ -2304,7 +2304,7 @@ html.plain .drift,html.plain .oshi,html.plain .oshi-chg,html.plain .bubble,html.
 @media (orientation:landscape){html.plain .shelf2{left:calc(30*var(--u))}html.plain .shelf2-board{left:0}html.plain .gc2 .gc-panel,html.plain .gc2 .gc-links{left:3.5%}}
 .drawer .item .sw{float:right;font-size:13px;font-family:var(--sans);padding:2px 10px;border-radius:999px;background:rgba(127,127,127,.25);font-weight:700}
 .drawer .item .sw.on{background:#8a2a2a;color:#fff}
-/* ===== 校正バトル ===== */
+/* ===== 速読バトル ===== */
 .kb{position:fixed;inset:0;overflow:hidden;background:#05070f;font-family:var(--sans);user-select:none;-webkit-user-select:none}
 .kb-bg{position:absolute;inset:-2%;background-size:cover;background-position:center;filter:brightness(.55) saturate(.85) blur(1px)}
 .kb-shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,9,26,.6),rgba(5,9,26,0) 30%,rgba(5,9,26,0) 60%,rgba(5,9,26,.82))}
@@ -11026,7 +11026,7 @@ const TOUR=[['[data-go="story"]','ストーリー','部を選ぶと、史書庫�
  ['[data-go="quiz"]','問題演習','章ごとに10問ずつ出るよ。正解すると栞がもらえる。テストの前は「マイ範囲」で試験範囲の章や王朝にチェックを入れておくと、範囲の問題だけを解けるよ。'],
  ['[data-go="gacha"]','ガチャ','栞は古代・中世・近世の3種類。問題演習で正解した問題の時代の栞がもらえて、5枚で1回、50枚で10回めくれる。誰が出るかは、めくってみるまでわからないよ。'],
  ['[data-go="lib"]','カードゲーム','手に入れた頁でデッキを組んで、書架の奥の誤植と戦うんだ。頁の種類が多いほど戦い方が広がるよ。最後まで進むと栞が1枚もらえる。'],
- ['[data-go="party"]','編成','バトルに連れていく頁を5枚ずつ、5つまで保存できるんだ。頁には校正バトル用か改変バトル用のスキルがある。頁をタップすると、お菓子で育てられるよ。'],
+ ['[data-go="party"]','編成','バトルに連れていく頁を5枚ずつ、5つまで保存できるんだ。頁には速読バトル用か四択証人クイズ用のスキルがある。頁をタップすると、お菓子で育てられるよ。'],
  ['[data-go="niwa"]','マイルーム','君の書斎を好きに飾れるよ。家具は栞と交換できるし、手に入れた頁は額に入れて壁に掛けられるんだ。'],
  ['#burger','図鑑','手に入れた頁の人物のことを読めるよ。まだ持っていない頁も、どんな人かだけは見られるんだ。'],
  ['#oshiChg','人物を変更する','手に入れた頁の人物を、ホームに飾れるよ。'],
@@ -11370,7 +11370,7 @@ function openBox(){const L=S.box||[];
 /* =====================================================================
    学校の時間の利用制限（仕様はプロジェクトの claude/economy-spec.md の7章）
    学校の時間（月〜金 8:30〜15:20。祝日・県民の日・長期休暇は除く）に使えるのは、問題演習・ガチャ・編成（育成）だけ。
-   ストーリー（校正バトルを含む）・カードゲーム・マイルーム（見だしなみを含む）は、放課後と休日だけ。
+   ストーリー（速読バトルを含む）・カードゲーム・マイルーム（見だしなみを含む）は、放課後と休日だけ。
    ・時刻は学校アカウント（GAS）の時計（届かないときは端末の時計）。日本時間で判定する
    ・祝日は data/holidays.json（GitHub Actions が内閣府の祝日CSVから年2回自動で更新。手作業はいらない）
    ・長期休暇は令和8年度の日程に合わせた日付を毎年使う（終業式・始業式の日は学校の時間）
@@ -12094,7 +12094,7 @@ function giveCard(n){const l=lv(n);if(l===0){S.cards[n]=1;return ''}if(l<5){S.ca
         S.plv＝レベルアップのお菓子を渡し終えたプレイヤーレベル
         S.sw＝お菓子の数（キー：c0〜c2 キャンディ・k0〜k2 クッキー・p0〜p2 カップケーキ。数字は色＝時代 0黄・1青・2赤）
         S.pe＝頁ごとの経験値の合計（頁のレベルはここから計算する）
-        S.kb＝校正バトルのクリア回数（K のIDごと）
+        S.kb＝速読バトルのクリア回数（K のIDごと）
    ===================================================================== */
 const SWEETS=[{t:'c',n:'キャンディ',x:15,p:30,lv:1},{t:'k',n:'クッキー',x:50,p:90,lv:5},{t:'p',n:'カップケーキ',x:150,p:250,lv:10}];
 const SW_COL=[{n:'黄',c:'#e9bd3c',d:'#a8801a'},{n:'青',c:'#4f86d6',d:'#2a558f'},{n:'赤',c:'#d24b55',d:'#8e2530'}];
@@ -12427,7 +12427,7 @@ const PSK={
 };
 /* ===== 編成セット（5つ）と頁のスキル =====
    S.pts＝編成1〜5（各5枚まで、先頭がリーダー）。S.ptI＝いま選んでいるセット（どのバトルにもこのセットを連れていく。自動の切りかえはしない）
-   頁のスキルは1枚に1つ（PSK）。"h:…"＝改変バトル用（リーダーのときだけ効く）、"k:…"＝校正バトル用（編成に入っていれば効く。同じ種類は強い方だけ）
+   頁のスキルは1枚に1つ（PSK）。"h:…"＝四択証人クイズ用（リーダーのときだけ効く）、"k:…"＝速読バトル用（編成に入っていれば効く。同じ種類は強い方だけ）
    スキルの名前は頁の sk、効き目は種類と★で決まる（PSK_H・PSK_K） */
 const PT_SETS=5;
 function ptNorm(){if(!Array.isArray(S.pts))S.pts=[(S.party||[]).slice(0,PARTY_N),[],[],[],[]];
@@ -12464,15 +12464,15 @@ const PSK_K={
 function pskOf(n){const c=CARD[n];const t=PSK[n];if(!c||!t||isSP(n))return null;const [sys,ty]=t.split(':');
  const def=sys==='h'?PSK_H[ty]:PSK_K[ty];if(!def)return null;const r=Math.min(3,Math.max(1,c.r||1));
  return {n,sys,t:ty,r,nm:c.sk||ty,d:sys==='h'?def.d(r,c.a):def.d(def.v[r-1]),c:sys==='h'?def.c(r,c.a):'',v:sys==='k'?def.v[r-1]:0}}
-function pskSysName(sys){return sys==='h'?'改変バトル':'校正バトル'}
-function pskLine(n){const s=pskOf(n);if(!s)return '';return `<span class="psk-tag ${s.sys}">${s.sys==='h'?'改変':'校正'}</span>${esc(s.nm)}　<small>${esc(s.d)}${s.sys==='h'?`（リーダーのとき・${esc(s.c)}）`:''}</small>`}
-/* 改変バトル：リーダースキルと追撃 */
+function pskSysName(sys){return sys==='h'?'四択証人クイズ':'速読バトル'}
+function pskLine(n){const s=pskOf(n);if(!s)return '';return `<span class="psk-tag ${s.sys}">${s.sys==='h'?'四択':'速読'}</span>${esc(s.nm)}　<small>${esc(s.d)}${s.sys==='h'?`（リーダーのとき・${esc(s.c)}）`:''}</small>`}
+/* 四択証人クイズ：リーダースキルと追撃 */
 const KH_FOLLOW=.03;
 function khLeader(P){P=P||partyList();const L=P[0];if(!L)return null;const s=pskOf(L);if(!s||s.sys!=='h')return {n:L,s,on:false,none:true};
  const st=PSK_H[s.t].st(P);return {n:L,s,on:st.ok,p:st.p}}
 function khFollowOf(n,P,ld){let m=1;if(ld&&ld.on)m=PSK_H[ld.s.t].m(n,ld.s.r,CARD[ld.n].a);return pgPow(n)*KH_FOLLOW*m}
 function khFollowPow(P){P=P||partyList();const ld=khLeader(P);return Math.round(P.reduce((a,n)=>a+khFollowOf(n,P,ld),0))}
-/* 校正バトル：編成に入っている校正スキル（同じ種類は強い方だけ） */
+/* 速読バトル：編成に入っている速読スキル（同じ種類は強い方だけ） */
 function kbSkills(P){P=P||partyList();const o={};P.forEach(n=>{const s=pskOf(n);if(!s||s.sys!=='k')return;if(!o[s.t]||s.v>o[s.t].v)o[s.t]={v:s.v,n,nm:s.nm}});return o}
 function kbFollowPow(P){return Math.round((P||partyList()).reduce((a,n)=>a+pgPow(n)*KB_FOLLOW,0))}
 
@@ -12535,9 +12535,9 @@ function pgGrow(n,o0,o1,done){const bar=$('#pgBarI'),lvN=$('#pgLvN'),nx=$('#pgNe
  step(0)}
 
 /* =====================================================================
-   校正バトル（旧：見抜きバトル。ストーリーの誤植とのバトル）
+   速読バトル（旧：見抜きバトル。ストーリーの誤植とのバトル）
    誤植が本の一節を1行ずつ撃ってくる。正しい文は通し、誤った文だけをタップして、正せる頁（人物）を4枚から選ぶ。
-   ・問題：K（改変バトル）の各項目に mk があれば、それを使う（形はプロジェクトの claude/minuki-battle-rules.md）。
+   ・問題：K（四択証人クイズ）の各項目に mk があれば、それを使う（形はプロジェクトの claude/minuki-battle-rules.md）。
      mk がない項目は K から自動で作る（台本の誤植＝t の slot、正しい文＝slot を ok に直した文）。同じ章のほかの K の文も流れてくる
    ・台本に出てくる誤植（K の改変文）は必ず出る（ボスは2波目）。それ以外に0〜1行をランダムで誤植にする。追加の波は1〜2行
    ・正しい頁を選ぶと、その頁の校正の力のダメージ（持っていない頁は写本で60）＋編成した頁の追撃（それぞれの力の2割）
@@ -12623,7 +12623,7 @@ function kbRender(){const k=KB.k,tut=KB.opt.tutorial;let hero='';try{const hk=he
  const bg=tut?(IMG['背景_ホーム']||''):bgOf(KB.ch,PL&&PL.ch===KB.ch?PL.bg:null);
  show(`<div class="kb" id="kb"><div class="kb-bg" style="background-image:url(${bg})"></div><div class="kb-shade"></div>
   <div class="kb-hud"><div class="kb-box"><div class="lb">インク</div><div class="kb-ink" id="kbInk"></div></div>
-   <div class="kb-ctl"><span class="kb-ttl">${tut?'チュートリアル':'校正バトル'}${k.boss&&!tut?'　ボス':''}</span><span class="kb-sk" id="kbSk"></span><span class="kb-btns"><button id="kbSp">速さ：${KB_SPEEDS[KB.sp].n}</button>${tut?'':'<button id="kbPause">一時停止</button>'}</span></div>
+   <div class="kb-ctl"><span class="kb-ttl">${tut?'チュートリアル':'速読バトル'}${k.boss&&!tut?'　ボス':''}</span><span class="kb-sk" id="kbSk"></span><span class="kb-btns"><button id="kbSp">速さ：${KB_SPEEDS[KB.sp].n}</button>${tut?'':'<button id="kbPause">一時停止</button>'}</span></div>
    <div class="kb-box kb-hpbox"><div class="lb">${esc(kbFoeName())}<span id="kbWv"></span></div><div class="kb-hp"><i id="kbHpB"></i></div><div class="kb-hpn" id="kbHpN"></div></div></div>
   <div class="kb-book" id="kbBook"><div class="kb-bt">本の頁　―　${tut?'メソポタミア':esc(CHNAME[KB.ch]||'')+(CHT&&CHT[KB.ch]?'　'+esc(CHT[KB.ch]):'')}</div><div id="kbBody"></div></div>
   <div class="kb-hero kb-act" id="kbHero">${hero?`<img id="kbHeroImg" src="${hero}" alt="" draggable="false">`:'<img id="kbHeroImg" alt="" draggable="false">'}</div>
@@ -12657,7 +12657,7 @@ function kbPanel(html,after){const st=$('#kb');if(!st)return;const p=document.cr
 function kbClosePanel(){const p=$('#kbPanel');if(p)p.remove()}
 function kbShimiHTML(t){return `<div class="kb-shimi-say"><span class="face" style="background-image:url(${IMG['シミ_顔']||''})"></span><div class="kb-bub">${t}</div></div>`}
 function kbIntro(go){if(!KB.opt.tutorial&&S.kbSeen){go();return}
- kbPanel(`<h3>校正バトル</h3>${kbShimiHTML(`誤植が、本に文を書きこもうとしてるよ。<br>正しい文は、そのまま通していい。<b>間違った文が飛んできたら、その文をタップ</b>して、正せる人物の頁を出して。<br>正しい文をタップしたり、違う頁を出したり、間違った文を見逃したりすると、インクが減るからね。`)}
+ kbPanel(`<h3>速読バトル</h3>${kbShimiHTML(`誤植が、本に文を書きこもうとしてるよ。<br>正しい文は、そのまま通していい。<b>間違った文が飛んできたら、その文をタップ</b>して、正せる人物の頁を出して。<br>正しい文をタップしたり、違う頁を出したり、間違った文を見逃したりすると、インクが減るからね。`)}
   <p class="kb-note">間違った文は、1回に1つか2つ。正しい頁を出すと、編成した頁も追撃してくれます。上の「速さ」で、文の流れる速さを変えられます。</p>
   <div class="row" style="justify-content:center"><button class="btn red" id="kbGo">はじめる</button></div>`,()=>{$('#kbGo').onclick=()=>{kbClosePanel();if(!KB.opt.tutorial){S.kbSeen=1;save()}go()}})}
 function kbPause(){if(!kbAlive()||KB.busy||$('#kbPanel'))return;KB.paused=true;
@@ -12721,7 +12721,7 @@ function kbFixedOK(){return KB.fixedHit>=KB.fixedNeed}
 async function kbWaveEnd(){const l=$('#kbLane');if(l)l.innerHTML='';if(KB.hp<=0&&kbFixedOK())return kbWin();
  if(!KB.opt.tutorial&&!(KB.wave+1<KB.script.length))kbToast('誤植はまだ倒れない！　次の波が来る','#ffd9a0');await kbSleep(900);kbNextWave()}
 function kbWin(){cancelAnimationFrame(KB.raf);const k=KB.k,o=KB.opt,tut=!!o.tutorial;const f=$('#kbFoe');if(f)f.classList.add('dead');FX.flash('#ffe6a8');
- let gmsg='';if(!tut&&k.id){S.kb=S.kb||{};const c=S.kb[k.id]||0;S.kb[k.id]=c+1;const g=c?Math.max(1,Math.round(kbGold(k)*.1)):kbGold(k);boxAdd(`校正バトル　${CHNAME[k.ch]||''}${c?'':'　はじめてクリア'}`,'g',g);gmsg=`${gFmt(g)}G${c?'':'（はじめてのクリア）'}が、ホームの受け取りボックスに届いた。`;saveNow()}
+ let gmsg='';if(!tut&&k.id){S.kb=S.kb||{};const c=S.kb[k.id]||0;S.kb[k.id]=c+1;const g=c?Math.max(1,Math.round(kbGold(k)*.1)):kbGold(k);boxAdd(`速読バトル　${CHNAME[k.ch]||''}${c?'':'　はじめてクリア'}`,'g',g);gmsg=`${gFmt(g)}G${c?'':'（はじめてのクリア）'}が、ホームの受け取りボックスに届いた。`;saveNow()}
  const sec=Math.round((Date.now()-KB.t0)/1000);const ex=k.mk&&k.mk.extra;
  setTimeout(()=>{if(!kbAlive())return;kbPanel(`<h3>本の頁を直した</h3>
   <p class="kb-sum">直した誤植 <b>${KB.log.length}</b>か所　・　残りインク <b>${KB.ink}</b>／${KB.inkMax}　・　見逃し ${KB.miss}回　・　まちがったタップ ${KB.wrong}回　・　${Math.floor(sec/60)}分${sec%60}秒</p>
@@ -12736,13 +12736,13 @@ function kbLose(){cancelAnimationFrame(KB.raf);const l=$('#kbLane');if(l)l.inner
    KB.fixedHit=KB.log.filter(x=>x.r.fixed).length;KB.ink=KB.inkMax;KB.streak=0;KB.hp=KB.hp0;KB.paused=false;KB.busy=false;KB.wave--;kbNextWave()}})}
 
 /* =====================================================================
-   改変バトル（旧バトル。校正バトルと半々で使う）
-   K の項目に "bt":"kaihen" があるとき、ストーリーのバトルはこちらになる（ないときは校正バトル）
+   四択証人クイズ（旧バトル。速読バトルと半々で使う）
+   K の項目に "bt":"kaihen" があるとき、ストーリーのバトルはこちらになる（ないときは速読バトル）
    ・誤植を正せる人物を4択 → 下線の部分を正しい内容に直す4択（2段階）
    ・誤植の体力：100（ボス200）。正しく直すと50（内容だけ違うと25）×倍率のダメージ。体力が残れば、問題演習の問題で追撃（20×倍率）
    ・倍率：正せる頁を持っていれば＋0.5、さらに凸1つ＋0.1・頁のレベル1つ＋0.01／編成した頁1枚ごとに＋0.05
    ・改変ゲージ（3つ）：人物・内容・追撃をまちがえると1つたまる。3つで負け（ペナルティなし・最初からやり直し）
-   ・勝つと校正バトルと同じだけGがもらえる（はじめて＝全額、2回目からは1割）
+   ・勝つと速読バトルと同じだけGがもらえる（はじめて＝全額、2回目からは1割）
    ===================================================================== */
 let KH=null;
 function khMult(){const k=KH.k;const c=CARD[k.who];let m=1;const notes=[];
@@ -12752,7 +12752,7 @@ function KaihenBattle(k,opt){opt=opt||{};const max=k.boss?400:200;
  KH={k,opt,hp:max,max,gauge:0,used:new Set(),ch:k.ch||1};khRender();
  const go=()=>{if(k.boss)khBossCut(khAsk);else khAsk()};
  if(S.khSeen){go();return}S.khSeen=1;save();
- modal(`<h3>改変バトル</h3><p style="line-height:1.9">この誤植は、本の一文を書き換えている。<br>① 下線の部分を正せる<b>人物</b>を選ぶ　② 下線の部分を<b>正しい内容</b>に直す<br>正しく直すたびに、改変バトル用の編成の頁が追撃する（リーダースキルで強くなる）。体力が残っていたら、問題に答えてさらに攻撃しよう。まちがえると改変ゲージがたまり、3つたまると最初からやり直しになる。</p><div class="row" style="justify-content:center"><button class="btn red" data-close>はじめる</button></div>`,go)}
+ modal(`<h3>四択証人クイズ</h3><p style="line-height:1.9">この誤植は、本の一文を書き換えている。<br>① 下線の部分を正せる<b>人物</b>を選ぶ　② 下線の部分を<b>正しい内容</b>に直す<br>正しく直すたびに、四択証人クイズ用の編成の頁が追撃する（リーダースキルで強くなる）。体力が残っていたら、問題に答えてさらに攻撃しよう。まちがえると改変ゲージがたまり、3つたまると最初からやり直しになる。</p><div class="row" style="justify-content:center"><button class="btn red" data-close>はじめる</button></div>`,go)}
 function khBossCut(cb){const bt=$('#battle');if(!bt){cb();return}
  const o=document.createElement('div');o.className='bosscut';
  o.innerHTML=`<div class="bc-band"></div><div class="bc-in"><span class="bc-eye">WARNING</span><b class="bc-t">巨大な誤植が現れた！</b><span class="bc-s">ボス戦　──　改変ゲージに気をつけよう</span></div>`;
@@ -12760,7 +12760,7 @@ function khBossCut(cb){const bt=$('#battle');if(!bt){cb();return}
  o.onclick=fin;bt.appendChild(o);if(!FX.reduce()){FX.shake('#battle','big');setTimeout(()=>FX.flash('#ff6a5a'),120)}setTimeout(fin,FX.reduce()?900:2100)}
 function khRender(){const k=KH.k;const own=partyList();const ld=khLeader(own);
  show(`<div class="bt" id="battle"><div class="bt-bg" style="background-image:url(${bgOf(KH.ch,PL&&PL.ch===KH.ch?PL.bg:null)})"></div><div class="bt-shade"></div>
-  <div class="scr-title">改変バトル${k.boss?'<br>ボス':''}</div>
+  <div class="scr-title">四択証人クイズ${k.boss?'<br>ボス':''}</div>
   <div class="bt-hud"><div class="bt-hp"><i id="hpb" style="width:${100*KH.hp/KH.max}%"></i></div><div class="bt-hpn" id="hpn">${k.boss?'巨大な誤植':'誤植'}　${KH.hp}／${KH.max}</div>
    <div class="bt-gauge" aria-label="改変ゲージ">${[0,1,2].map(i=>`<span class="${i<KH.gauge?'on':''}"></span>`).join('')}</div></div>
   <div class="gc-top">${coinsHTML([eraOfCh(KH.ch)])}</div>
@@ -12808,7 +12808,7 @@ function khFollow(){const base=Q.filter(q=>q.ch===KH.ch&&q.a&&q.d&&!q.q.includes
   let fo=0;if(ok){d=Math.round(20*khMult().m);khHit(d,false);fo=khFollowHit()}else{b.classList.add('wrong');KH.gauge++;khHud();FX.shake('#battle')}
   setTimeout(()=>{$('#bq').innerHTML=noteHTML(ok?'ok':'ng',ok?'正解！':'不正解……',ok?`${d}ダメージ${fo?`　追撃 ${fo}`:''}`:'改変ゲージ＋1',`${ok?'':`正しくは<b>${esc(q.a)}</b>。`}${exHTML(q)}`,'つぎへ',!!q.n);$('#nx').onclick=khAfter},650)})}
 function khWin(){const k=KH.k,o=KH.opt;FX.shake('#enemy','big');khInk(true);
- let gmsg='';if(k.id){S.kb=S.kb||{};const c=S.kb[k.id]||0;S.kb[k.id]=c+1;const g=c?Math.max(1,Math.round(kbGold(k)*.1)):kbGold(k);boxAdd(`改変バトル　${CHNAME[k.ch]||''}${c?'':'　はじめてクリア'}`,'g',g);gmsg=`<br>${GICO}${gFmt(g)}G${c?'':'（はじめてのクリア）'}が、ホームの受け取りボックスに届いた。`;saveNow()}
+ let gmsg='';if(k.id){S.kb=S.kb||{};const c=S.kb[k.id]||0;S.kb[k.id]=c+1;const g=c?Math.max(1,Math.round(kbGold(k)*.1)):kbGold(k);boxAdd(`四択証人クイズ　${CHNAME[k.ch]||''}${c?'':'　はじめてクリア'}`,'g',g);gmsg=`<br>${GICO}${gFmt(g)}G${c?'':'（はじめてのクリア）'}が、ホームの受け取りボックスに届いた。`;saveNow()}
  setTimeout(()=>modal(`<h3>誤植を修正した</h3><p style="line-height:1.8;text-align:center">本の記述が元に戻った。${gmsg}</p><div class="row" style="justify-content:center"><button class="btn" data-close>ストーリーにもどる</button></div>`,()=>{KH=null;if(o.done)o.done()}),700)}
 function khLose(){const k=KH.k,o=KH.opt;modal(`<h3>改変ゲージがいっぱいになった</h3><p style="line-height:1.8">誤植が書き換えを広げてしまった。もう一度、最初から挑戦しよう。<br>（ペナルティはありません）</p><div class="row" style="justify-content:center"><button class="btn" data-close>もう一度挑戦する</button></div>`,()=>KaihenBattle(k,o))}
 
@@ -13311,35 +13311,35 @@ function chooseCard(title,cb,opt={}){const pool=opt.pool||gachaPool();
 /* ---------- party ---------- */
 /* 編成（5セット）。頁をタップ＝育成・入れかえ・リーダー、空き枠をタップ＝頁を選ぶ */
 let PT_F=-1,PT_AT='',PT_SY='',PT_SORT='pow',PT_Q='';
-function ptCap(n){const s=pskOf(n);return s?`<div class="pt2-cap"><i class="${s.sys}">${s.sys==='h'?'改変':'校正'}</i>${esc(s.nm)}</div>`:'<div class="pt2-cap"></div>'}
+function ptCap(n){const s=pskOf(n);return s?`<div class="pt2-cap"><i class="${s.sys}">${s.sys==='h'?'四択':'速読'}</i>${esc(s.nm)}</div>`:'<div class="pt2-cap"></div>'}
 function Party(){ptNorm();const i=S.ptI;const P=ptSet(i);const ld=khLeader(P);const ks=kbSkills(P);
  const tabs=Array.from({length:PT_SETS},(_,j)=>`<button data-pts="${j}" class="${j===i?'on':''}">編成${j+1}</button>`).join('');
  const slots=Array.from({length:PARTY_N},(_,j)=>P[j]?`<div class="pt2-slot" data-ps="${j}">${j===0?'<span class="pt2-ldr">リーダー</span>':''}${cardHTML(P[j],{plv:1})}${ptCap(P[j])}</div>`
   :j===P.length?`<button class="pt2-slot empty" data-pe="${j}"><b>＋</b>頁を追加</button>`:`<div class="pt2-slot empty off"></div>`).join('');
  let ldH;
  if(!ld)ldH='<p class="pt2-none">頁を入れると、1枚目がリーダーになります。</p>';
- else if(ld.none)ldH=`<div class="pt2-ld"><span class="pt2-face" style="background-image:url(${IMG[ld.n]||''})"></span><div><b class="pt2-nm">${esc(ld.n)}</b><p class="pt2-none">このリーダーのスキルは<b>校正バトル用</b>なので、改変バトルのリーダースキルはありません。改変バトルで使うなら、<span class="psk-tag h">改変</span>の頁をリーダーにしましょう。</p></div></div>`;
+ else if(ld.none)ldH=`<div class="pt2-ld"><span class="pt2-face" style="background-image:url(${IMG[ld.n]||''})"></span><div><b class="pt2-nm">${esc(ld.n)}</b><p class="pt2-none">このリーダーのスキルは<b>速読バトル用</b>なので、四択証人クイズのリーダースキルはありません。四択証人クイズで使うなら、<span class="psk-tag h">四択</span>の頁をリーダーにしましょう。</p></div></div>`;
  else ldH=`<div class="pt2-ld"><span class="pt2-face" style="background-image:url(${IMG[ld.n]||''})"></span><div><b class="pt2-nm">${esc(ld.n)}</b><div class="pt2-skn">${esc(ld.s.nm)}</div><p class="pt2-skd">${esc(ld.s.d)}</p>
   <p class="pt2-cond ${ld.on?'on':''}">${ld.on?'✓ 発動中':'条件がそろっていない'}　<small>条件：${esc(ld.s.c)}${ld.p?`（いま ${esc(ld.p)}）`:''}</small></p></div></div>`;
  const kl=P.map(n=>pskOf(n)).filter(s=>s&&s.sys==='k');
  const ksH=kl.length?kl.map(s=>{const on=ks[s.t]&&ks[s.t].n===s.n;return `<div class="pt2-ki ${on?'on':''}"><span class="pt2-ck">${on?'✓':''}</span><div><b>${esc(s.nm)}</b><small>${esc(s.n)}</small></div><p>${esc(s.d)}${on?'':'<br><em>同じ種類のスキルが重なっているので、強い方だけが効きます</em>'}</p></div>`}).join('')
-  :'<p class="pt2-none">この編成には、校正バトル用のスキルを持つ頁がいません。</p>';
+  :'<p class="pt2-none">この編成には、速読バトル用のスキルを持つ頁がいません。</p>';
  show(`<div class="screen pt-screen pt2"><button class="gc-back tl" data-go="home">戻る</button><div class="gc-title hd-ttl">編成</div><div class="gc-top">${gCoinHTML()}</div><div class="scroll">
  <div class="pt2-tabs">${tabs}</div>
  <div class="pt2-bar"><span class="pt2-cnt">連れていく頁 <b>${P.length}／${PARTY_N}</b></span>
   <span class="pt2-use">選んでいる編成を、どのバトルにも連れていきます</span>
-  <span class="pt2-pow">追撃の力　校正 <b>${kbFollowPow(P)}</b>　改変 <b>${khFollowPow(P)}</b><button class="pt2-q" id="ptHelp" aria-label="説明">？</button></span></div>
+  <span class="pt2-pow">追撃の力　速読 <b>${kbFollowPow(P)}</b>　四択 <b>${khFollowPow(P)}</b><button class="pt2-q" id="ptHelp" aria-label="説明">？</button></span></div>
  <div class="pt2-slots">${slots}</div>
  <p class="pt2-hint">頁をタップすると、育成・入れかえ・リーダーの変更ができます。</p>
- <div class="pt2-sk"><section class="pt2-box"><h4>リーダースキル<small>改変バトル</small></h4>${ldH}</section>
-  <section class="pt2-box"><h4>校正スキル<small>校正バトル</small></h4>${ksH}</section></div></div></div>`);
+ <div class="pt2-sk"><section class="pt2-box"><h4>リーダースキル<small>四択証人クイズ</small></h4>${ldH}</section>
+  <section class="pt2-box"><h4>速読スキル<small>速読バトル</small></h4>${ksH}</section></div></div></div>`);
  document.querySelectorAll('[data-pts]').forEach(b=>b.onclick=()=>{S.ptI=+b.dataset.pts;save();Party()});
  document.querySelectorAll('[data-ps]').forEach(d=>d.onclick=()=>pgDetail(P[+d.dataset.ps],()=>Party(),+d.dataset.ps));
  document.querySelectorAll('[data-pe]').forEach(d=>d.onclick=()=>PartyPick(+d.dataset.pe));
  $('#ptHelp').onclick=()=>modal(`<h3>編成とスキル</h3><p style="line-height:1.9">編成は5つまで保存できます。バトルには、いま選んでいる編成（タブ）を連れていきます。<br>
-  頁のスキルは1枚に1つで、<span class="psk-tag k">校正</span>か<span class="psk-tag h">改変</span>のどちらかのバトルでだけ効きます。<br>
-  ・<b>校正スキル</b>：編成に入っていれば効きます。同じ種類が重なったときは強い方だけ。<br>
-  ・<b>リーダースキル</b>：改変バトルで、1枚目（リーダー）のスキルだけが効きます。条件がそろうと、追撃が強くなります。<br>
+  頁のスキルは1枚に1つで、<span class="psk-tag k">速読</span>か<span class="psk-tag h">四択</span>のどちらかのバトルでだけ効きます。<br>
+  ・<b>速読スキル</b>：編成に入っていれば効きます。同じ種類が重なったときは強い方だけ。<br>
+  ・<b>リーダースキル</b>：四択証人クイズで、1枚目（リーダー）のスキルだけが効きます。条件がそろうと、追撃が強くなります。<br>
   追撃は、誤植を正すたびに編成の頁がそろって攻撃することです。</p><div class="row" style="justify-content:center"><button class="btn" data-close>閉じる</button></div>`,Party)}
 function PartyPick(slot){ptNorm();const i=S.ptI;const P=ptSet(i);
  const head=slot<P.length?`${slot+1}枠目の${esc(P[slot])}と入れかえ`:`${P.length+1}枠目に追加`;
@@ -13347,7 +13347,7 @@ function PartyPick(slot){ptNorm();const i=S.ptI;const P=ptSet(i);
  <div class="pt2-pickh"><b>編成${i+1}　／　${head}</b><span>頁をタップして決定</span></div>
  <div class="pt2-panel"><div class="pt2-fl"><div class="pt-filter">${[[-1,'すべて'],[0,'古代'],[1,'中世'],[2,'近世']].map(([e,t])=>`<button data-pf="${e}" class="${PT_F===e?'on':''}">${t}</button>`).join('')}</div>
   <span class="pt2-sel"><select id="ppA"><option value="">属性：すべて</option>${ATTRS.map(a=>`<option value="${a}"${PT_AT===a?' selected':''}>${a}</option>`).join('')}</select>
-  <select id="ppS"><option value="">スキル：すべて</option><option value="k"${PT_SY==='k'?' selected':''}>校正バトル用</option><option value="h"${PT_SY==='h'?' selected':''}>改変バトル用</option></select>
+  <select id="ppS"><option value="">スキル：すべて</option><option value="k"${PT_SY==='k'?' selected':''}>速読バトル用</option><option value="h"${PT_SY==='h'?' selected':''}>四択証人クイズ用</option></select>
   <select id="ppO">${[['pow','並び順：力'],['r','並び順：レア度'],['lv','並び順：レベル'],['st','並び順：時代'],['nm','並び順：名前']].map(([v,t])=>`<option value="${v}"${PT_SORT===v?' selected':''}>${t}</option>`).join('')}</select>
   <input id="ppQ" type="search" placeholder="名前で検索" value="${esc(PT_Q)}"></span></div>
   <div class="grid pt2-grid" id="ppGrid"></div></div></div></div>`);
