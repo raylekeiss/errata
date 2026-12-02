@@ -3048,6 +3048,52 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
 #story .flipcut .sc-b{font-family:var(--serif);font-size:max(20px,calc(36*var(--u)));letter-spacing:.16em;color:#f3ead6}
 #story .flipcut.out{opacity:0;transition:opacity .32s ease-in}
 #story .storm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#story .storm-b{z-index:0}#story .storm-f,#story .storm-x{z-index:2}
+
+/* ===== 頁（カード）UI 2026-12 刷新：分類＝枠の色（君主＝赤・臣下＝青・思想家＝紫・学者・芸術家＝緑）、レア度＝★1なし／★2銀枠／★3金枠
+   カードの大きさは横100：縦142で固定。中の寸法はカード幅を基準にした cqw。名前は pgFit() が枠に収める ===== */
+.card.pg2.pg2{aspect-ratio:100/142;container-type:inline-size;background:transparent;border:0;border-radius:5%/3.52%;overflow:visible;display:block;padding:0}
+.card.pg2.k-君主{--pc:#7f2b2b;--pd:#4d1818}
+.card.pg2.k-臣下{--pc:#2b4a70;--pd:#182d47}
+.card.pg2.k-思想家{--pc:#4f3b6d;--pd:#2e2245}
+.card.pg2.k-学者・芸術家{--pc:#2f5b3d;--pd:#1a3a25}
+.pg2 .pg-ring{position:absolute;inset:0;padding:2.4cqw;border-radius:5cqw;background:var(--pd,#2a2233);display:flex}
+.pg2 .pg-fr{flex:1;min-height:0;display:flex;flex-direction:column;border-radius:3.4cqw;overflow:hidden;background:var(--pc,#4a3f55)}
+.pg2 .pg-top{flex:none;height:12cqw;display:flex;align-items:center;justify-content:center}
+.pg2 .pg-st{font-size:8.5cqw;letter-spacing:1cqw;line-height:1;color:#f2c94c;text-shadow:0 0 1px #6b4a00,0 1px 2px rgba(0,0,0,.5)}
+.card.pg2 .art.pg-art{flex:1;min-height:0;margin:0 4cqw;border-radius:0;border:.8cqw solid rgba(0,0,0,.35);border-bottom:0;--ba:.92}
+.pg2 .pg-plate{flex:none;height:17cqw;margin:0 4cqw;background:#f7efdf;border:.6cqw solid rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;padding:0 2.5cqw;overflow:hidden}
+.pg2 .pg-nm{display:inline-block;white-space:nowrap;font-family:var(--serif);font-weight:700;color:#2a1d12;line-height:1.12;text-align:center;letter-spacing:.02em;font-size:11.5cqw}
+.pg2 .pg-nm span{display:block}
+.pg2 .pg-ft{flex:none;height:13cqw;display:flex;align-items:center;justify-content:space-between;padding:0 7cqw;color:#f3e6c8;font-family:var(--serif);font-weight:700;font-size:7.5cqw;line-height:1;white-space:nowrap}
+.pg2 .pg-ft i{width:.6cqw;height:6cqw;background:currentColor;opacity:.7}
+/* ★2：銀（灰色の細い線で外側を囲む） */
+.pg2.r2 .pg-ring{background:linear-gradient(135deg,#f8f8f8 0%,#a4a4a4 22%,#e8e8e8 45%,#878787 70%,#dcdcdc 100%);box-shadow:0 0 0 1px #5f5f5f}
+.pg2.r2 .pg-fr{box-shadow:inset 0 0 0 .6cqw #c4c4c4}
+.pg2.r2 .art.pg-art,.pg2.r2 .pg-plate{border-color:#b0b0b0}
+.pg2.r2 .pg-ft{color:#eeeeee}
+/* ★3：金 */
+.pg2.r3 .pg-ring{background:linear-gradient(135deg,#fff4bf 0%,#d6a63a 20%,#fbe08a 42%,#a8741a 68%,#f3d06b 100%);box-shadow:0 0 0 .4cqw #7a5410,0 2px 10px rgba(180,130,20,.55)}
+.pg2.r3 .pg-fr{box-shadow:inset 0 0 0 .7cqw #e6be5a}
+.pg2.r3 .art.pg-art,.pg2.r3 .pg-plate{border-color:#d9b04c}
+.pg2.r3 .pg-ft{color:#fbe9b0}
+/* 特別な頁 */
+.pg2.special{--pc:#6b5a2e;--pd:#3f3418}
+.pg2.special .pg-ring{background:linear-gradient(135deg,#fffaf0,#e6d6a8 40%,#fff3cf 60%,#d9c27a);box-shadow:0 0 0 1px #8a7440,0 0 14px rgba(255,226,150,.55)}
+.pg2.special .pg-st{font-size:6.5cqw;letter-spacing:.3cqw;color:#fff3cf}
+/* 角飾り（★2・★3・特別） */
+.pg2 .pg-o{position:absolute;width:9cqw;height:9cqw;pointer-events:none}
+.pg2 .pg-o::before,.pg2 .pg-o::after{content:"";position:absolute;border:solid var(--oc)}
+.pg2 .pg-o::before{inset:0;border-width:.7cqw 0 0 .7cqw}
+.pg2 .pg-o::after{inset:2cqw;border-width:.5cqw 0 0 .5cqw}
+.pg2.r2{--oc:#e2e2e2}.pg2.r3{--oc:#ffe08a}.pg2.special{--oc:#fff3cf}
+.pg2 .pg-o.tl{top:1.6cqw;left:1.6cqw}.pg2 .pg-o.tr{top:1.6cqw;right:1.6cqw;transform:scaleX(-1)}
+.pg2 .pg-o.bl{bottom:1.6cqw;left:1.6cqw;transform:scaleY(-1)}.pg2 .pg-o.br{bottom:1.6cqw;right:1.6cqw;transform:scale(-1,-1)}
+.pg2.r1 .pg-o{display:none}
+/* 未所持 */
+.pg2.unowned .pg-plate{background:#b9b3a5}.pg2.unowned .pg-nm{color:#4d4a44}
+/* 場面ごとの調整 */
+.gcell,.slot-empty{aspect-ratio:100/142}
+.bt-party .card.pg2 .pg-ft{display:none}
 </style>
 </head>
 <body>
@@ -10801,8 +10847,35 @@ function silhouette(){return `<svg viewBox="0 0 120 160" preserveAspectRatio="xM
 function cardHTML(n,opt={}){const c=CARD[n];const l=lv(n);const own=opt.forceOwn||l>0;
   const art=IMG[n]?`<img src="${IMG[n]}"${fcAttr(n)} alt="" loading="lazy" decoding="async">`:silhouette();
   const sp=isSP(n);
-  return `<div class="card ${ATTR_CLASS(c.a)} ${sp?'special':''} ${own?'':'unowned'}" ${opt.attrs||''}><div class="art">${art}</div>
-  ${sp?'<span class="rar sp">特別な頁</span>':`<span class="rar">${'★'.repeat(c.r)}</span>`}${own&&l>1&&!opt.noLv&&!sp?`<span class="lv">${l-1}凸</span>`:''}${opt.plv&&l>0&&!sp?`<span class="plv">Lv${pgLv(n)}</span>`:''}<div class="nm">${esc(n)}</div></div>`}
+  const ft=own&&!sp?`<span>Lv.${pgLv(n)}</span><i></i><span>${Math.max(0,l-1)}凸</span>`:'';
+  return `<div class="card pg2 ${sp?'special':'r'+c.r} ${ATTR_CLASS(c.a)} ${sp?'special':''} ${own?'':'unowned'}" ${opt.attrs||''}><div class="pg-ring"><div class="pg-fr">
+  <div class="pg-top"><span class="pg-st">${sp?'特別な頁':'★'.repeat(c.r)}</span></div>
+  <div class="art pg-art">${art}</div>
+  <div class="pg-plate"><span class="pg-nm" data-n="${esc(n)}">${esc(n)}</span></div>
+  <div class="pg-ft">${ft}</div></div>
+  <i class="pg-o tl"></i><i class="pg-o tr"></i><i class="pg-o bl"></i><i class="pg-o br"></i></div></div>`}
+/* 頁の名前を枠に収める：まず1行で縮め、小さくなりすぎるなら2行（「＝」があればそこで改行） */
+const PGF={max1:.115,min1:.068,max2:.075,min2:.045,floor:7};
+function pgSplit(t){const ch=[...t];const eq=ch.map((x,i)=>x==='＝'?i:-1).filter(i=>i>=0);
+  let cut=Math.ceil(ch.length/2);
+  if(eq.length){const d=i=>Math.abs((i+1)-(ch.length-i-1));cut=eq.reduce((b,i)=>d(i)<d(b)?i:b,eq[0])+1}
+  return [ch.slice(0,cut).join(''),ch.slice(cut).join('')]}
+function pgFit(cards){
+  const L=[];cards.forEach(cd=>{const nm=cd.querySelector('.pg-nm');const W=cd.clientWidth;if(!nm||!W)return;
+    const f=W*PGF.max1;nm.textContent=nm.dataset.n;nm.style.fontSize=f+'px';L.push({nm,W,f})});
+  L.forEach(o=>{const pl=o.nm.parentElement;o.aw=pl.clientWidth-o.W*.05;o.ah=pl.clientHeight;o.w=o.nm.offsetWidth});
+  const two=[];
+  L.forEach(o=>{if(o.w<=o.aw)return;const fs=o.f*o.aw/o.w*.98;
+    if(fs>=Math.max(o.W*PGF.min1,PGF.floor)){o.nm.style.fontSize=fs+'px';return}
+    o.nm.innerHTML='';pgSplit(o.nm.dataset.n).forEach(t=>{const sp=document.createElement('span');sp.textContent=t;o.nm.appendChild(sp)});
+    o.f2=o.W*PGF.max2;o.nm.style.fontSize=o.f2+'px';two.push(o)});
+  two.forEach(o=>{o.w2=Math.max(...[...o.nm.children].map(x=>x.offsetWidth))});
+  two.forEach(o=>{let fs=Math.min(o.f2,o.f2*o.aw/o.w2*.98,o.ah/2.35);fs=Math.max(fs,o.W*PGF.min2,PGF.floor);o.nm.style.fontSize=fs+'px'})}
+const PG_RO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>pgFit(es.map(e=>e.target))):null;
+function pgWatch(root){if(!root||!root.querySelectorAll)return;const a=[];if(root.matches&&root.matches('.card.pg2'))a.push(root);a.push(...root.querySelectorAll('.card.pg2'));
+  a.forEach(c=>{if(c.dataset.pgo)return;c.dataset.pgo=1;if(PG_RO)PG_RO.observe(c)});if(!PG_RO)pgFit(a)}
+new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(pgWatch))).observe(document.documentElement,{childList:true,subtree:true});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>pgFit([...document.querySelectorAll('.card.pg2')]));
 function blobSVG(boss,en){if(en&&IMG['誤植_'+en])return `<img src="${IMG['誤植_'+en]}" alt="${esc(en)}">`;if(IMG[boss?'誤植_ボス':'誤植']||IMG['誤植'])return `<img src="${IMG[boss?'誤植_ボス':'誤植']||IMG['誤植']}" alt="誤植">`;
   return `<svg viewBox="0 0 100 100" aria-label="誤植"><path d="M50 8c14 0 18 10 28 14s16 14 12 28 4 22-6 32-26 10-36 8-22 4-30-8 2-22-4-32 6-24 16-30S36 8 50 8z" fill="#0d1120"/>
   <circle cx="38" cy="46" r="8" fill="#eceee6"/><circle cx="64" cy="44" r="9" fill="#eceee6"/><circle cx="40" cy="48" r="3.5" fill="#0d1120"/><circle cx="62" cy="47" r="4" fill="#0d1120"/>
