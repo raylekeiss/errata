@@ -3098,7 +3098,7 @@ html:not(.lx-on) .vn-choices button{color:#2a2340;background:rgba(255,252,247,.9
 /* ===== 編成（5セット）・頁を選ぶ・スキル 2026-12 ===== */
 .pt2>.scroll{max-width:1180px}
 .pt2-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 12px}
-.pt2-tabs button{position:relative;border:1px solid #c9a24a;border-radius:6px;background:rgba(30,22,48,.82);color:#f3e6c8;font-family:var(--serif);font-weight:700;font-size:17px;padding:10px 4px 16px;cursor:pointer;letter-spacing:.08em}
+.pt2-tabs button{position:relative;border:1px solid #c9a24a;border-radius:6px;background:rgba(30,22,48,.82);color:#f3e6c8;font-family:var(--serif);font-weight:700;font-size:17px;padding:10px 4px;cursor:pointer;letter-spacing:.08em}
 .pt2-tabs button.on{background:linear-gradient(180deg,#fff0bd,#e4c06a);color:#2a1d12;box-shadow:0 0 0 1px #fff3cf inset,0 2px 8px rgba(0,0,0,.3)}
 .pt2-use-t{position:absolute;left:0;right:0;bottom:3px;display:flex;gap:4px;justify-content:center}
 .pt2-use-t i,.psk-tag,.pt2-cap i{font-style:normal;font-family:var(--sans);font-size:10px;font-weight:700;letter-spacing:.05em;padding:0 5px;border-radius:3px;line-height:1.6;color:#fff}
@@ -12426,17 +12426,16 @@ const PSK={
 "ワット":"k:目録"
 };
 /* ===== 編成セット（5つ）と頁のスキル =====
-   S.pts＝編成1〜5（各5枚まで、先頭がリーダー）。S.ptI＝編成画面で開いているセット。S.ptUse＝{k:校正バトルで使うセット, h:改変バトルで使うセット}
+   S.pts＝編成1〜5（各5枚まで、先頭がリーダー）。S.ptI＝いま選んでいるセット（どのバトルにもこのセットを連れていく。自動の切りかえはしない）
    頁のスキルは1枚に1つ（PSK）。"h:…"＝改変バトル用（リーダーのときだけ効く）、"k:…"＝校正バトル用（編成に入っていれば効く。同じ種類は強い方だけ）
    スキルの名前は頁の sk、効き目は種類と★で決まる（PSK_H・PSK_K） */
 const PT_SETS=5;
 function ptNorm(){if(!Array.isArray(S.pts))S.pts=[(S.party||[]).slice(0,PARTY_N),[],[],[],[]];
  while(S.pts.length<PT_SETS)S.pts.push([]);S.pts=S.pts.slice(0,PT_SETS).map(a=>Array.isArray(a)?a:[]);
- if(!S.ptUse||typeof S.ptUse!=='object')S.ptUse={k:0,h:0};['k','h'].forEach(x=>{if(!(S.ptUse[x]>=0&&S.ptUse[x]<PT_SETS))S.ptUse[x]=0});
  if(!(S.ptI>=0&&S.ptI<PT_SETS))S.ptI=0}
 function ptSet(i){ptNorm();return S.pts[i].filter(n=>CARD[n]&&lv(n)&&!isSP(n)).slice(0,PARTY_N)}
-function partyList(sys){ptNorm();return ptSet(sys==='k'?S.ptUse.k:sys==='h'?S.ptUse.h:S.ptI)}
-function autoParty(){ptNorm();[...new Set([S.ptUse.k,S.ptUse.h])].forEach(i=>{const P=ptSet(i);if(P.length<PARTY_N){
+function partyList(){ptNorm();return ptSet(S.ptI)}
+function autoParty(){ptNorm();[S.ptI].forEach(i=>{const P=ptSet(i);if(P.length<PARTY_N){
   const owned=CARDS.filter(c=>lv(c.n)&&!isSP(c.n)&&!P.includes(c.n)).sort((a,b)=>b.r-a.r||lv(b.n)-lv(a.n));
   for(const c of owned){if(P.length>=PARTY_N)break;P.push(c.n)}}S.pts[i]=P})}
 const PK_A=(P,a)=>P.filter(n=>CARD[n]&&CARD[n].a===a).length;
@@ -12469,13 +12468,13 @@ function pskSysName(sys){return sys==='h'?'改変バトル':'校正バトル'}
 function pskLine(n){const s=pskOf(n);if(!s)return '';return `<span class="psk-tag ${s.sys}">${s.sys==='h'?'改変':'校正'}</span>${esc(s.nm)}　<small>${esc(s.d)}${s.sys==='h'?`（リーダーのとき・${esc(s.c)}）`:''}</small>`}
 /* 改変バトル：リーダースキルと追撃 */
 const KH_FOLLOW=.03;
-function khLeader(P){P=P||partyList('h');const L=P[0];if(!L)return null;const s=pskOf(L);if(!s||s.sys!=='h')return {n:L,s,on:false,none:true};
+function khLeader(P){P=P||partyList();const L=P[0];if(!L)return null;const s=pskOf(L);if(!s||s.sys!=='h')return {n:L,s,on:false,none:true};
  const st=PSK_H[s.t].st(P);return {n:L,s,on:st.ok,p:st.p}}
 function khFollowOf(n,P,ld){let m=1;if(ld&&ld.on)m=PSK_H[ld.s.t].m(n,ld.s.r,CARD[ld.n].a);return pgPow(n)*KH_FOLLOW*m}
-function khFollowPow(P){P=P||partyList('h');const ld=khLeader(P);return Math.round(P.reduce((a,n)=>a+khFollowOf(n,P,ld),0))}
+function khFollowPow(P){P=P||partyList();const ld=khLeader(P);return Math.round(P.reduce((a,n)=>a+khFollowOf(n,P,ld),0))}
 /* 校正バトル：編成に入っている校正スキル（同じ種類は強い方だけ） */
-function kbSkills(P){P=P||partyList('k');const o={};P.forEach(n=>{const s=pskOf(n);if(!s||s.sys!=='k')return;if(!o[s.t]||s.v>o[s.t].v)o[s.t]={v:s.v,n,nm:s.nm}});return o}
-function kbFollowPow(P){return Math.round((P||partyList('k')).reduce((a,n)=>a+pgPow(n)*KB_FOLLOW,0))}
+function kbSkills(P){P=P||partyList();const o={};P.forEach(n=>{const s=pskOf(n);if(!s||s.sys!=='k')return;if(!o[s.t]||s.v>o[s.t].v)o[s.t]={v:s.v,n,nm:s.nm}});return o}
+function kbFollowPow(P){return Math.round((P||partyList()).reduce((a,n)=>a+pgPow(n)*KB_FOLLOW,0))}
 
 /* ---- ショップ（ホーム）：お菓子をGで買う ---- */
 const SHOP={t:'c',e:0,n:1};
@@ -12759,7 +12758,7 @@ function khBossCut(cb){const bt=$('#battle');if(!bt){cb();return}
  o.innerHTML=`<div class="bc-band"></div><div class="bc-in"><span class="bc-eye">WARNING</span><b class="bc-t">巨大な誤植が現れた！</b><span class="bc-s">ボス戦　──　改変ゲージに気をつけよう</span></div>`;
  let done=false;const fin=()=>{if(done)return;done=true;o.classList.add('out');setTimeout(()=>{o.remove();cb()},FX.reduce()?0:280)};
  o.onclick=fin;bt.appendChild(o);if(!FX.reduce()){FX.shake('#battle','big');setTimeout(()=>FX.flash('#ff6a5a'),120)}setTimeout(fin,FX.reduce()?900:2100)}
-function khRender(){const k=KH.k;const own=partyList('h');const ld=khLeader(own);
+function khRender(){const k=KH.k;const own=partyList();const ld=khLeader(own);
  show(`<div class="bt" id="battle"><div class="bt-bg" style="background-image:url(${bgOf(KH.ch,PL&&PL.ch===KH.ch?PL.bg:null)})"></div><div class="bt-shade"></div>
   <div class="scr-title">改変バトル${k.boss?'<br>ボス':''}</div>
   <div class="bt-hud"><div class="bt-hp"><i id="hpb" style="width:${100*KH.hp/KH.max}%"></i></div><div class="bt-hpn" id="hpn">${k.boss?'巨大な誤植':'誤植'}　${KH.hp}／${KH.max}</div>
@@ -13314,7 +13313,7 @@ function chooseCard(title,cb,opt={}){const pool=opt.pool||gachaPool();
 let PT_F=-1,PT_AT='',PT_SY='',PT_SORT='pow',PT_Q='';
 function ptCap(n){const s=pskOf(n);return s?`<div class="pt2-cap"><i class="${s.sys}">${s.sys==='h'?'改変':'校正'}</i>${esc(s.nm)}</div>`:'<div class="pt2-cap"></div>'}
 function Party(){ptNorm();const i=S.ptI;const P=ptSet(i);const ld=khLeader(P);const ks=kbSkills(P);
- const tabs=Array.from({length:PT_SETS},(_,j)=>`<button data-pts="${j}" class="${j===i?'on':''}">編成${j+1}<span class="pt2-use-t">${S.ptUse.k===j?'<i class="k">校正</i>':''}${S.ptUse.h===j?'<i class="h">改変</i>':''}</span></button>`).join('');
+ const tabs=Array.from({length:PT_SETS},(_,j)=>`<button data-pts="${j}" class="${j===i?'on':''}">編成${j+1}</button>`).join('');
  const slots=Array.from({length:PARTY_N},(_,j)=>P[j]?`<div class="pt2-slot" data-ps="${j}">${j===0?'<span class="pt2-ldr">リーダー</span>':''}${cardHTML(P[j],{plv:1})}${ptCap(P[j])}</div>`
   :j===P.length?`<button class="pt2-slot empty" data-pe="${j}"><b>＋</b>頁を追加</button>`:`<div class="pt2-slot empty off"></div>`).join('');
  let ldH;
@@ -13328,17 +13327,16 @@ function Party(){ptNorm();const i=S.ptI;const P=ptSet(i);const ld=khLeader(P);co
  show(`<div class="screen pt-screen pt2"><button class="gc-back tl" data-go="home">戻る</button><div class="gc-title hd-ttl">編成</div><div class="gc-top">${gCoinHTML()}</div><div class="scroll">
  <div class="pt2-tabs">${tabs}</div>
  <div class="pt2-bar"><span class="pt2-cnt">連れていく頁 <b>${P.length}／${PARTY_N}</b></span>
-  <span class="pt2-use">この編成を使うバトル <button data-use="k" class="${S.ptUse.k===i?'on':''}">校正バトル</button><button data-use="h" class="${S.ptUse.h===i?'on':''}">改変バトル</button></span>
+  <span class="pt2-use">選んでいる編成を、どのバトルにも連れていきます</span>
   <span class="pt2-pow">追撃の力　校正 <b>${kbFollowPow(P)}</b>　改変 <b>${khFollowPow(P)}</b><button class="pt2-q" id="ptHelp" aria-label="説明">？</button></span></div>
  <div class="pt2-slots">${slots}</div>
  <p class="pt2-hint">頁をタップすると、育成・入れかえ・リーダーの変更ができます。</p>
  <div class="pt2-sk"><section class="pt2-box"><h4>リーダースキル<small>改変バトル</small></h4>${ldH}</section>
   <section class="pt2-box"><h4>校正スキル<small>校正バトル</small></h4>${ksH}</section></div></div></div>`);
  document.querySelectorAll('[data-pts]').forEach(b=>b.onclick=()=>{S.ptI=+b.dataset.pts;save();Party()});
- document.querySelectorAll('[data-use]').forEach(b=>b.onclick=()=>{S.ptUse[b.dataset.use]=i;save();toast(`${pskSysName(b.dataset.use)}では編成${i+1}を使います`);Party()});
  document.querySelectorAll('[data-ps]').forEach(d=>d.onclick=()=>pgDetail(P[+d.dataset.ps],()=>Party(),+d.dataset.ps));
  document.querySelectorAll('[data-pe]').forEach(d=>d.onclick=()=>PartyPick(+d.dataset.pe));
- $('#ptHelp').onclick=()=>modal(`<h3>編成とスキル</h3><p style="line-height:1.9">編成は5つまで保存できます。「この編成を使うバトル」で、校正バトルと改変バトルにどの編成を連れていくか選びます。<br>
+ $('#ptHelp').onclick=()=>modal(`<h3>編成とスキル</h3><p style="line-height:1.9">編成は5つまで保存できます。バトルには、いま選んでいる編成（タブ）を連れていきます。<br>
   頁のスキルは1枚に1つで、<span class="psk-tag k">校正</span>か<span class="psk-tag h">改変</span>のどちらかのバトルでだけ効きます。<br>
   ・<b>校正スキル</b>：編成に入っていれば効きます。同じ種類が重なったときは強い方だけ。<br>
   ・<b>リーダースキル</b>：改変バトルで、1枚目（リーダー）のスキルだけが効きます。条件がそろうと、追撃が強くなります。<br>
