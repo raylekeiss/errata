@@ -1028,8 +1028,8 @@ u.ul{text-decoration:underline;text-decoration-thickness:2px;text-underline-offs
 .vn-cast .cm.hopping .hop{animation:cmhop .32s ease-out}
 .vn-cast .cm .ph-char{position:absolute;bottom:calc(150*var(--u));left:50%;transform:translateX(-50%)}
 .vn-cast .cm.sil img,.vn-fig img.sil{filter:brightness(0) invert(.18) drop-shadow(0 0 18px rgba(0,0,0,.5))!important}
-/* 画像生成AIで作った立ち絵（ヌル・フィデリス）は、描き直すまで灰色のシルエットで出す。元に戻すときはこの行を消す */
-img[src*="img/17b4e0c48a1c.webp"],img[src*="img/fidelis.webp"]{filter:brightness(0) invert(.55) drop-shadow(0 0 14px rgba(40,32,60,.35))!important}
+/* 画像生成AIで作った立ち絵（フィデリス）は、描き直すまで灰色のシルエットで出す。元に戻すときはこの行を消す */
+img[src*="img/fidelis.webp"]{filter:brightness(0) invert(.55) drop-shadow(0 0 14px rgba(40,32,60,.35))!important}
 @keyframes cmin{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @keyframes cmhop{0%{translate:0 0}40%{translate:0 calc(-16*var(--u))}100%{translate:0 0}}
 @media (orientation:portrait){.vn-cast{height:86%;bottom:-6%}}
@@ -10546,7 +10546,7 @@ const IMG={
 "コロンブス": "img/2a4f91fefc99.webp",
 "コンラッド": "img/conrad.webp",
 "フィデリス": "img/fidelis.webp",
-"ヌル": "img/17b4e0c48a1c.webp",
+"ヌル": "img/null_2.webp",
 "シェイエス": "img/564669df4352.webp",
 "シャンポリオン": "img/37c2eca28310.webp",
 "シャープール1世": "img/7017504667ca.webp",
