@@ -10546,7 +10546,7 @@ const IMG={
 "コロンブス": "img/2a4f91fefc99.webp",
 "コンラッド": "img/conrad.webp",
 "フィデリス": "img/fidelis.webp",
-"ヌル": "img/null_2.webp",
+"ヌル": "img/null_3.webp",
 "シェイエス": "img/564669df4352.webp",
 "シャンポリオン": "img/37c2eca28310.webp",
 "シャープール1世": "img/7017504667ca.webp",
@@ -11881,7 +11881,7 @@ function renderLine(e){const np=$('#np'),say=$('#say');PL.ln++;{const tb=$('#tb'
 /* ---------- 立ち絵の並び（話している人を明るく、ほかは少し暗く） ---------- */
 /* 背丈の差：コンラッド（187cm）の頭の高さを基準に、低い人ほど立ち絵を下げる（立ち絵の高さに対する%）。
    シミ175cm（羽飾りなし）・フィデリス180cm・ヌル160cm。1cm＝約0.94%（頭の大きさから換算） */
-const CAST_DY={'シミ':7.8,'フィデリス':6.0,'ヌル':24.8};
+const CAST_DY={'シミ':7.8,'フィデリス':6.0,'ヌル':21.0};
 const CAST_WIN=Infinity; /* 話さなくても下がらない（場面が変わるか「立ち去る」などの地の文で下がる）。下げたいときは数字にする */
 function castMax(){return 3} /* 縦画面でも3人まで並べる（入れかわりで出入りが続かないように） */
 function soloFig(html,cls){setFig(html,cls);PL.solo=true;const c=$('#cast');if(c)c.classList.add('off')}
