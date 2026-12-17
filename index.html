@@ -3484,7 +3484,8 @@ html .zf .zf-row button.on{background:#e4c06a;color:#1a1408;border-color:#e4c06a
   {"n":"シェイエス","a":"思想家","rg":"フランス","r":2,"st":15,"dist":false,"sk":"第三身分とは何か","f":"『第三身分とは何か』で第三身分こそが国民だと訴えた"},
   {"n":"ラファイエット","a":"臣下","rg":"フランス","r":2,"st":15,"dist":false,"sk":"人権宣言","f":"アメリカ独立戦争に参加した貴族。人権宣言の起草にかかわった"},
   {"n":"ロベスピエール","a":"臣下","rg":"フランス","r":3,"st":15,"dist":false,"sk":"恐怖政治","f":"ジャコバン派の指導者。恐怖政治を行ったが、テルミドールのクーデタで処刑された"},
-  {"n":"ナポレオン","a":"君主","rg":"フランス","r":3,"st":15,"dist":true,"sk":"ナポレオン法典","f":"ブリュメール18日のクーデタで統領政府を樹立し、のちに皇帝となった。ナポレオン法典を制定した"}
+  {"n":"ナポレオン","a":"君主","rg":"フランス","r":3,"st":15,"dist":true,"sk":"ナポレオン法典","f":"ブリュメール18日のクーデタで統領政府を樹立し、のちに皇帝となった。ナポレオン法典を制定した"},
+  {"n":"聖ニコラウス","a":"思想家","rg":"ミラ（小アジア）","r":3,"st":6,"dist":false,"sk":"三つの金の袋","f":"4世紀、小アジアのミラの司教。貧しい三人の娘の家に、夜ひそかに金貨の袋を投げ入れたという伝説で知られ、サンタクロースのもとになった","gift":1}
 ],
 "K": {
   "K01-01": {"id":"K01-01","ch":6,"boss":false,"t":"3世紀末、軍人皇帝時代を終わらせた皇帝は、元首政を復活させ、元老院と協力して統治した","slot":"元首政を復活させ、元老院と協力して統治した","who":"ディオクレティアヌス","wd":["コンスタンティヌス","テオドシウス","ユスティニアヌス"],"ok":"専制君主政を始め、皇帝を神のように崇めさせた","ng":["共和政に戻し、執政官に統治を任せた","三頭政治を始め、権力を3人で分け合った"],"cm":"皇帝の前ではひざまずいて、衣の裾に口づけするのが決まりになったんだ。引退したあとは故郷でキャベツを育てていたらしいよ。"},
@@ -10861,6 +10862,9 @@ try{document.documentElement.classList.toggle('embedded',!CLOUD&&window.self!==w
 
 const ATTR_CLASS=a=>'k-'+a;
 const CARDS=DATA.cards.filter(c=>!c.x), CARD=Object.fromEntries(DATA.cards.map(c=>[c.n,c]));
+/* あいことば（ふしぎなおくりもの）でしか手に入らない頁（gift:1）。ガチャ・図鑑（持っていないとき）・バトルの頁の候補・カードゲームの報酬には出ない。持っていれば編成・カードゲームに使える */
+const isGift=n=>!!(CARD[n]&&CARD[n].gift);
+const zkCards=()=>CARDS.filter(c=>!c.gift||lv(c.n));
 const K=DATA.K, Q=DATA.Q, STORY=DATA.story;
 /* 序章は「しっかり版」(story[0]) と「さくっと版」(storyShort) の2つ。S.pv が 'short' ならさくっと版を読む */
 const STORY_SHORT=DATA.storyShort||null;
@@ -10888,7 +10892,7 @@ const STORY_N=DEBUG?STORY.length:Math.min(STORY.length,...STORY_HIDE.map(p=>Math
 const SAVE_KEY=DEBUG?'errata_debug_v1':'errata_all_v1';
 function debugFill(){if(!DEBUG||!S)return;if(!S.name)S.name='デバッグ';S.prologue=true;S.tutorial=true;S.tour=false;
  S.sh=S.sh&&S.sh.length===3?S.sh.map(x=>Math.max(x||0,9999)):[9999,9999,9999];S.shiori=S.sh[0]+S.sh[1]+S.sh[2];
- S.cards=S.cards||{};CARDS.forEach(c=>{if(!isSP(c.n))S.cards[c.n]=5});if((S.g||0)<99999)S.g=99999;S.sw=S.sw||{};SWEETS.forEach(w=>[0,1,2].forEach(e=>{if((S.sw[w.t+e]||0)<99)S.sw[w.t+e]=99}));save();
+ S.cards=S.cards||{};CARDS.forEach(c=>{if(!isSP(c.n)&&!c.gift)S.cards[c.n]=5});if((S.g||0)<99999)S.g=99999;S.sw=S.sw||{};SWEETS.forEach(w=>[0,1,2].forEach(e=>{if((S.sw[w.t+e]||0)<99)S.sw[w.t+e]=99}));save();
  if(!document.getElementById('dbgB')){const b=document.createElement('div');b.id='dbgB';b.textContent='デバッグモード';
   b.style.cssText='position:fixed;left:50%;bottom:4px;transform:translateX(-50%);z-index:9999;pointer-events:none;font:12px sans-serif;color:#fff;background:rgba(160,30,30,.85);padding:2px 10px;border-radius:10px';document.body.appendChild(b)}}
 const CL={mem:null,ready:false,busy:false,dirty:false,last:0,fail:0,pendingLocal:null,base:0,checking:false,lastCheck:0};
@@ -11080,7 +11084,7 @@ addEventListener('resize',()=>{if(TOUR_I>=0&&$('#coach'))homeTour(TOUR_I)});
 let ZF={part:0,attr:''};
 const ATTRS=['君主','臣下','思想家','学者・芸術家'];
 function zfList(list){return list.filter(c=>partOf(c.st)===ZF.part&&(!ZF.attr||c.a===ZF.attr))}
-function zfBar(){const own=p=>CARDS.filter(c=>partOf(c.st)===p);return `<div class="zf"><div class="zf-row">${PARTS.map((P,p)=>`<button data-zp="${p}" class="${ZF.part===p?'on':''}">第${p+1}部<small>${own(p).filter(c=>lv(c.n)).length}／${own(p).length}</small></button>`).join('')}</div>
+function zfBar(){const own=p=>zkCards().filter(c=>partOf(c.st)===p);return `<div class="zf"><div class="zf-row">${PARTS.map((P,p)=>`<button data-zp="${p}" class="${ZF.part===p?'on':''}">第${p+1}部<small>${own(p).filter(c=>lv(c.n)).length}／${own(p).length}</small></button>`).join('')}</div>
  <div class="zf-row">${['',...ATTRS].map(a=>`<button data-za="${a}" class="${ZF.attr===a?'on':''} ${a?ATTR_CLASS(a):''}">${a||'すべて'}</button>`).join('')}</div></div>`}
 function zfBind(re){document.querySelectorAll('[data-zp]').forEach(b=>b.onclick=e=>{e.stopPropagation();ZF.part=+b.dataset.zp;re()});document.querySelectorAll('[data-za]').forEach(b=>b.onclick=e=>{e.stopPropagation();ZF.attr=b.dataset.za;re()})}
 function chooseOshi(){const owned=zfList(CARDS.filter(c=>lv(c.n)));
@@ -11704,16 +11708,52 @@ function openDrawer(){closeDrawer();
   <button class="item" id="dwZukan">図鑑<small>手に入れた頁の人物のことを読めます</small></button>
   ${TOUCH?'':`<button class="item" id="dwFS">${isFS()?'全画面表示をやめる':'全画面で表示する'}<small>ブラウザで直接開いているときに使えます</small></button>`}
   <div class="grp">文字の表示の速さ<div class="seg">${['slow','normal','fast','instant'].map(sp).join('')}</div></div>
+  <button class="item" id="dwGift">ふしぎなおくりもの<small>あいことばを入れると、おくりものが届きます</small></button>
   <button class="item" id="dwPlain">勉強モード<b class="sw ${CFG.plain?'on':''}" id="dwPlainSw">${CFG.plain?'オン':'オフ'}</b><small>ストーリーとマイルーム以外で、背景・キャラクター・吹き出しを出さずにシンプルな画面にします</small></button>
   <a class="item" href="${IMG_BASE}credits.html" ${CLOUD?'target="_blank" rel="noopener"':''} style="text-decoration:none">画像の出典<small>肖像の作者とライセンスの一覧</small></a>
   <button class="item" id="dwTitle">タイトルに戻る<small>記録は自動で保存されています</small></button>`;
  document.body.append(bg,d);
  bg.onclick=closeDrawer;$('#dwClose').onclick=closeDrawer;
  $('#dwZukan').onclick=()=>{closeDrawer();FX.pageTurn(Zukan)};
+ $('#dwGift').onclick=()=>{closeDrawer();openGift()};
  {const fb=$('#dwFS');if(fb)fb.onclick=()=>{toggleFS();closeDrawer()}}
  $('#dwTitle').onclick=()=>{closeDrawer();FX.pageTurn(Title)};
  $('#dwPlain').onclick=()=>{CFG.plain=!CFG.plain;saveCfg();applyPlain();const w=$('#dwPlainSw');w.textContent=CFG.plain?'オン':'オフ';w.classList.toggle('on',!!CFG.plain);toast(CFG.plain?'勉強モードにしました':'勉強モードを解除しました')};
  d.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{CFG.speed=b.dataset.sp;saveCfg();d.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===b))})}
+/* ---------- ふしぎなおくりもの（あいことば） ----------
+   あいことばはソースに書かず、ハッシュ（giftHash）だけを置く。あいことばの一覧はプロジェクトの資料（gift-codes）に。
+   新しく足すとき：ブラウザのコンソールで giftHash('あいことば') を実行し、出た値を h に入れる。
+   1つのあいことばは1つの記録で1回だけ（S.gifts）。栞・G・お菓子は受け取りボックスに届き、頁はすぐ手に入る。
+   until を 'YYYY-MM-DD' で書くと、その日（日本時間）までで締め切る。 */
+const GIFTS=[
+ {h:'6400bbff',name:'聖ニコラウスの頁',card:'聖ニコラウス'},
+ {h:'5f1047b6',name:'栞250枚ずつ・2500G',sh:[250,250,250],g:2500}
+];
+function giftNorm(t){return String(t||'').normalize('NFKC').toUpperCase().replace(/[\s\-ー_]/g,'')}
+function giftHash(t){t=giftNorm(t);let h=0x811c9dc5;for(const ch of t){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
+function giftToday(){return new Date(Date.now()+(CL.toff||0)+9*3600e3).toISOString().slice(0,10)}
+function openGift(){
+ modal(`<h3>ふしぎなおくりもの</h3><p style="margin:0 0 10px;line-height:1.7">あいことばを入れて「受け取る」を押してください。<br><small>1つのあいことばで受け取れるのは1回だけです。</small></p>
+  <input id="gfIn" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40" placeholder="あいことば" style="width:100%;box-sizing:border-box;font-size:20px;padding:10px 12px;letter-spacing:.08em;text-align:center">
+  <p id="gfMsg" style="min-height:1.6em;margin:10px 0 0;text-align:center"></p>
+  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn red" id="gfGo">受け取る</button><button class="btn light" data-close>閉じる</button></div>`);
+ const inp=$('#gfIn'),msg=$('#gfMsg');setTimeout(()=>inp&&inp.focus(),50);
+ const go=()=>{const t=giftNorm(inp.value);if(!t){FX.shake(inp);return}
+  const g=GIFTS.find(x=>x.h===giftHash(t));
+  if(!g){FX.shake(inp);msg.textContent='あいことばがちがうようです';return}
+  if(g.until&&giftToday()>g.until){msg.textContent='このおくりものは、受け取れる期間が終わりました';return}
+  S.gifts=S.gifts||{};if(S.gifts[g.h]){msg.textContent='このおくりものは、もう受け取っています';return}
+  S.gifts[g.h]=Date.now();
+  const src='ふしぎなおくりもの';
+  if(g.sh)g.sh.forEach((n,e)=>{if(n)boxAdd(src,e,n)});
+  if(g.g)boxAdd(src,'g',g.g);
+  if(g.sw)Object.entries(g.sw).forEach(([k,n])=>boxAdd(src,'w:'+k,n));
+  if(g.card&&CARD[g.card])S.cards[g.card]=Math.min(5,(S.cards[g.card]||0)+1);
+  saveNow();refreshCoins();
+  if(g.card&&CARD[g.card]){modal(`<h3>ふしぎなおくりもの</h3><p style="text-align:center;margin:0 0 10px">${esc(g.card)}の頁が届いた！</p><div style="width:min(200px,50vw);margin:0 auto">${cardHTML(g.card,{forceOwn:true})}</div><p style="text-align:center;font-size:13px;line-height:1.7;margin:12px 0 0">編成やカードゲームで使えます。</p><div class="row" style="justify-content:center;margin-top:12px"><button class="btn red" data-close>閉じる</button></div>`);FX.flash();return}
+  msg.innerHTML=`<b>${esc(g.name)}</b>が受け取りボックスに届いた！`;inp.value='';
+  const hb=$('.h-coins .boxbtn:not(.msbtn):not(.shopbtn)');if(hb)hb.outerHTML=boxBtnHTML()};
+ $('#gfGo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
 function closeDrawer(){const a=$('#drawer'),b=$('#drawerBg');if(a)a.remove();if(b)b.remove()}
 
 /* ---------- story player ---------- */
@@ -12283,6 +12323,7 @@ const PSK={
 "マリウス":"k:檄文",
 "マルクス＝アウレリウス＝アントニヌス":"k:雄弁",
 "アウグスティヌス":"k:目録",
+"聖ニコラウス":"k:弁明",
 "アルクイン":"k:朱筆",
 "ウィリアム1世":"h:属性",
 "ウラディミル1世":"k:雄弁",
@@ -12631,7 +12672,7 @@ function kbBuildWave(wi){const k=KB.k;const scripted=wi<KB.script.length;let ope
   else{c.r.bad=true;c.r.ng=c.g}}
  return {open,lines:out}}
 function kbHand(g){const ch=KB.ch;const names=[...new Set((g.hand||[]).filter(n=>CARD[n]))];if(!names.includes(g.who)&&CARD[g.who])names.unshift(g.who);
- if(names.length<4){const e=eraOfCard(g.who);const near=shuffle(CARDS.filter(c=>!isSP(c.n)&&!names.includes(c.n)&&eraOfCard(c.n)===e&&Math.abs((c.st||1)-ch)<=1));
+ if(names.length<4){const e=eraOfCard(g.who);const near=shuffle(CARDS.filter(c=>!isSP(c.n)&&!c.gift&&!names.includes(c.n)&&eraOfCard(c.n)===e&&Math.abs((c.st||1)-ch)<=1));
   for(const c of near){if(names.length>=4)break;names.push(c.n)}}
  return shuffle(names.slice(0,4))}
 const kbWrongText=r=>r.add?r.t:r.t.replace(r.ng.bad,r.ng.show);
@@ -13300,7 +13341,7 @@ function gachaHist(){const L=S.hist||[];const fmt=t=>{const d=new Date(t);return
   <div class="row"><button class="btn light" data-close>閉じる</button></div>`)}
 function shiryoEx(e){if(S.shiryo<10){toast(`史料片が足りません（いま${S.shiryo}個、交換には10個）`);return}
  chooseCard(`史料片10個と交換する${ERAS[e].k}の頁を選んでください`,n=>{S.shiryo-=10;const r=giveCard(n);autoParty();save();toast(n+'の頁を手に入れた'+r);Gacha(GOPT)},{pool:gachaPool(e),confirm:true,cancel:true})}
-function gachaPool(e){return CARDS.filter(c=>!isSP(c.n)&&(e===undefined||eraOfCard(c.n)===e))}
+function gachaPool(e){return CARDS.filter(c=>!isSP(c.n)&&!c.gift&&(e===undefined||eraOfCard(c.n)===e))}
 function draw1(e,minR){const pool=gachaPool(e);let r=Math.random()*100;let rar=r<5?3:r<40?2:1;if(minR&&rar<minR)rar=minR;
  let c=pool.filter(x=>x.r===rar);for(const alt of [2,3,1]){if(c.length)break;if(alt<(minR||0))continue;c=pool.filter(x=>x.r===alt)}
  return c[Math.floor(Math.random()*c.length)].n}
@@ -13398,11 +13439,11 @@ function PartyPick(slot){ptNorm();const i=S.ptI;const P=ptSet(i);
  $('#ppQ').oninput=e=>{PT_Q=e.target.value.trim();grid()}}
 
 /* ---------- zukan ---------- */
-function Zukan(){const L=zfList(CARDS);show(`<div class="screen">${topbar('図鑑')}<div class="scroll">${zfBar()}<div class="grid">${L.map(c=>`<div data-z="${esc(c.n)}">${cardHTML(c.n)}</div>`).join('')}</div>${L.length?'':'<p class="muted" style="color:#e9e1cc">この条件の頁はありません。</p>'}</div></div>`);zfBind(Zukan);
+function Zukan(){const L=zfList(zkCards());show(`<div class="screen">${topbar('図鑑')}<div class="scroll">${zfBar()}<div class="grid">${L.map(c=>`<div data-z="${esc(c.n)}">${cardHTML(c.n)}</div>`).join('')}</div>${L.length?'':'<p class="muted" style="color:#e9e1cc">この条件の頁はありません。</p>'}</div></div>`);zfBind(Zukan);
  document.querySelectorAll('[data-z]').forEach(d=>d.onclick=()=>{const c=CARD[d.dataset.z];const own=lv(c.n);
   modal(`<div class="detail"><div>${cardHTML(c.n)}</div><div><h3>${own?esc(c.n):'？？？'}</h3><dl>
   <dt>属性</dt><dd><span class="attr ${ATTR_CLASS(c.a)}">${c.a}</span></dd><dt>地域</dt><dd>${own?esc(c.rg):'？？？'}</dd>
-  <dt>どんな人？</dt><dd>${esc(c.f)}</dd>${isSP(c.n)?`<dt>入手</dt><dd>ストーリーで受けとる特別な頁</dd><dt>特別な頁</dt><dd>宗教の創始者の頁です。★や凸はなく、ガチャ・編成・バトルには登場しません。</dd>`:own?`<dt>スキル</dt><dd>${pskOf(c.n)?pskLine(c.n):esc(c.sk)}</dd><dt>凸</dt><dd>${lv(c.n)-1}凸（最大4凸）</dd>`:'<dt>入手</dt><dd>'+(c.dist&&c.st<STORY_N?CHNAME[c.st]+'のクリア報酬、またはガチャで出ることがある':'ガチャで出ることがある')+'</dd>'}</dl></div></div>
+  <dt>どんな人？</dt><dd>${esc(c.f)}</dd>${isSP(c.n)?`<dt>入手</dt><dd>ストーリーで受けとる特別な頁</dd><dt>特別な頁</dt><dd>宗教の創始者の頁です。★や凸はなく、ガチャ・編成・バトルには登場しません。</dd>`:own?`<dt>スキル</dt><dd>${pskOf(c.n)?pskLine(c.n):esc(c.sk)}</dd><dt>凸</dt><dd>${lv(c.n)-1}凸（最大4凸）</dd>`:'<dt>入手</dt><dd>'+(c.gift?'ふしぎなおくりもの（あいことば）でだけもらえる頁':c.dist&&c.st<STORY_N?CHNAME[c.st]+'のクリア報酬、またはガチャで出ることがある':'ガチャで出ることがある')+'</dd>'}</dl></div></div>
   <div class="row"><button class="btn" data-close>閉じる</button></div>`)})}
 
 /* ---------- 箱庭 ---------- */
@@ -14607,7 +14648,7 @@ function lxCostOf(c){const d=c.def;if(d.xcost)return X?X.p.en:0;if(c.zero||c.z1)
 function lxExh(c){X.exh.push(c);X.seen.add('廃棄');if(c.def.fx&&c.def.fx.sentinel){X.p.en+=c.def.fx.sentinel;lxFloat($('#lxSd'),`エネルギー＋${c.def.fx.sentinel}`,'blk')}
  if(X.pw.fnp)lxGainBlk(X.pw.fnp);if(X.pw.de)lxDraw(X.pw.de);
  if(lxHas('ゼウスの雷霆')&&lxAlive().length){X.noLunge=true;for(const e of lxAlive())lxHitE(e,3);X.noLunge=false}
- if(lxHas('焚書を逃れた竹簡')&&X.hand.length<10){const P=CARDS.filter(k=>!isSP(k.n)&&!k.x);const k=P[Math.floor(Math.random()*P.length)];const d=lxDef(k.n);if(d)X.hand.push({u:++lxUid,def:d,nw:1})}}
+ if(lxHas('焚書を逃れた竹簡')&&X.hand.length<10){const P=CARDS.filter(k=>!isSP(k.n)&&!k.x&&!k.gift);const k=P[Math.floor(Math.random()*P.length)];const d=lxDef(k.n);if(d)X.hand.push({u:++lxUid,def:d,nw:1})}}
 /* 手札から頁を捨てる（段取り・反射が反応する） */
 function lxDiscard(c){const i=X.hand.indexOf(c);if(i<0)return;X.hand.splice(i,1);X.disc.push(c);X.discN=(X.discN||0)+1;X.seen.add('捨てる');const f=c.def.fx||{};
  if(lxHas('ウルの牡牛頭の竪琴')){const al=lxAlive();if(al.length){X.noLunge=true;lxHitE(al[Math.floor(Math.random()*al.length)],3);X.noLunge=false}}
@@ -14821,7 +14862,7 @@ function lxUsePot(i){if(!X||X.busy||X.over)return;const R=S.lib.run;const k=R.po
   if(k==='マンドラゴラの根'&&tg){tg.st.weak+=3;X.seen.add('衰退')}
   if(k==='カフェハーネのコーヒー')lxDraw(3);
   if(k==='ムネモシュネの泉の水'){lxRender();const c=await lxPickFrom(X.disc,'手札に戻す頁を選ぶ');if(c){X.disc=X.disc.filter(h=>h!==c);c.z1=true;if(X.hand.length<10)X.hand.push(c);else X.disc.push(c)}}
-  if(k==='アリアドネの糸'){const P=shuffle(CARDS.filter(q=>!isSP(q.n)&&!q.x)).slice(0,3).map(q=>({u:++lxUid,def:lxDef(q.n),nw:1})).filter(q=>q.def);lxRender();const c=await lxPickFrom(P,'手札に加える頁を選ぶ');if(c){c.z1=true;if(X.hand.length<10)X.hand.push(c);else X.disc.push(c)}}
+  if(k==='アリアドネの糸'){const P=shuffle(CARDS.filter(q=>!isSP(q.n)&&!q.x&&!q.gift)).slice(0,3).map(q=>({u:++lxUid,def:lxDef(q.n),nw:1})).filter(q=>q.def);lxRender();const c=await lxPickFrom(P,'手札に加える頁を選ぶ');if(c){c.z1=true;if(X.hand.length<10)X.hand.push(c);else X.disc.push(c)}}
   save();if(!lxCheckWin())lxRender()})}
 
 /* ---------- 用語の説明（状態の札・予告・選んだ頁をタップすると出る） ---------- */
@@ -15077,7 +15118,7 @@ const LX_CHARS={
 const lxChar=R=>LX_CHARS[(R||S.lib.run||{}).char]||null;
 const lxPref=(ch,n)=>!!ch&&ch.pref.includes(lxTplOf(n).id);
 /* まだデッキにない人物の頁から n 枚。キャラがいれば6割はそのキャラ向けの型から */
-function lxPoolPick(R,n){const inDeck=new Set(R.deck);const all=shuffle(CARDS.filter(c=>!isSP(c.n)&&!inDeck.has(c.n)).map(c=>c.n));const ch=lxChar(R);if(!ch)return all.slice(0,n);
+function lxPoolPick(R,n){const inDeck=new Set(R.deck);const all=shuffle(CARDS.filter(c=>!isSP(c.n)&&!c.gift&&!inDeck.has(c.n)).map(c=>c.n));const ch=lxChar(R);if(!ch)return all.slice(0,n);
  const pf=all.filter(x=>lxPref(ch,x)),ot=all.filter(x=>!lxPref(ch,x));const out=[];for(let i=0;i<n;i++){const src=(Math.random()<.6&&pf.length)?pf:ot.length?ot:pf;if(!src.length)break;out.push(src.shift())}return out}
 /* デッキ：持っている人物の頁からランダムに15枚。足りないぶんは基本の頁 */
 /* デッキの割合（12枚）：攻撃5〜6枚・余白3〜4枚・残りはその他（引く・妨害・持続など）。足りない分は基本の頁で埋める */
