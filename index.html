@@ -1028,6 +1028,8 @@ u.ul{text-decoration:underline;text-decoration-thickness:2px;text-underline-offs
 .vn-cast .cm.hopping .hop{animation:cmhop .32s ease-out}
 .vn-cast .cm .ph-char{position:absolute;bottom:calc(150*var(--u));left:50%;transform:translateX(-50%)}
 .vn-cast .cm.sil img,.vn-fig img.sil{filter:brightness(0) invert(.18) drop-shadow(0 0 18px rgba(0,0,0,.5))!important}
+/* 画像生成AIで作った立ち絵（ヌル・フィデリス）は、描き直すまで灰色のシルエットで出す。元に戻すときはこの行を消す */
+img[src*="img/17b4e0c48a1c.webp"],img[src*="img/fidelis.webp"]{filter:brightness(0) invert(.55) drop-shadow(0 0 14px rgba(40,32,60,.35))!important}
 @keyframes cmin{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @keyframes cmhop{0%{translate:0 0}40%{translate:0 calc(-16*var(--u))}100%{translate:0 0}}
 @media (orientation:portrait){.vn-cast{height:86%;bottom:-6%}}
@@ -10880,6 +10882,9 @@ const TUTORIAL_K={id:'TUT',ch:1,boss:false,t:'バビロン第1王朝の時代、
 /* デバッグモード：URLの末尾に ?debug を付けて開く（学校アカウント版では無効）。
    ふだんの記録とは別の記録を使い、ストーリーのステージをすべて解放、頁はすべて最大凸、栞は各9999枚 */
 const DEBUG=!CLOUD&&/(^|[?&])debug(=|&|$)/.test(location.search);
+/* 物語を出さない部（0始まり。1＝第2部）。その部から先の章は「準備中」になる（?debug では読める）。公開するときは [] にする */
+const STORY_HIDE=[1];
+const STORY_N=DEBUG?STORY.length:Math.min(STORY.length,...STORY_HIDE.map(p=>Math.min(...PARTS[p].chs)));
 const SAVE_KEY=DEBUG?'errata_debug_v1':'errata_all_v1';
 function debugFill(){if(!DEBUG||!S)return;if(!S.name)S.name='デバッグ';S.prologue=true;S.tutorial=true;S.tour=false;
  S.sh=S.sh&&S.sh.length===3?S.sh.map(x=>Math.max(x||0,9999)):[9999,9999,9999];S.shiori=S.sh[0]+S.sh[1]+S.sh[2];
@@ -11086,7 +11091,7 @@ function chooseOshi(){const owned=zfList(CARDS.filter(c=>lv(c.n)));
   ${owned.length?'':'<p class="muted">この条件で選べる頁はまだありません。</p>'}
   <div class="row"><button class="btn light" data-close>閉じる</button></div>`);
  document.querySelectorAll('[data-oshi]').forEach(d=>d.onclick=()=>{S.oshi=d.dataset.oshi;S.oshiSet=true;save();homeLine=-1;closeModal(true);Home()});zfBind(chooseOshi)}
-function nextChapter(){if(!S.prologue)return 0;for(let i=0;i<Math.min(NCH,STORY.length-1);i++)if(!S.cleared[i])return i+1;return null}
+function nextChapter(){if(!S.prologue)return 0;for(let i=0;i<Math.min(NCH,STORY_N-1);i++)if(!S.cleared[i])return i+1;return null}
 
 /* ---------- story ---------- */
 function inkBlot(seed){let s=seed*9301+49297;const r=()=>{s=(s*9301+49297)%233280;return s/233280};const C='#1f1814';
@@ -11497,7 +11502,7 @@ function secCuts(ch){const st=STORY[ch];const ev=st.ev,n=ev.length;if(Array.isAr
  const cuts=[];let x=n;while(x){cuts.push(x);x=best.get(x)[1]}cuts.push(0);return cuts.reverse()}
 var STG=null;
 function stages(){if(STG)return STG;const L=[{id:'p0',k:'pro',ch:0}];
- for(let ch=1;ch<Math.min(STORY.length,NCH+1);ch++){const c=secCuts(ch);const s=c.length-1;const q=s===1?1:Math.ceil((s-1)/2);
+ for(let ch=1;ch<Math.min(STORY_N,NCH+1);ch++){const c=secCuts(ch);const s=c.length-1;const q=s===1?1:Math.ceil((s-1)/2);
   const after=new Set();if(Array.isArray(STORY[ch].qz))STORY[ch].qz.forEach(x=>{if(x>=1&&x<=s)after.add(x)});else for(let i=0;i<q;i++)after.add(s===1?1:Math.max(1,Math.min(s-1,Math.round((i+1)*(s-1)/q))));
   let qn=0,from=0;
   for(let k=0;k<s;k++){L.push({id:`s${ch}-${k}`,k:'sec',ch,n:k,a:c[k],b:c[k+1],last:k===s-1});
@@ -11552,7 +11557,7 @@ let MAP_NEW=null; // 直前に開いたステージ（演出用）
 const MAP_AR=4; // 背景画像の横÷縦
 let MAP_FL={};
 /* フロア分け：部の頭から2章ずつ（第1部なら 1・2／3・4／5） */
-function mapFloors(p){const ok=PARTS[p].chs.filter(c=>c>0&&c<STORY.length);const G=[];for(let i=0;i<ok.length;i+=2)G.push(ok.slice(i,i+2));return G}
+function mapFloors(p){const ok=PARTS[p].chs.filter(c=>c>0&&c<STORY_N);const G=[];for(let i=0;i<ok.length;i+=2)G.push(ok.slice(i,i+2));return G}
 function mapFloorOf(st){return st.k==='pro'?1:st.ch}
 function mapRand(seed){let r=seed*9301+49297;return()=>{r=(r*9301+49297)%233280;return r/233280}}
 function StoryMap(p,fl){if(p==null)p=PART;PART=p;STG=null;stMigrate();const P=PARTS[p];const all=stages();const cur=stCurrent();
@@ -11586,7 +11591,7 @@ function StoryMap(p,fl){if(p==null)p=PART;PART=p;STG=null;stMigrate();const P=PA
  /* 両端の扉 */
  const prevCh=fi>0?F[fi-1]:null,nextCh=fi<F.length-1?F[fi+1]:null;
  const lastSt=L[L.length-1];const nextOpen=DEBUG||lastSt&&stPassed(lastSt);
- const missing=P.chs.filter(c=>c>0&&!(c<STORY.length));
+ const missing=P.chs.filter(c=>c>0&&!(c<STORY_N));
  let right;const nextNm=nextCh!=null?G[fi+1].map(c=>CHNAME[c]).join('・'):'';
  if(nextCh!=null)right=`<button class="mp-door r ${nextOpen?'':'locked'}" id="mpNext" style="left:${ends[1].x}px;top:${ends[1].y}px"><span class="dr"><img src="${IMG['地図_行く扉']}" alt="">${nextOpen?'':`<i class="mp-lock">${MAP_IC.lock}</i>`}</span><span class="dl">次のフロアへ<small>${nextNm}</small></span></button>`;
  else if(missing.length)right=`<div class="mp-door r soon" style="left:${ends[1].x}px;top:${ends[1].y}px"><span class="dr"><img src="${IMG['地図_行く扉']}" alt=""><i class="mp-lock">${MAP_IC.lock}</i></span><span class="dl">この先は準備中<small>${CHNAME[missing[0]]}〜</small></span></div>`;
@@ -11965,8 +11970,8 @@ function runAct(e){
    crumbleCut(()=>startQuiz({list,label:'異本バトル　本当の歴史を選べ',done:()=>resumeStory()}));return}
  if(e.a==='reward'){const first=!S.cleared[e.v-1];S.cleared[e.v-1]=true;let msg='';
    if(first){const r=giveCard(e.c);msg=`${esc(e.c)}の頁を手に入れた。${r}`}else msg='（この章はクリア済みのため、報酬はありません）';
-   if(e.v<STORY.length-1&&first)msg+=`<br>${CHNAME[e.v+1]}が読めるようになった。`;
-   if(e.v===STORY.length-1&&first)msg+=`<br>ここから先の章は、準備中です。`;
+   if(e.v<STORY_N-1&&first)msg+=`<br>${CHNAME[e.v+1]}が読めるようになった。`;
+   if(e.v===STORY_N-1&&first)msg+=`<br>ここから先の章は、準備中です。`;
    autoParty();saveNow();
    modal(`<h3>${CHNAME[e.v]} クリア</h3>${first?`<div style="width:160px;margin:0 auto 10px">${cardHTML(e.c,{forceOwn:true})}</div>`:''}<p style="text-align:center;line-height:1.8">${msg}</p><div class="row" style="justify-content:center"><button class="btn" data-close>つづける</button></div>`,()=>step());return}
  step()}
@@ -13397,7 +13402,7 @@ function Zukan(){const L=zfList(CARDS);show(`<div class="screen">${topbar('図�
  document.querySelectorAll('[data-z]').forEach(d=>d.onclick=()=>{const c=CARD[d.dataset.z];const own=lv(c.n);
   modal(`<div class="detail"><div>${cardHTML(c.n)}</div><div><h3>${own?esc(c.n):'？？？'}</h3><dl>
   <dt>属性</dt><dd><span class="attr ${ATTR_CLASS(c.a)}">${c.a}</span></dd><dt>地域</dt><dd>${own?esc(c.rg):'？？？'}</dd>
-  <dt>どんな人？</dt><dd>${esc(c.f)}</dd>${isSP(c.n)?`<dt>入手</dt><dd>ストーリーで受けとる特別な頁</dd><dt>特別な頁</dt><dd>宗教の創始者の頁です。★や凸はなく、ガチャ・編成・バトルには登場しません。</dd>`:own?`<dt>スキル</dt><dd>${pskOf(c.n)?pskLine(c.n):esc(c.sk)}</dd><dt>凸</dt><dd>${lv(c.n)-1}凸（最大4凸）</dd>`:'<dt>入手</dt><dd>'+(c.dist&&c.st<STORY.length?CHNAME[c.st]+'のクリア報酬、またはガチャで出ることがある':'ガチャで出ることがある')+'</dd>'}</dl></div></div>
+  <dt>どんな人？</dt><dd>${esc(c.f)}</dd>${isSP(c.n)?`<dt>入手</dt><dd>ストーリーで受けとる特別な頁</dd><dt>特別な頁</dt><dd>宗教の創始者の頁です。★や凸はなく、ガチャ・編成・バトルには登場しません。</dd>`:own?`<dt>スキル</dt><dd>${pskOf(c.n)?pskLine(c.n):esc(c.sk)}</dd><dt>凸</dt><dd>${lv(c.n)-1}凸（最大4凸）</dd>`:'<dt>入手</dt><dd>'+(c.dist&&c.st<STORY_N?CHNAME[c.st]+'のクリア報酬、またはガチャで出ることがある':'ガチャで出ることがある')+'</dd>'}</dl></div></div>
   <div class="row"><button class="btn" data-close>閉じる</button></div>`)})}
 
 /* ---------- 箱庭 ---------- */
