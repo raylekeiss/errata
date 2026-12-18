@@ -292,8 +292,13 @@ function botVerdict_(dt, r, env) {
   return '';
 }
 
+/* 学校の時間の利用制限をかけないアカウント。
+ * ADMIN_EMAILS（管理者：アラームのメールも届く）と FREE_EMAILS（試遊する先生など：制限なしだけ、メールは届かない）の両方を見る。
+ * どちらも「プロジェクトの設定」→「スクリプト プロパティ」に、アドレスをカンマ区切りで登録する。 */
 function isAdmin_(email) {
-  const list = String(PropertiesService.getScriptProperties().getProperty('ADMIN_EMAILS') || '').toLowerCase().split(/[,\s]+/).filter(Boolean);
+  const P = PropertiesService.getScriptProperties();
+  const list = [P.getProperty('ADMIN_EMAILS'), P.getProperty('FREE_EMAILS')].map(function (v) { return String(v || ''); }).join(',')
+    .toLowerCase().split(/[,\s]+/).filter(Boolean);
   return list.indexOf(String(email).toLowerCase()) >= 0;
 }
 
