@@ -11086,10 +11086,10 @@ function homeTour(i=0){const old=$('#coach');if(old)old.remove();TOUR_I=i;
  b.style.left=left+'px';b.style.top=top+'px';b.classList.add(above?'down':'up');b.style.setProperty('--ax',Math.max(18,Math.min(w-18,cx-left))+'px');
  $('#cNext').onclick=()=>homeTour(i+1);$('#cSkip').onclick=()=>homeTour(TOUR.length)}
 addEventListener('resize',()=>{if(TOUR_I>=0&&$('#coach'))homeTour(TOUR_I)});
-let ZF={part:0,attr:''};
+let ZF={part:-1,attr:''}; // part:-1＝すべての部
 const ATTRS=['君主','臣下','思想家','学者・芸術家'];
-function zfList(list){return list.filter(c=>partOf(c.st)===ZF.part&&(!ZF.attr||c.a===ZF.attr))}
-function zfBar(){const own=p=>zkCards().filter(c=>partOf(c.st)===p);return `<div class="zf"><div class="zf-row">${PARTS.map((P,p)=>`<button data-zp="${p}" class="${ZF.part===p?'on':''}">第${p+1}部<small>${own(p).filter(c=>lv(c.n)).length}／${own(p).length}</small></button>`).join('')}</div>
+function zfList(list){return list.filter(c=>(ZF.part<0||partOf(c.st)===ZF.part)&&(!ZF.attr||c.a===ZF.attr))}
+function zfBar(){const own=p=>zkCards().filter(c=>p<0||partOf(c.st)===p);return `<div class="zf"><div class="zf-row"><button data-zp="-1" class="${ZF.part<0?'on':''}">すべて<small>${own(-1).filter(c=>lv(c.n)).length}／${own(-1).length}</small></button>${PARTS.map((P,p)=>`<button data-zp="${p}" class="${ZF.part===p?'on':''}">第${p+1}部<small>${own(p).filter(c=>lv(c.n)).length}／${own(p).length}</small></button>`).join('')}</div>
  <div class="zf-row">${['',...ATTRS].map(a=>`<button data-za="${a}" class="${ZF.attr===a?'on':''} ${a?ATTR_CLASS(a):''}">${a||'すべて'}</button>`).join('')}</div></div>`}
 function zfBind(re){document.querySelectorAll('[data-zp]').forEach(b=>b.onclick=e=>{e.stopPropagation();ZF.part=+b.dataset.zp;re()});document.querySelectorAll('[data-za]').forEach(b=>b.onclick=e=>{e.stopPropagation();ZF.attr=b.dataset.za;re()})}
 function chooseOshi(){const owned=zfList(CARDS.filter(c=>lv(c.n)));
