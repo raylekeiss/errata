@@ -568,3 +568,51 @@ function updateProgress() {
   sh.getRange(1, head.length + 2).setValue('更新：' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy/MM/dd HH:mm'));
   SpreadsheetApp.getActive().toast(body.length + '人分の取り組み状況を更新しました', 'エラータ', 5);
 }
+
+/* ===================================================================
+ * 授業でゲームを開放する（学校の時間の利用制限を、その教室の生徒だけ50分外す）
+ * 先生（ADMIN_EMAILS か FREE_EMAILS のアカウント）が classOpen を呼ぶと、4桁の数字が出る。
+ * 生徒がその数字を classJoin に送ると、その生徒の端末だけ、開いた時刻から50分まで制限が外れる。
+ * 同じ先生がもう一度開いても、時間はのばさず同じ数字を返す（必ず50分で終わる）。
+ * 数字の当てずっぽうを防ぐため、生徒の入力は10分に5回まで。
+ * =================================================================== */
+const CLASS_MIN = 50;
+function classList_() {
+  let L = [];
+  try { L = JSON.parse(PropertiesService.getScriptProperties().getProperty('CLASS_OPEN') || '[]'); } catch (e) { L = []; }
+  const now = Date.now();
+  return (Array.isArray(L) ? L : []).filter(function (x) { return x && x.until > now; });
+}
+function classOpen() {
+  const email = me_();
+  if (!isAdmin_(email)) return { ng: 'teacher' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const L = classList_();
+    const mine = L.filter(function (x) { return x.by === email; })[0];
+    if (mine) return { code: mine.code, until: mine.until, now: Date.now() };
+    let code = '';
+    for (let i = 0; i < 50; i++) {
+      code = String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+      if (!L.some(function (x) { return x.code === code; })) break;
+    }
+    const it = { code: code, until: Date.now() + CLASS_MIN * 60000, by: email };
+    L.push(it);
+    PropertiesService.getScriptProperties().setProperty('CLASS_OPEN', JSON.stringify(L));
+    return { code: it.code, until: it.until, now: Date.now() };
+  } finally { lock.releaseLock(); }
+}
+function classJoin(code) {
+  const email = me_();
+  const c = CacheService.getScriptCache();
+  const key = 'cj:' + email;
+  const n = +(c.get(key) || 0);
+  if (n >= 5) return { ng: 'many', now: Date.now() };
+  c.put(key, String(n + 1), 600);
+  code = String(code || '').replace(/[^0-9０-９]/g, '').replace(/[０-９]/g, function (d) { return String.fromCharCode(d.charCodeAt(0) - 0xFEE0); });
+  const hit = classList_().filter(function (x) { return x.code === code; })[0];
+  if (!hit) return { ng: 'code', now: Date.now() };
+  c.remove(key);
+  return { until: hit.until, now: Date.now() };
+}

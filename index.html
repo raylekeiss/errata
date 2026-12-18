@@ -11438,9 +11438,31 @@ function schoolTime(){const t=jstNow();if(t.wd===0||t.wd===6)return false;
  if(HOLI&&HOLI[t.y+'-'+md])return false;
  for(const [a,b] of SCHOOL.breaks)if(a<=b?(md>=a&&md<=b):(md>=a||md<=b))return false;
  return true}
-function schoolLocked(){return !DEBUG&&!CL.admin&&!!S&&!!S.prologue&&schoolTime()}
+function classOpenNow(){return !!(S&&S.cls&&nowMs()<S.cls&&S.cls-nowMs()<51*60e3)}
+function schoolLocked(){return !DEBUG&&!CL.admin&&!!S&&!!S.prologue&&!classOpenNow()&&schoolTime()}
+/* 授業でゲームを開放する：先生が出した4桁の数字を入れた生徒だけ、50分間制限を外す（GASの classOpen / classJoin）。
+   外れる時刻は S.cls（ミリ秒）。学校アカウント版でだけ使える */
+function hhmm(ms){const d=new Date(ms+9*3600e3);return d.getUTCHours()+':'+String(d.getUTCMinutes()).padStart(2,'0')}
+function classJoinUI(){
+ if(!CLOUD){modal(`<h3>授業で使う数字</h3><p style="line-height:1.8">この数字は、学校アカウントで開いたエラータでだけ使えます。</p><div class="row" style="justify-content:center"><button class="btn" data-close>閉じる</button></div>`);return}
+ modal(`<h3>授業で使う数字を入れる</h3><p style="line-height:1.8;margin:0 0 10px">先生が黒板や画面に出した4けたの数字を入れてください。<br><small>入れた人だけ、授業のあいだ（最大50分）ストーリー・カードゲーム・マイルームを使えます。</small></p>
+  <input id="cjIn" type="text" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" style="width:100%;box-sizing:border-box;font-size:32px;padding:8px 12px;letter-spacing:.4em;text-align:center">
+  <p id="cjMsg" style="min-height:1.6em;margin:10px 0 0;text-align:center"></p>
+  <div class="row" style="justify-content:center;margin-top:10px"><button class="btn red" id="cjGo">入る</button><button class="btn light" data-close>閉じる</button></div>`);
+ const inp=$('#cjIn'),msg=$('#cjMsg');setTimeout(()=>inp&&inp.focus(),50);let busy=false;
+ const go=()=>{if(busy)return;const v=inp.value.replace(/[^0-9０-９]/g,'');if(v.length!==4){FX.shake(inp);return}busy=true;msg.textContent='確かめています…';
+  google.script.run.withSuccessHandler(r=>{busy=false;clockSet(r);
+   if(r&&r.until){S.cls=r.until;saveNow();closeModal(true);SCHOOL_LAST=null;Home();toast(hhmm(r.until)+'まで、ストーリー・カードゲーム・マイルームを使えます');return}
+   msg.textContent=r&&r.ng==='many'?'入力が多すぎます。少し待ってからもう一度入れてください':'数字がちがうか、授業の時間が終わっています';FX.shake(inp)})
+  .withFailureHandler(()=>{busy=false;msg.textContent='つながりませんでした。もう一度押してください'}).classJoin(v)};
+ $('#cjGo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
+function classOpenUI(){
+ askYes('いまから50分間、この授業の生徒がストーリー・カードゲーム・マイルームを使えるようにしますか？\n\n表示される4けたの数字を入れた生徒だけが使えます。50分たつと自動で元に戻ります（のばせません）。','開放する',()=>{
+  google.script.run.withSuccessHandler(r=>{clockSet(r);if(!r||!r.code){toast(r&&r.ng==='teacher'?'先生のアカウントだけが使えます':'開放できませんでした');return}
+   modal(`<h3>授業で使う数字</h3><p style="text-align:center;margin:0">生徒は「いまは学校の時間です」の画面から入れます</p><div style="font-size:min(22vw,120px);font-weight:700;letter-spacing:.15em;text-align:center;font-variant-numeric:tabular-nums;margin:10px 0">${esc(r.code)}</div><p style="text-align:center;margin:0">${hhmm(r.until)}まで使えます</p><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" data-close>閉じる</button></div>`)})
+  .withFailureHandler(()=>toast('つながりませんでした')).classOpen()})}
 function schoolMsg(what){modal(`<h3>いまは学校の時間です</h3><p style="line-height:1.9">${what?esc(what)+'は、':'ストーリー・カードゲーム・マイルームは、'}放課後と休日に遊べます。<br>学校の時間（平日 8:30〜15:20）に使えるのは、<b>問題演習・ガチャ・編成（育成）</b>だけです。</p>
- <p class="sub" style="line-height:1.7">世界史を選択していない人との公平さのためのきまりです。</p><div class="row" style="justify-content:center"><button class="btn" data-close>わかった</button></div>`)}
+ <p class="sub" style="line-height:1.7">世界史を選択していない人との公平さのためのきまりです。</p><div class="row" style="justify-content:center"><button class="btn light" id="smClass">授業で使う数字を入れる</button><button class="btn" data-close>わかった</button></div>`);const b=$('#smClass');if(b)b.onclick=()=>{closeModal(true);classJoinUI()}}
 /* 学校の時間になったのに、ストーリー・カードゲーム・マイルームを開いていたらホームへ戻す */
 let SCHOOL_LAST=null;
 function schoolKick(){const L=schoolLocked();if($('#home')&&!$('#modal')&&SCHOOL_LAST!==null&&L!==SCHOOL_LAST)Home();SCHOOL_LAST=L;if(!L)return;
@@ -11721,6 +11743,7 @@ function openDrawer(){closeDrawer();
   <button class="item" id="dwZukan">図鑑<small>手に入れた頁の人物のことを読めます</small></button>
   ${TOUCH?'':`<button class="item" id="dwFS">${isFS()?'全画面表示をやめる':'全画面で表示する'}<small>ブラウザで直接開いているときに使えます</small></button>`}
   <div class="grp">文字の表示の速さ<div class="seg">${['slow','normal','fast','instant'].map(sp).join('')}</div></div>
+  ${CLOUD&&CL.admin?`<button class="item" id="dwClass">授業でゲームを開放する<small>4けたの数字を入れた生徒だけ、50分間ストーリーなども使えます</small></button>`:''}
   <button class="item" id="dwNews">お知らせ<small>アップデートの内容（いまは ver.${APP_VER}）</small></button>
   <button class="item" id="dwGift">ふしぎなおくりもの<small>あいことばを入れると、おくりものが届きます</small></button>
   <button class="item" id="dwPlain">勉強モード<b class="sw ${CFG.plain?'on':''}" id="dwPlainSw">${CFG.plain?'オン':'オフ'}</b><small>ストーリーとマイルーム以外で、背景・キャラクター・吹き出しを出さずにシンプルな画面にします</small></button>
@@ -11731,6 +11754,7 @@ function openDrawer(){closeDrawer();
  $('#dwZukan').onclick=()=>{closeDrawer();FX.pageTurn(Zukan)};
  $('#dwGift').onclick=()=>{closeDrawer();openGift()};
  $('#dwNews').onclick=()=>{closeDrawer();openNews(false)};
+ const dc=$('#dwClass');if(dc)dc.onclick=()=>{closeDrawer();classOpenUI()};
  {const fb=$('#dwFS');if(fb)fb.onclick=()=>{toggleFS();closeDrawer()}}
  $('#dwTitle').onclick=()=>{closeDrawer();FX.pageTurn(Title)};
  $('#dwPlain').onclick=()=>{CFG.plain=!CFG.plain;saveCfg();applyPlain();const w=$('#dwPlainSw');w.textContent=CFG.plain?'オン':'オフ';w.classList.toggle('on',!!CFG.plain);toast(CFG.plain?'勉強モードにしました':'勉強モードを解除しました')};
