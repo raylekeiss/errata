@@ -430,6 +430,8 @@ textarea,input[type=text]{width:100%;font-size:18px;padding:12px;border:1px soli
   padding:calc(env(safe-area-inset-top,0px) + 22px) 22px 22px;box-shadow:-10px 0 30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:6px;overflow:auto;
   font-family:var(--serif);animation:drawin .22s ease-out}
 @keyframes drawin{from{transform:translateX(100%)}to{transform:none}}
+.drawer>*{flex:none} /* 項目を縮めて画面に押し込まない（はみ出した分はメニューの中でスクロール） */
+.drawer{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 @media (prefers-reduced-motion:reduce){.drawer{animation:none}}
 .drawer h3{margin:0 0 8px;font-size:20px;letter-spacing:.1em;display:flex;justify-content:space-between;align-items:center}
 .drawer h3 button{font-size:26px;line-height:1;padding:4px 10px;color:#2a2320}
