@@ -3237,6 +3237,11 @@ html .zf .zf-row button.on{background:#e4c06a;color:#1a1408;border-color:#e4c06a
 .nw-item h4,
 .zh-vis .zna b,
 .fx-page .leaf::after{font-family:var(--head)!important}
+/* ホームの立ち絵：上のバーに頭がかからない高さに */
+@media (orientation:landscape){.oshi{height:86vh;height:86dvh}}
+/* 問題演習の進み具合のリボン：正解は赤、不正解は深い灰色（テーマの上書きより強く） */
+.dr-tabs .tb i.ok{background:linear-gradient(180deg,#c8312b,#8a1b18)!important;color:#f6d98e}
+.dr-tabs .tb i.ng{background:linear-gradient(180deg,#3e3b45,#25232b)!important;color:#cfc9d8}
 </style>
 </head>
 <body>
@@ -12232,7 +12237,7 @@ function askLook(cb,o){o=o||{};const cur=lookOf();const sel={skin:cur.skin,color
     <div class="lk-pane on" data-p="0">${lb('髪の色')}${sw('color',LOOK_COLORS)}${lb('髪型')}${ic('hair',LOOK_HAIRS,'髪型')}${lb('前髪')}${ic('bang',LOOK_BANGS,'前髪')}</div>
     <div class="lk-pane" data-p="1">${lb('肌')}${sw('skin',LOOK_SKINS)}${lb('目')}${ic('eye',LOOK_EYES,'目',)}${lb('眉')}${ic('brow',LOOK_BROWS,'眉')}</div>
     <div class="lk-pane${myOut.length?' has-out':''}" data-p="2">${lb('着ている服はどっち？')}${ic('wear',LOOK_WEARS,'服',' wr')}${myOut.length?lb('衣装（服屋で交換したもの）')+`<div class="look-acc look-out"><button class="look-hd${sel.outfit?'':' on'}" data-out=""><span style="margin:auto">着ない</span></button>${myOut.map(a=>`<button class="look-hd${sel.outfit===a.k?' on':''}" data-out="${esc(a.k)}"><img src="${IMG['UI_服_'+a.k]||''}" alt="" draggable="false"><span>${esc(a.n)}</span></button>`).join('')}</div>`:''}</div>
-    <div class="lk-pane" data-p="3">${myAcc.length||!myHold.length?lb('身につける小物'):''}${myAcc.length||myHold.length?`<div class="look-acc"${myAcc.length?'':' hidden'}>${myAcc.map(a=>`<button class="look-hd${sel.acc.includes(a.k)?' on':''}" data-acc="${esc(a.k)}"><img src="${IMG['UI_小物_'+a.k]||''}" alt="" draggable="false"><span>${esc(a.n)}</span></button>`).join('')}</div>${myHold.length?lb('手に持つもの（1つだけ）')+`<div class="look-acc look-hold"><button class="look-hd${sel.hold?'':' on'}" data-hold=""><span style="margin:auto">持たない</span></button>${myHold.map(a=>`<button class="look-hd${sel.hold===a.k?' on':''}" data-hold="${esc(a.k)}"><img src="${IMG['UI_持ち物_'+a.k]||''}" alt="" draggable="false"><span>${esc(a.n)}</span></button>`).join('')}</div>`:''}`:'<p class="lkb-d" style="text-align:left">まだ持っていません。マイルームの「ショップ」→「服屋」で、栞と交換できます。</p>'}</div>`})()}
+    <div class="lk-pane" data-p="3">${myAcc.length||!myHold.length?lb('身につける小物'):''}${myAcc.length||myHold.length?`<div class="look-acc"${myAcc.length?'':' hidden'}>${myAcc.map(a=>`<button class="look-hd${sel.acc.includes(a.k)?' on':''}" data-acc="${esc(a.k)}"><img src="${IMG['UI_小物_'+a.k]||''}" alt="" draggable="false"><span>${esc(a.n)}</span></button>`).join('')}</div>${myHold.length?lb('手に持つもの（1つだけ）')+`<div class="look-acc look-hold"><button class="look-hd${sel.hold?'':' on'}" data-hold=""><span style="margin:auto">持たない</span></button>${myHold.map(a=>`<button class="look-hd${sel.hold===a.k?' on':''}" data-hold="${esc(a.k)}"><img src="${IMG['UI_持ち物_'+a.k]||''}" alt="" draggable="false"><span>${esc(a.n)}</span></button>`).join('')}</div>`:''}`:'<p class="lkb-d" style="text-align:left;white-space:normal">まだ持っていません。マイルームの「ショップ」→「服屋」で、栞と交換できます。</p>'}</div>`})()}
    <div class="lkb-go">${o.cancel?'<button class="lkb-no" data-close>やめる</button>':''}<button class="lkb-ok" id="lookok">決定</button><small class="lkb-cost" id="lookcost"></small></div></div></div>`,o.onCancel);
  heroBuild(sel).then(k=>{const pv=$('#lookpv');if(pv&&k)pv.src=IMG[k]});
  document.querySelectorAll('.lk-tabs button').forEach(t=>t.onclick=()=>{document.querySelectorAll('.lk-tabs button').forEach(x=>x.classList.toggle('on',x===t));document.querySelectorAll('.lk-pane').forEach(p=>p.classList.toggle('on',p.dataset.p===t.dataset.t))});
@@ -15196,7 +15201,9 @@ function lxCharPick(cb){const L=lxLib();let cur=LX_CHARS[L.char]?L.char:'カコ'
   $('#csGo').onclick=()=>cb(cur)};
  document.querySelectorAll('.cs-card').forEach(c=>c.onclick=()=>{if(cur===c.dataset.ch)return;cur=c.dataset.ch;FX._replay(c,'fx-glow',400);panel()});panel()}
 function lxStartRun(skipTut,mode){const L=lxLib();if(mode)L.mode=mode;if(L.tut||skipTut)msTick('lx');
- if(!L.tut&&!skipTut){askYes('はじめての探索です。先に練習の戦闘で、遊び方を確かめますか？\n（3ターンほどで終わります）','練習する',lxTutorial,()=>{L.tut=true;save();lxStartRun(true)},'練習しないで始める');return}
+ if(!L.tut&&!skipTut){modal(`<h3>確認</h3><p style="line-height:1.8;white-space:pre-line">はじめての探索です。先に練習の戦闘で、遊び方を確かめますか？
+（3ターンほどで終わります）</p><div class="row"><button class="btn red" id="tuY">練習する</button><button class="btn light" id="tuN">練習しないで始める</button><button class="btn light" data-close>戻る</button></div>`);
+  $('#tuY').onclick=()=>{closeModal(true);lxTutorial()};$('#tuN').onclick=()=>{closeModal(true);L.tut=true;save();lxStartRun(true)};return}
  if(!mode&&!L.pickedChar){modal(`<h3>どちらに挑戦しますか？</h3><div class="lx-mode"><button class="lx-mb" id="mdT"><b>${LX_TOP}階に挑む</b><span>1階から${LX_TOP}階まで。登りきるとオールクリア</span></button><button class="lx-mb" id="mdI"><b>無限回廊</b><span>${LX_TOP}階を越えても終わらず、どこまでも登る。上に行くほど誤植が強くなる（スコアは別に記録）</span></button></div><div class="row" style="justify-content:center"><button class="btn light" data-close>やめる</button></div>`);
   $('#mdT').onclick=()=>{closeModal(true);lxStartRun(true,'top')};$('#mdI').onclick=()=>{closeModal(true);lxStartRun(true,'inf')};return}
  if(!L.pickedChar){lxCharPick(c=>{L.char=c;L.pickedChar=true;lxStartRun(true)});return}L.pickedChar=false;const chn=LX_CHARS[L.char]?L.char:'カコ';
