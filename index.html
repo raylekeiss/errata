@@ -912,6 +912,12 @@ textarea,input[type=text]{width:100%;font-size:18px;padding:12px;border:1px soli
 .coach-bub .skip{font-size:12px;color:#7a6a50;text-decoration:underline}
 .coach-bub .btn{padding:6px 16px}
 .zf{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.nw-list{max-height:min(60vh,520px);overflow-y:auto;text-align:left}
+.nw-item{padding:10px 2px 12px;border-bottom:1px dashed rgba(90,66,32,.35)}
+.nw-item:last-child{border-bottom:0}
+.nw-hd{display:flex;align-items:baseline;gap:10px}.nw-hd b{font-family:var(--serif);font-size:15px;letter-spacing:.06em;color:#8a2a25}.nw-hd small{opacity:.7;font-variant-numeric:tabular-nums}
+.nw-item h4{margin:4px 0 6px;font-family:var(--serif);font-size:17px}
+.nw-item ul{margin:0;padding-left:1.3em;line-height:1.75}
 .zf-row{display:flex;flex-wrap:wrap;gap:6px}
 .zf-row button{padding:6px 12px;border-radius:999px;border:1px solid #b8923f;color:#e6c77a;background:rgba(7,12,31,.55);font-family:var(--serif);font-size:14px;letter-spacing:.05em}
 .zf-row button small{margin-left:.5em;font-family:var(--sans);font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
@@ -10891,6 +10897,7 @@ const TUTORIAL_K={id:'TUT',ch:1,boss:false,t:'バビロン第1王朝の時代、
 /* デバッグモード：URLの末尾に ?debug を付けて開く（学校アカウント版では無効）。
    ふだんの記録とは別の記録を使い、ストーリーのステージをすべて解放、頁はすべて最大凸、栞は各9999枚 */
 const DEBUG=!CLOUD&&/(^|[?&])debug(=|&|$)/.test(location.search);
+const APP_VER='1.0.0'; // 版の数字。お知らせ（NEWS）と一緒に上げる
 /* 物語を出さない部（0始まり。1＝第2部）。その部から先の章は「準備中」になる（?debug では読める）。公開するときは [] にする */
 const STORY_HIDE=[1];
 const STORY_N=DEBUG?STORY.length:Math.min(STORY.length,...STORY_HIDE.map(p=>Math.min(...PARTS[p].chs)));
@@ -10926,10 +10933,10 @@ function coinsHTML(only){const L=only&&only.length?only:[0,1,2];return `<div cla
 function refreshCoins(){document.querySelectorAll('.coins').forEach(c=>c.outerHTML=coinsHTML((c.dataset.only||'012').split('').map(Number)));document.querySelectorAll('.gcoin').forEach(c=>c.outerHTML=gCoinHTML(c.id==='shopBtn'))}
 function qEras(){return QZ&&QZ.list?[...new Set(QZ.list.map(q=>qEra(q)))].sort():[0,1,2]}
 function gainText(g){const t=ERAS.map((E,i)=>g[i]?`${E.k}の栞${g[i]}枚`:'').filter(Boolean);return t.length?t.join('、'):'栞0枚'}
-function freshState(){return{real:null,name:'',look:null,prologue:false,pv:null,cleared:Array(NCH).fill(false),tutorial:false,
+function freshState(){return{news:APP_VER,real:null,name:'',look:null,prologue:false,pv:null,cleared:Array(NCH).fill(false),tutorial:false,
   shiori:0,sh:[0,0,0],pt:[0,0,0],hist:[],oshi:'ハンムラビ',pity:0,shiryo:0,cards:{},qs:{},qmy:{secs:[]},ms:{},jq:{},jk:{lv:'std',my:[],mix:false},party:[],prog:null,mid:{},tour:false,drills:0,room:{f:[],w:[],inv:{}},g:0,gt:0,plv:1,sw:{},pe:{},kb:{},t:0}}
 /* 記録の章数をそろえる */
-function normState(N){if(N.oshi==='シミ'&&!N.oshiSet)N.oshi='ハンムラビ';N.cleared=(N.cleared||[]).slice(0,NCH);while(N.cleared.length<NCH)N.cleared.push(false);if(!N.mid||typeof N.mid!=='object')N.mid={};delete N.quizOpen;
+function normState(N){if(typeof N.news!=='string')N.news='';if(N.oshi==='シミ'&&!N.oshiSet)N.oshi='ハンムラビ';N.cleared=(N.cleared||[]).slice(0,NCH);while(N.cleared.length<NCH)N.cleared.push(false);if(!N.mid||typeof N.mid!=='object')N.mid={};delete N.quizOpen;
  /* 栞を時代別に（古い記録は、正解した問題の時代の割合で分ける） */
  if(!Array.isArray(N.sh)||N.sh.length!==3){const tot=N.shiori||0;const w=[0,0,0];const qs=N.qs||{};
   for(const id in qs)if(qs[id]===1&&QBYID[id])w[eraOfCh(QBYID[id].ch)]++;const W=w[0]+w[1]+w[2];
@@ -11058,7 +11065,8 @@ function Home(){const nx=nextChapter();const o=oshiName();stMigrate();const cst=
   </nav></div>`);
  const talk=()=>{$('#bubble').innerHTML=homeBubble()};
  $('#bubble').onclick=talk;$('#oshi').onclick=talk;$('#oshiChg').onclick=chooseOshi;$('#burger').onclick=openDrawer;
- if(S.tour){S.tour=false;save();setTimeout(()=>{if($('#oshi')&&!$('#modal'))homeTour()},450)}}
+ if(S.tour){S.tour=false;save();setTimeout(()=>{if($('#oshi')&&!$('#modal'))homeTour()},450)}
+ else if(S.news!==APP_VER)setTimeout(()=>{if($('#oshi')&&!$('#modal')&&!$('#coach'))openNews(true)},500)}
 const TOUR=[['[data-go="story"]','ストーリー','部を選ぶと、史書庫の地図が開くよ。節ごとに読み進めて、ときどき出てくる「誤植の群れ」は20秒以内に答えて退治しよう。'],
  ['#msBtn','ミッション','毎日のミッションを達成すると、栞がもらえるよ。日付が変わると新しくなるんだ。'],
  ['.h-coins .boxbtn:not(.msbtn):not(.shopbtn)','受け取りボックス','もらった栞やG、お菓子は、いったんここに届くよ。タップして受け取ってね。'],
@@ -11713,6 +11721,7 @@ function openDrawer(){closeDrawer();
   <button class="item" id="dwZukan">図鑑<small>手に入れた頁の人物のことを読めます</small></button>
   ${TOUCH?'':`<button class="item" id="dwFS">${isFS()?'全画面表示をやめる':'全画面で表示する'}<small>ブラウザで直接開いているときに使えます</small></button>`}
   <div class="grp">文字の表示の速さ<div class="seg">${['slow','normal','fast','instant'].map(sp).join('')}</div></div>
+  <button class="item" id="dwNews">お知らせ<small>アップデートの内容（いまは ver.${APP_VER}）</small></button>
   <button class="item" id="dwGift">ふしぎなおくりもの<small>あいことばを入れると、おくりものが届きます</small></button>
   <button class="item" id="dwPlain">勉強モード<b class="sw ${CFG.plain?'on':''}" id="dwPlainSw">${CFG.plain?'オン':'オフ'}</b><small>ストーリーとマイルーム以外で、背景・キャラクター・吹き出しを出さずにシンプルな画面にします</small></button>
   <a class="item" href="${IMG_BASE}credits.html" ${CLOUD?'target="_blank" rel="noopener"':''} style="text-decoration:none">画像の出典<small>肖像の作者とライセンスの一覧</small></a>
@@ -11721,10 +11730,30 @@ function openDrawer(){closeDrawer();
  bg.onclick=closeDrawer;$('#dwClose').onclick=closeDrawer;
  $('#dwZukan').onclick=()=>{closeDrawer();FX.pageTurn(Zukan)};
  $('#dwGift').onclick=()=>{closeDrawer();openGift()};
+ $('#dwNews').onclick=()=>{closeDrawer();openNews(false)};
  {const fb=$('#dwFS');if(fb)fb.onclick=()=>{toggleFS();closeDrawer()}}
  $('#dwTitle').onclick=()=>{closeDrawer();FX.pageTurn(Title)};
  $('#dwPlain').onclick=()=>{CFG.plain=!CFG.plain;saveCfg();applyPlain();const w=$('#dwPlainSw');w.textContent=CFG.plain?'オン':'オフ';w.classList.toggle('on',!!CFG.plain);toast(CFG.plain?'勉強モードにしました':'勉強モードを解除しました')};
  d.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{CFG.speed=b.dataset.sp;saveCfg();d.querySelectorAll('[data-sp]').forEach(x=>x.classList.toggle('on',x===b))})}
+/* ---------- お知らせ（アップデートの内容） ----------
+   新しい版を出すときは、APP_VER を上げて NEWS のいちばん上に1件足す。
+   ホームを開いたとき、まだ見ていない版のお知らせが1回だけ出る（記録の S.news に見た版を残す）。
+   はじめから遊ぶ人には、それまでのお知らせは出さない。メニューの「お知らせ」からはいつでも全部読める。
+   版の数字：不具合や誤字の直し → 1.0.1、章やモードの追加 → 1.1.0、大きな作り直し → 2.0.0 */
+const NEWS=[
+ {v:'1.0.0',d:'2026-12-18',t:'エラータ、はじまりました',items:[
+  'ストーリー第1部（序章〜第5章）を遊べます。第2部・第3部は準備中です。',
+  '問題演習・記述対策・図版と地図の問題、ガチャ、図書館探索、マイルームを遊べます。',
+  'メニューに「ふしぎなおくりもの」を追加しました。あいことばを入れると、おくりものが届きます。',
+  '図鑑で、すべての部の頁をまとめて見られるようにしました。',
+  'ヌルの立ち絵とSDを新しくしました。']}
+];
+function verNum(v){return String(v||'0').split('.').map(n=>+n||0).reduce((a,n)=>a*1000+n,0)}
+function openNews(auto){const seen=verNum(S.news);const L=auto?NEWS.filter(n=>verNum(n.v)>seen):NEWS;if(!L.length)return;
+ S.news=APP_VER;save();
+ const one=n=>`<section class="nw-item"><div class="nw-hd"><b>ver.${esc(n.v)}</b><small>${esc(n.d)}</small></div><h4>${esc(n.t)}</h4><ul>${n.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`;
+ modal(`<h3>お知らせ</h3><div class="nw-list">${L.map(one).join('')}</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn red" data-close>閉じる</button></div>`)}
+
 /* ---------- ふしぎなおくりもの（あいことば） ----------
    あいことばはソースに書かず、ハッシュ（giftHash）だけを置く。あいことばの一覧はプロジェクトの資料（gift-codes）に。
    新しく足すとき：ブラウザのコンソールで giftHash('あいことば') を実行し、出た値を h に入れる。
