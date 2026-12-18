@@ -3239,6 +3239,14 @@ html .zf .zf-row button.on{background:#e4c06a;color:#1a1408;border-color:#e4c06a
 .fx-page .leaf::after{font-family:var(--head)!important}
 /* ホームの立ち絵：上のバーに頭がかからない高さに */
 @media (orientation:landscape){.oshi{height:86vh;height:86dvh}}
+/* 速読バトルの結果：左に成績、右に直した文と解説 */
+.kb-res{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:max(14px,calc(26*var(--u)));align-items:start;text-align:left;margin:max(8px,calc(14*var(--u))) 0}
+.kb-stat{margin:0;padding-right:max(12px,calc(22*var(--u)));border-right:1px dashed #b8923f;display:grid;gap:max(4px,calc(8*var(--u)))}
+.kb-stat div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px dotted rgba(120,96,50,.3);padding-bottom:max(3px,calc(5*var(--u)))}
+.kb-stat dt{font-size:max(12px,calc(16*var(--u)));color:#5a4e3c}
+.kb-stat dd{margin:0;font-size:max(14px,calc(19*var(--u)));font-variant-numeric:tabular-nums;white-space:nowrap}
+.kb-stat dd b{font-size:1.35em;color:#8a1b18;font-weight:700}
+.kb-res .kb-fixes{margin:0;max-height:min(46vh,calc(380*var(--u)));overflow-y:auto}
 /* 問題演習の進み具合のリボン：正解は赤、不正解は深い灰色（テーマの上書きより強く） */
 .dr-tabs .tb i.ok{background:linear-gradient(180deg,#c8312b,#8a1b18)!important;color:#f6d98e}
 .dr-tabs .tb i.ng{background:linear-gradient(180deg,#3e3b45,#25232b)!important;color:#cfc9d8}
@@ -12908,9 +12916,9 @@ function kbWin(){cancelAnimationFrame(KB.raf);const k=KB.k,o=KB.opt,tut=!!o.tuto
  let gmsg='';if(!tut&&k.id){S.kb=S.kb||{};const c=S.kb[k.id]||0;S.kb[k.id]=c+1;const g=c?Math.max(1,Math.round(kbGold(k)*.1)):kbGold(k);boxAdd(`速読バトル　${CHNAME[k.ch]||''}${c?'':'　はじめてクリア'}`,'g',g);gmsg=`${gFmt(g)}G${c?'':'（はじめてのクリア）'}が、ホームの受け取りボックスに届いた。`;saveNow()}
  const sec=Math.round((Date.now()-KB.t0)/1000);const ex=k.mk&&k.mk.extra;
  setTimeout(()=>{if(!kbAlive())return;kbPanel(`<h3>本の頁を直した</h3>
-  <p class="kb-sum">直した誤植 <b>${KB.log.length}</b>か所　・　残りインク <b>${KB.ink}</b>／${KB.inkMax}　・　見逃し ${KB.miss}回　・　まちがったタップ ${KB.wrong}回　・　${Math.floor(sec/60)}分${sec%60}秒</p>
+  <div class="kb-res"><dl class="kb-stat"><div><dt>直した誤植</dt><dd><b>${KB.log.length}</b>か所</dd></div><div><dt>残りインク</dt><dd><b>${KB.ink}</b>／${KB.inkMax}</dd></div><div><dt>見逃し</dt><dd>${KB.miss}回</dd></div><div><dt>まちがったタップ</dt><dd>${KB.wrong}回</dd></div><div><dt>かかった時間</dt><dd>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</dd></div></dl>
+  <div class="kb-fixes">${KB.log.map(x=>`<div class="kb-fix">${kbFixedHTML(x.r)}</div>${x.r.ng.cm?`<p class="kb-cm">${esc(x.r.ng.cm)}</p>`:''}`).join('')}</div></div>
   ${gmsg?`<p class="kb-gain">${GICO}${gmsg}</p>`:''}
-  <div class="kb-fixes">${KB.log.map(x=>`<div class="kb-fix">${kbFixedHTML(x.r)}</div>${x.r.ng.cm?`<p class="kb-cm">${esc(x.r.ng.cm)}</p>`:''}`).join('')}</div>
   ${ex?kbShimiHTML(esc(ex)):''}
   <div class="row" style="justify-content:center"><button class="btn red" id="kbBack">${tut?'つづける':'ストーリーにもどる'}</button></div>`,()=>{$('#kbBack').onclick=()=>{const d=o.done;KB=null;if(d)d()}})},900)}
 function kbLose(){cancelAnimationFrame(KB.raf);const l=$('#kbLane');if(l)l.innerHTML='';const h=$('#kbHand');if(h)h.classList.remove('on');KB.log=KB.log.filter(x=>x.wave!==KB.wave);
