@@ -3197,6 +3197,47 @@ html .modal .zf .zf-row button.on{background:#3a3053;border-color:#3a3053;color:
 html .zf .zf-row button{background:rgba(20,14,34,.72);color:#f3e6c8;border-color:#c9a24a}
 html .zf .zf-row button.on{background:#e4c06a;color:#1a1408;border-color:#e4c06a;font-weight:700}
 </style>
+<style>
+/* 見出し・ボタン・名前札など、雰囲気を決める文字だけ「解星 特ミン」にする（本文・台詞・問題文は --serif のまま）。
+   書体のファイルは fonts/kaisei-tokumin.css（使う文字の分だけ読み込まれる）。元に戻すときはこの style ごと消す */
+:root{--head:'Kaisei Tokumin',"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif}
+.bar h2,
+.home-head h1,
+.menu button .t,
+.tome .tl,
+.choices button,
+.card .nm,
+.chrow .nm,
+.pane h3,
+.modal h3,
+.drawer h3,
+.hd-ttl,
+.pv-t,
+.gc-title,
+.vn-name,
+.vn-chap,
+.skillflash,
+.bosscut .bc-t,
+.scenecut .sc-b,
+.bookcut .sc-b,
+.quizcut .qc-t,
+#story .flipcut .sc-b,
+.gb-tx h3,
+.lx-kaicut .kc-t,
+.rwd-ribbon span,
+.rwd-h,
+.kb-ttl,
+.kb-dmg,
+.kb-cut .who,
+.kb-sheet h3,
+.sp-head h3,
+.pg2 .pg-nm,
+.pt2-tabs button,
+.pt2-box h4,
+.nw-item h4,
+.zh-vis .zna b,
+.fx-page .leaf::after{font-family:var(--head)!important}
+</style>
 </head>
 <body>
 <div id="app"></div>
@@ -10117,6 +10158,7 @@ try{const E=JSON.parse(localStorage.getItem('errata_drill')||'{}');if(!localStor
 /* GAS版（学校アカウント保存）から読み込まれたときは、画像をGitHub Pagesから読む */
 const CLOUD=!!(window.google&&google.script&&google.script.run);
 const IMG_BASE=window.ERRATA_BASE||'';
+{const l=document.createElement('link');l.rel='stylesheet';l.href=IMG_BASE+'fonts/kaisei-tokumin.css';document.head.appendChild(l)} // 見出しの書体
 const IMG={
 "シミ": "img/shimi.webp",
 "地図_背景": "img/lib/map_bg.webp?v=2",
