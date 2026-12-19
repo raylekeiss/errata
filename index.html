@@ -11839,7 +11839,7 @@ const NEWS=[
   'ヌルの立ち絵とSDを新しくしました。']}
 ];
 function verNum(v){return String(v||'0').split('.').map(n=>+n||0).reduce((a,n)=>a*1000+n,0)}
-function openNews(auto){const seen=verNum(S.news);const L=auto?NEWS.filter(n=>verNum(n.v)>seen):NEWS;if(!L.length)return;
+function openNews(auto){const seen=verNum(S.news);const L=auto?(S.news?NEWS.filter(n=>verNum(n.v)>seen):NEWS.slice(0,1)):NEWS; // まだ一度もお知らせを見ていない人には、いちばん新しい版だけif(!L.length)return;
  S.news=APP_VER;save();
  const one=n=>`<section class="nw-item"><div class="nw-hd"><b>ver.${esc(n.v)}</b><small>${esc(n.d)}</small></div><h4>${esc(n.t)}</h4><ul>${n.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`;
  modal(`<h3>お知らせ</h3><div class="nw-list">${L.map(one).join('')}</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn red" data-close>閉じる</button></div>`)}
