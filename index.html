@@ -11072,7 +11072,7 @@ function Title(){PL=null;closeDrawer();if(DEBUG){if(!load())S=freshState();debug
  const c=$('#cont');if(c)c.onclick=()=>{load();const go=()=>S.prologue?Home():startPrologue();if(!realOK())askReal(go);else go()}}
 
 /* ---------- home ---------- */
-const SHIMI_IDLE=['今日はどの棚から読む？','カードゲームは、頁の種類が多いほど戦い方が広がるよ。','マイルームの家具は、栞と交換できるよ。君の書斎、どんなふうにする？','テストが近いなら、問題演習の「マイ範囲」に試験範囲を登録しておくと便利だよ。','誤植、今日も元気だね。','栞が貯まったら、本をめくってみるといいよ。','問題演習は何度解き直してもいいんだよ。前に間違えた問題は、栞が多めにもらえるからね。','ディオクレティアヌスは、引退したあとキャベツを育ててたらしいよ。','ここの本、たまに上から落ちてくるから気をつけてね。'];
+const SHIMI_IDLE=['栞が足りないときは、問題演習を解こう','カードゲームは、頁の種類が多いほど戦い方が広がるよ。','マイルームの家具は君の好きに配置して良いよ。','テストが近いなら、問題演習の「マイ範囲」に試験範囲を登録しておくと便利だよ。','誤植、今日も元気だね。','栞が貯まったら、頁をめくってみるといいよ。','問題演習は何度解き直してもいいんだよ。前に間違えた問題は、栞が多めにもらえるからね。','この前ザンビアで、47万年前に加工された木材が見つかったんだって','ここの本、たまに上から落ちてくるから気をつけてね。'];
 const ICON={
  story:'<svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="24" cy="24" r="15"/><circle cx="24" cy="24" r="10" stroke-width="1"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6" stroke-linecap="round"/><path d="M24 12l3.5 12L24 36l-3.5-12z" fill="currentColor" stroke="none"/></svg>',
  drill:'<svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M38 6c-10 2-18 10-22 22l-3 7 6-4c10-3 17-12 19-25z"/><path d="M16 28l-6 14" stroke-linecap="round"/><path d="M22 22l-5 5" stroke-width="1"/><path d="M30 38h10M30 43h6" stroke-linecap="round"/></svg>',
@@ -11083,8 +11083,8 @@ const ICON={
  niwa:'<svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M24 30L6 21V9l18 9z" fill="currentColor" opacity=".18"/><path d="M24 30l18-9V9L24 18z" fill="currentColor" opacity=".32"/><path d="M6 9l18 9 18-9M24 18v12M6 9v12l18 9 18-9V9"/><path d="M6 21l18 9 18-9 0 6-18 9-18-9z" fill="currentColor"/><path d="M30 22l6-3v-6l-6 3z" fill="currentColor"/><path d="M12 19l5 2.5v-4L12 15z" stroke-width="1.2"/></svg>'};
 const FLO='<svg class="flo" viewBox="0 0 40 14" fill="none" stroke="#b5302a" stroke-width="1.2" stroke-linecap="round"><path d="M2 11c6-1 9-7 14-7 4 0 2 6-2 5s1-7 8-6c5 1 8 4 16 1"/><path d="M34 3l2 2-2 2"/></svg>';
 let homeLine=-1;
-const CHARA={'コンラッド':{c:'#a5621b',lines:['研究員という肩書きも、悪くはない。名刺の文字は大きめに頼んだがね。','今日の調べ物は済んだかね？　私は『三国志演義』をもう一周するところだ。','問題演習の正答率が低いようでは、私の助手は務まらんぞ。','頁をめくるたびに一喜一憂するのは、発掘と同じだな。','ネフェルティティの胸像の片目の謎は、まだ解けていない。だから面白いのだ。']},
- 'ヌル':{c:'#5b5470',lines:['名前のわからない人たちの棚、少しずつ増えてる。','今日は、誰の記録を読むの？','博士の字、また少し大きくなってた。……直しておいた。','わからないことは、わからないって書く。紙魚に教わった。','栞、たくさん集めたのね。']}};
+const CHARA={'コンラッド':{c:'#a5621b',lines:['研究員という肩書きを名乗るのは久しぶりだ。','今日の調べ物は済んだかね？知識は常に取り入れ続けなければならん。','問題演習の正答率が低いようでは、私の助手は務まらんぞ。','頁をめくるたびに一喜一憂するのは、発掘と同じだな。','源義経＝チンギスハンのようなトンデモ仮説も、それはそれで面白いものがあると思わんか。']},
+ 'ヌル':{c:'#5b5470',lines:['歴史は、今まで生きたすべての人のためのもの','今日は、誰の記録を読むの？','博士、右肩上がりに字を書く癖があるの','わからないことは、わからないって書くのも、大事。','勉強、頑張って']}};
 function p1Clear(){return !!(S.cleared&&S.cleared[4])}
 function oshiName(){if(CHARA[S.oshi]&&p1Clear())return S.oshi;return S.oshi&&S.oshi!=='シミ'&&lv(S.oshi)?S.oshi:'シミ'}
 function homeBubble(){const o=oshiName();
@@ -11124,18 +11124,18 @@ function Home(){const nx=nextChapter();const o=oshiName();stMigrate();const cst=
  $('#bubble').onclick=talk;$('#oshi').onclick=talk;$('#oshiChg').onclick=chooseOshi;$('#burger').onclick=openDrawer;
  if(S.tour){S.tour=false;save();setTimeout(()=>{if($('#oshi')&&!$('#modal'))homeTour()},450)}
  else if(S.news!==APP_VER)setTimeout(()=>{if($('#oshi')&&!$('#modal')&&!$('#coach'))openNews(true)},500)}
-const TOUR=[['[data-go="story"]','ストーリー','部を選ぶと、史書庫の地図が開くよ。節ごとに読み進めて、ときどき出てくる「誤植の群れ」は20秒以内に答えて退治しよう。'],
- ['#msBtn','ミッション','毎日のミッションを達成すると、栞がもらえるよ。日付が変わると新しくなるんだ。'],
+const TOUR=[['[data-go="story"]','ストーリー','ストーリーを進めて図書館にはびこる誤植を修正していこう'],
+ ['#msBtn','ミッション','デイリーミッションをクリアすると報酬がもらえるよ。'],
  ['.h-coins .boxbtn:not(.msbtn):not(.shopbtn)','受け取りボックス','もらった栞やG、お菓子は、いったんここに届くよ。タップして受け取ってね。'],
- ['#shopBtn','G・ショップ','Gは問題演習やストーリーでもらえるお金だよ。ここをタップすると、ショップで頁を育てるお菓子をGで買えるんだ。'],
- ['[data-go="quiz"]','問題演習','章ごとに10問ずつ出るよ。正解すると栞がもらえる。テストの前は「マイ範囲」で試験範囲の章や王朝にチェックを入れておくと、範囲の問題だけを解けるよ。'],
- ['[data-go="gacha"]','ガチャ','栞は古代・中世・近世の3種類。問題演習で正解した問題の時代の栞がもらえて、5枚で1回、50枚で10回めくれる。誰が出るかは、めくってみるまでわからないよ。'],
- ['[data-go="lib"]','カードゲーム','手に入れた頁でデッキを組んで、書架の奥の誤植と戦うんだ。頁の種類が多いほど戦い方が広がるよ。最後まで進むと栞が1枚もらえる。'],
- ['[data-go="party"]','編成','バトルに連れていく頁を5枚ずつ、5つまで保存できるんだ。頁には速読バトル用か四択証人クイズ用のスキルがある。頁をタップすると、お菓子で育てられるよ。'],
- ['[data-go="niwa"]','マイルーム','君の書斎を好きに飾れるよ。家具は栞と交換できるし、手に入れた頁は額に入れて壁に掛けられるんだ。'],
- ['#burger','図鑑','手に入れた頁の人物のことを読めるよ。まだ持っていない頁も、どんな人かだけは見られるんだ。'],
+ ['#shopBtn','G・ショップ','ここをタップすると、育成アイテムを買えるよ。'],
+ ['[data-go="quiz"]','問題演習','正解すると栞がもらえるドリルだよ。「マイ範囲」で試験範囲にチェックを入れると、試験対策にもなるよ。'],
+ ['[data-go="gacha"]','ガチャ','問題演習で集めた栞で、古代・中世・近世の頁がめくれるよ。'],
+ ['[data-go="lib"]','カードゲーム','戦闘やイベントでカードを追加・取捨選択しながら、3層のダンジョンを攻略していくミニゲームだよ。'],
+ ['[data-go="party"]','編成','ストーリーに連れていく頁を編成できるよ。ホーム画面にも反映されるよ。'],
+ ['[data-go="niwa"]','マイルーム','スタッフ用の部屋があるから、君の好きに飾って構わないよ。'],
+ ['#burger','図鑑','手に入れた頁の人物の情報を読めるよ。よく知らないなって人の頁は見ておいてね。'],
  ['#oshiChg','人物を変更する','手に入れた頁の人物を、ホームに飾れるよ。'],
- ['#burger','メニュー',TOUCH?'図鑑や、文字の速さの設定は、ここからだよ。':'図鑑や全画面表示、文字の速さの設定はここからだよ。']];
+ ['#burger','メニュー',TOUCH?'図鑑や、文字の速さの設定は、ここからだよ。':'図鑑や各種設定が変更できるよ。']];
 let TOUR_I=-1;
 function homeTour(i=0){const old=$('#coach');if(old)old.remove();TOUR_I=i;
  if(i>=TOUR.length){TOUR_I=-1;toast('説明はおしまい。いってらっしゃい');return}
@@ -12748,7 +12748,7 @@ function pgGrow(n,o0,o1,done){const bar=$('#pgBarI'),lvN=$('#pgLvN'),nx=$('#pgNe
    ===================================================================== */
 const KB_INK=5;let KB=null;
 const KB_SPEEDS=[{n:'ゆっくり',v:.7},{n:'ふつう',v:1},{n:'はやい',v:1.35}];
-const KB_OPEN=['この一節、書き換えてやる……','正しい歴史なんて、誰も覚えていないさ','どこが違うか、見抜けるかな？','読み流したら、こっちのものだ','インクの染みに埋もれてしまえ','その頁、本当に読めているのか？'];
+const KB_OPEN=['この一節、書き換えてやる……','正しい歴史なんて、誰も覚えていないさ','どこが違うか、見抜けるかな～？','読み流したら、こっちのものだ','インクの染みに埋もれてしまえ～！','その頁、本当に覚えてるのか～？'];
 function kbHP(ch,boss){return Math.round((150+50*(Math.max(1,ch)-1))*(boss?2.5:1))}
 function kbGold(k){return [100,160,240][Math.max(0,partOf(k.ch))]*(k.boss?2:1)}
 const KB_ORD=(()=>{const o={};Object.keys(K).filter(id=>/^P\d/.test(id)).sort().forEach((id,i)=>o[id]=i*10);return o})();
@@ -13037,7 +13037,7 @@ const EMB={
 9:'<path d="M12 6v36" stroke="currentColor" stroke-width="3"/><path d="M14 8h22l-6 7 6 7H14z" fill="currentColor"/>',
 10:'<circle cx="24" cy="24" r="16" stroke="currentColor" stroke-width="2" fill="none"/><path d="M24 8l4 16-4 16-4-16z" fill="currentColor"/><path d="M8 24l16-3 16 3-16 3z" fill="currentColor" opacity=".6"/>',
 11:'<path d="M38 6C26 9 17 18 13 32l-3 9 7-5c12-4 19-15 21-30z" fill="currentColor"/><path d="M13 32l-4 10" stroke="currentColor" stroke-width="2"/>'};
-const DR_LINES=['どの章から解くのかね。間違えた問題は、何度でも解き直したまえ。研究とはそういうものだ。','前に間違えた問題に正解すれば、栞が多めにもらえる。失敗を取り返した者には、報酬があって然るべきだ。','10問ずつ出る。手早く片付けたまえ。','この問題演習の監修は私だ。……と書き足したいところだが、やめておこう。'];
+const DR_LINES=['正解するのと同じくらい、間違えることも重要だ。研究とはそういうものだ。','間違えた問題は、何度でも解き直したまえ。覚えて損をすることは絶対にない。','前に間違えた問題に正解すれば、栞が多めにもらえる。','出題量は１回10問から50問まで好きなように変更できるぞ。'];
 const DR_VOL_LINE='試験範囲が決まったら「マイ範囲」に登録したまえ。章や王朝ごとに選べるぞ。';
 /* 通常問題演習の小分け（問題IDの節ごと）。マイ範囲で章の中の王朝・テーマ単位でチェックを外せる */
 const QSEC={'ORI-Q01':'先史の人類','ORI-Q02':'メソポタミア','ORI-Q03':'エジプト','ORI-Q04':'東地中海の諸民族','ORI-Q05':'オリエントの統一と四王国','ORI-Q06':'エーゲ文明',
@@ -13109,7 +13109,7 @@ function qGain(q,st){return q.u?(st===0?1:st===2?2:0):(st===0?3:st===2?5:1)}
 /* G：はじめて正解10G・克服15G・正解済み3G。受験対策・図版・地図は半分（切り上げ）。ハードモードは2倍（呼ぶ側で） */
 function qGainG(q,st){const g=st===0?10:st===2?15:3;return q.u?Math.ceil(g/2):g}
 function qzGainText(z){const t=gainText(z.gainE);return z.gainG?(t==='栞0枚'?'':t+'、')+gFmt(z.gainG)+'G':t}
-const JK_LINES=['この棚は受験生向けだ。教科書の単元ごとに問題が並んでいる。','「マイ範囲」に単元を登録しておけば、授業の進度に合わせて解ける。','発展の問題は手ごわいぞ。まずは標準から固めたまえ。','ここで正解しても栞は少なめだ。報酬より、身につくことのほうが大事だろう？'];
+const JK_LINES=['この棚は受験生向けだ。教科書の単元ごとに問題が並んでいる。','「マイ範囲」に単元を登録しておけば、授業の進度に合わせて解ける。','発展の問題は手ごわいぞ。まずは標準から固めたまえ。'];
 /* マイ範囲：単元にチェックを入れて保存。この端末（と学校アカウント）の記録に残る */
 function jkMyEdit(){const c=jkCfg();const sel=new Set(c.my);
  const groups=JCH.map(([g,n])=>{const us=Object.keys(JUN).filter(u=>jkGroup(u)===g);if(!us.length)return '';
@@ -13180,7 +13180,7 @@ function zhReveal(q,v){const vis=$('#zv');if(!vis)return;vis.classList.add('reve
    記録は S.kj[id]=[基本問題のクリア回数, 読み解きの最高点, 実戦問題の自己採点の最高点(-1は未)]。書きかけの答案は容量節約のため端末だけ（localStorage）に置く */
 const KQ=(()=>{const order=Object.keys(DATA.JU||{});return (DATA.KQ||[]).slice().sort((a,b)=>(order.indexOf(a.u)-order.indexOf(b.u))||(a.id<b.id?-1:1))})();  /* 棚の中は教科書の単元順 */
 const KJ_DKEY='errata_kj_drafts';
-const KJ_LINES=['記述は、知識を並べる場所ではない。問いに答える場所だ。','まず問題文を読みたまえ。時代、地域、そして何を問われているか。','書く前に、指定語句を古い順に並べてみるといい。それが答案の骨組みになる。','他人の答案の誤植は見つけやすい。自分の答案でも同じ目を持ちたまえ。','字数の8割は書きたまえ。少なすぎる答案は、それだけで損をする。'];
+const KJ_LINES=['記述は、知識を並べる場所ではない。問いに答える場所だ。','まず問題文を読みたまえ。時代、地域、そして何を問われているか。','書く前に、指定語句を古い順に並べてみるといい。それが答案の骨組みになる。','人は他人のミスは目にはいるものだ。記述が苦手なら、どこが間違ってるか見極める練習から始めたまえ。','字数の8割は書きたまえ。私のような大学教員だと、文字数が少なすぎる答案は、それだけで採点をしない。'];
 const KJ_MINUS=[[-2,'範囲外・論点からそれた記述がある','問われていない時代・地域の話や、問いと関係のない事項'],[-2,'誤植がある','時代・用語・因果関係・事実の誤り']];
 let KJM='b';            /* 'b'＝基本問題　'j'＝実戦問題 */
 let KJ=null;            /* 解いている途中の状態（保存しない） */
@@ -13421,7 +13421,7 @@ function quizEnd(){if(QZ.key!==null){S.drills=(S.drills||0)+1;
  $('#again').onclick=()=>FX.pageTurn(()=>startQuiz(QZ.key));$('#toShelf').onclick=()=>FX.pageTurn(QuizMenu)}
 
 let QZ=null;
-const GC_LINES=['どの時代の頁をめくろうか。新しい出会いがあるかもしれないね。','★3の頁は、出てくるときの光り方がちょっと違うんだよ。','同じ時代で50回めくったら、その時代の好きな頁を1枚選べるよ。','同じ頁が重なると、記述がくわしくなるんだ。凸っていうらしいね。','栞が足りなかったら、その時代の問題演習で集めておいで。'];
+const GC_LINES=['どの時代の頁をめくろうか。新しい出会いがあるかもしれないね。','★3の頁は、出てくるときの光り方がちょっと違うんだよ。','同じ時代で50回めくったら、その時代の好きな頁を1枚選べるよ。','同じ頁を何度も出すと、強くなるからね。','栞が足りなかったら、その時代の問題演習で集めておいで。'];
 const BM='<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="13" fill="#b5302a"/><path d="M11 7h8v16l-4-3-4 3z" fill="#f3ead6"/></svg>';
 let GOPT={},GERA=0;
 function Gacha(opt={}){GOPT=opt;const tut=!!opt.tut;if(tut)GERA=0;const e=GERA,E=ERAS[e];const left=50-S.pt[e];
@@ -15050,7 +15050,7 @@ function lxGlossary(){modal(`<h3>用語の説明</h3><div style="line-height:1.7
 
 /* ---------- 戦闘の表示 ---------- */
 /* 強化・妨害の予告には、何をしてくるかがなんとなくわかるセリフを頭上に出す */
-const LX_SAY=[['kai','歴史ごと書き換えてやる！'],['clr','その余白、燃やし尽くしてやる'],['mir','受けた傷、そっくり写し返してやる'],['copy','偽りの名声で、もっと強くなってやる'],
+const LX_SAY=[['kai','歴史を書き換えてやるぞ！'],['clr','その余白、燃やしてやる'],['mir','受けた傷、そっくりそのままお返しだ'],['copy','偽りの名声で、もっと強くなってやる'],
  ['weak','インクで指先をにぶらせてやる'],['vul','その守り、穴だらけにしてやる'],['disc','その手札、何枚か抜け落ちろ'],['shuf','頁の順番、めちゃくちゃにしてやる'],
  ['steal','山札の頁、もらっていくぞ'],['allyStr','みんな、もっと太い字で書け！'],['heal','書き足して、つくろってあげる'],['sum','出てこい、ちいさな誤植ども！'],['sap','その名声、検閲させてもらう'],['wnd','汚れた頁、手札にまぎれこませてやる'],['boom','燃えろ、燃えろ……！'],['sleep','すう……すう……'],['rebirth','歴史など、何度でも書き直せる'],['dirty','汚れた頁を混ぜてやる'],['str','もっと太い字で書いてやる！'],['b','頁を重ねて、身を隠そう……']];
 function lxSayOf(it){const x=LX_SAY.find(([k])=>it[k]);return x?x[1]:''}
