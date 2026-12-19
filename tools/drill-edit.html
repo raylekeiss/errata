@@ -89,7 +89,7 @@ function draw(){const set=$('#set').value,w=$('#q').value.trim();try{sessionStor
  const MAX=300;
  $('#cnt').textContent=`${ids.length}問`+(set==='jk'||set.startsWith('u:')?`（○${ids.filter(i=>cur(i).ok===1).length}・×${ids.filter(i=>cur(i).ok===-1).length}・未定${ids.filter(i=>!cur(i).ok).length}）`:'')+`${ids.length>MAX?`（先頭の${MAX}問を表示。絞りこむとほかの問題も出ます）`:''}　／　この端末で直した問題：${Object.keys(LOCAL).filter(k=>k!=='__cfg').length}問（うち削除${Object.values(LOCAL).filter(v=>v.del).length}問）`;
  $('#g').innerHTML=ids.slice(0,MAX).map(id=>{const o=ORIG[id],q=cur(id);
-  const del=q.del,tags=[o._jk?`<span class="tag ${q.lv==='発展'?'adv':''}">${esc(JU[o.u]||o.u)}・${esc(q.lv)}</span>`:`<span class="tag">第${o.ch}章</span>`,q.del?'<span class="tag del">削除</span>':LOCAL[id]?'<span class="tag ch">直した</span>':'',q.n?'<span class="tag n">紙魚の一言</span>':''].join('');
+  const del=q.del,tags=[o._jk?`<span class="tag ${q.lv==='発展'?'adv':''}">${esc(JU[o.u]||o.u)}・${esc(q.lv)}</span>`:`<span class="tag">第${o.ch}章</span>`,q.del?'<span class="tag del">削除</span>':LOCAL[id]?'<span class="tag ch">直した</span>':'',q.n?'<span class="tag n">イオの一言</span>':''].join('');
   const yn=o._jk?`<div class="yn"><button class="yes ${q.ok===1?'on':''}" data-yn="1" aria-label="採用">○</button><button class="no ${q.ok===-1?'on':''}" data-yn="-1" aria-label="不採用">×</button></div>`:'';
   return `<div class="row${q.del?' del':''}" data-id="${esc(id)}"><div><div class="id">${esc(id)}</div><div class="q">${qh(q.q)}</div><div class="a">${esc(q.a)}</div><div class="tags">${tags}</div></div>${yn}</div>`}).join('');
  document.querySelectorAll('.row').forEach(r=>r.onclick=e=>{const b=e.target.closest('[data-yn]');const id=r.dataset.id;
@@ -106,7 +106,7 @@ function edit(id){const o=ORIG[id],q=cur(id);const ed=document.createElement('di
  <label>正解</label><input type="text" id="ea" value="${esc(q.a)}">${q.a!==o.a?`<p class="orig">元：${esc(o.a)}</p>`:''}
  <label>誤答（3つ）</label><div class="ds">${[0,1,2].map(i=>`<input type="text" class="ed-d" value="${esc((q.d||[])[i])}">`).join('')}</div>
  <label>解説 <small>（硬い文章で事実だけ。全問必須）</small></label><textarea id="ex">${esc(q.x)}</textarea>${q.x!==o.x?`<p class="orig">元：${esc(o.x)}</p>`:''}
- <label>紙魚の一言 <small>（任意。小ネタがあるときだけ。空にすると出ません）</small></label><textarea id="en">${esc(q.n||'')}</textarea>${(q.n||'')!==(o.n||'')?`<p class="orig">元：${esc(o.n||'（なし）')}</p>`:''}
+ <label>イオの一言 <small>（任意。小ネタがあるときだけ。空にすると出ません）</small></label><textarea id="en">${esc(q.n||'')}</textarea>${(q.n||'')!==(o.n||'')?`<p class="orig">元：${esc(o.n||'（なし）')}</p>`:''}
  ${o._jk?`<div class="opts"><label>難易度 <select id="elv"><option${q.lv==='標準'?' selected':''}>標準</option><option${q.lv==='発展'?' selected':''}>発展</option></select></label>
  <label>採否 <select id="eok"><option value="0"${!q.ok?' selected':''}>未定</option><option value="1"${q.ok===1?' selected':''}>○ 採用</option><option value="-1"${q.ok===-1?' selected':''}>× 不採用</option></select></label></div>`:''}
  <div class="pv" id="pv"></div><p class="warn" id="warn"></p>
@@ -116,7 +116,7 @@ function edit(id){const o=ORIG[id],q=cur(id);const ed=document.createElement('di
   if(o._jk){v.lv=$('#elv').value;v.ok=+$('#eok').value}return v};
  const check=v=>{const w=[];if(!v.q)w.push('問題が空です');if(!v.a)w.push('正解が空です');if(v.d.some(x=>!x))w.push('誤答を3つ入れてください');
   if(v.d.includes(v.a))w.push('誤答に正解と同じものがあります');if(new Set(v.d).size<v.d.length)w.push('誤答が重複しています');if(!v.x)w.push('解説が空です');return w};
- const upd=()=>{const v=val();$('#pv').innerHTML=`<p class="tx" style="margin-bottom:10px">${qh(v.q)}</p><p class="hd">正解！　<small style="color:#6d5f4a;font-weight:400">正しくは「${esc(v.a)}」</small></p><p class="tx">${esc(v.x)}${v.n?`<span class="exn"><span class="who">シミ</span>${esc(v.n)}</span>`:''}</p>`;$('#warn').textContent=check(v).join('　')};
+ const upd=()=>{const v=val();$('#pv').innerHTML=`<p class="tx" style="margin-bottom:10px">${qh(v.q)}</p><p class="hd">正解！　<small style="color:#6d5f4a;font-weight:400">正しくは「${esc(v.a)}」</small></p><p class="tx">${esc(v.x)}${v.n?`<span class="exn"><span class="who">イオ</span>${esc(v.n)}</span>`:''}</p>`;$('#warn').textContent=check(v).join('　')};
  ed.addEventListener('input',upd);ed.addEventListener('change',upd);upd();
  const close=()=>{ed.remove();document.body.style.overflow='';draw()};
  const ok=ed.querySelector('#ok');if(ok)ok.onclick=()=>{const v=val();const w=check(v);if(w.length){$('#warn').textContent=w.join('　');return}

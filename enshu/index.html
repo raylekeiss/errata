@@ -37,7 +37,7 @@ html,body{height:100%;margin:0;background:#171a22}
    ・問題データと見た目（CSS）は、本体（../index.html）をその場で読み込む。
      本体の問題やデザインを直せば、ここにもそのまま反映される
    ・画面は本体の「勉強モード」と同じ（背景・立ち絵・吹き出しなし）。
-     ストーリー・ガチャ・栞・紙魚の一言・学校アカウント保存はない
+     ストーリー・ガチャ・栞・イオの一言・学校アカウント保存はない
    ・記録はこの端末（localStorage の errata_enshu_v1）だけに残る。
      形は本体の記録 S と同じ（qs / jq / zq / kj / qmy / jk）なので、あとで本体に移しやすい
    ===================================================================== */
@@ -94,7 +94,7 @@ const FX={busy:false,
  _replay(el,cls,ms){if(!el)return;el.classList.remove(cls);void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),ms)},
  pageTurn(cb){if(FX.reduce()||FX.busy){cb&&cb();return}FX.busy=true;const d=document.createElement('div');d.className='fx-page';d.innerHTML='<div class="leaf"></div>';document.body.appendChild(d);
   setTimeout(()=>{try{cb&&cb()}finally{d.classList.add('out')}},430);setTimeout(()=>{d.remove();FX.busy=false},930)}};
-/* 勉強モードと同じく、解説カードに紙魚の顔は出さない */
+/* 勉強モードと同じく、解説カードにイオの顔は出さない */
 function noteHTML(cls,head,sub,body,btn='つぎへ'){return `<div class="note parch noface"><div class="face"></div>
  <div><p class="hd ${cls}">${head}${sub?`<small>${sub}</small>`:''}</p><p class="tx">${body}</p></div><button class="nx" id="nx">${btn}</button></div>`}
 function qHTML(t){return esc(t).replace(/^下線部を訂正すると？/,'<span class="qbox">下線部を訂正すると？</span>').replace(/\{\{(.+?)\}\}/g,'<u class="ul">$1</u>').replace(/\n/g,'<br>')}
