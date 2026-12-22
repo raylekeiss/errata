@@ -10956,7 +10956,7 @@ const TUTORIAL_K={id:'TUT',ch:1,boss:false,t:'バビロン第1王朝の時代、
 /* デバッグモード：URLの末尾に ?debug を付けて開く（学校アカウント版では無効）。
    ふだんの記録とは別の記録を使い、ストーリーのステージをすべて解放、頁はすべて最大凸、栞は各9999枚 */
 const DEBUG=!CLOUD&&/(^|[?&])debug(=|&|$)/.test(location.search);
-const APP_VER='1.0.1'; // 版の数字。お知らせ（NEWS）と一緒に上げる
+const APP_VER='1.0.2'; // 版の数字。お知らせ（NEWS）と一緒に上げる
 /* 物語を出さない部（0始まり。1＝第2部）。その部から先の章は「準備中」になる（?debug では読める）。公開するときは [] にする */
 const STORY_HIDE=[1];
 const STORY_N=DEBUG?STORY.length:Math.min(STORY.length,...STORY_HIDE.map(p=>Math.min(...PARTS[p].chs)));
@@ -11826,6 +11826,11 @@ function openDrawer(){closeDrawer();
    はじめから遊ぶ人には、それまでのお知らせは出さない。メニューの「お知らせ」からはいつでも全部読める。
    版の数字：不具合や誤字の直し → 1.0.1、章やモードの追加 → 1.1.0、大きな作り直し → 2.0.0 */
 const NEWS=[
+ {v:'1.0.2',d:'2026-12-22',t:'年末のごあいさつと、おわびのおくりもの',items:[
+  'ゲームが開けないことがあり、ご迷惑をおかけしました。おわびに、古代・中世・近世の栞を100枚ずつお届けします。',
+  '受け取り方：先生からお知らせする「あいことば」を、メニューの「ふしぎなおくりもの」に入れてください。栞は受け取りボックスに届きます。',
+  'ホームなどの台詞とヒントの文章を見直しました。',
+  '今年もあとわずかです。よいお年をお迎えください。']},
  {v:'1.0.1',d:'2026-12-19',t:'見やすさの改善と、授業で使える機能',items:[
   '授業中に先生が出した4けたの数字を入れると、その授業のあいだ（50分）ストーリー・カードゲーム・マイルームを使えるようにしました。「いまは学校の時間です」の画面から入れられます。',
   '問題演習の上のリボンを、正解は赤、不正解は濃い灰色にして、見分けやすくしました。',
@@ -11843,7 +11848,8 @@ const NEWS=[
   'ヌルの立ち絵とSDを新しくしました。']}
 ];
 function verNum(v){return String(v||'0').split('.').map(n=>+n||0).reduce((a,n)=>a*1000+n,0)}
-function openNews(auto){const seen=verNum(S.news);const L=auto?(S.news?NEWS.filter(n=>verNum(n.v)>seen):NEWS.slice(0,1)):NEWS; // まだ一度もお知らせを見ていない人には、いちばん新しい版だけif(!L.length)return;
+function openNews(auto){const seen=verNum(S.news);const L=auto?(S.news?NEWS.filter(n=>verNum(n.v)>seen):NEWS.slice(0,1)):NEWS; // まだ一度もお知らせを見ていない人には、いちばん新しい版だけ
+ if(!L.length)return;
  S.news=APP_VER;save();
  const one=n=>`<section class="nw-item"><div class="nw-hd"><b>ver.${esc(n.v)}</b><small>${esc(n.d)}</small></div><h4>${esc(n.t)}</h4><ul>${n.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`;
  modal(`<h3>お知らせ</h3><div class="nw-list">${L.map(one).join('')}</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn red" data-close>閉じる</button></div>`)}
@@ -11855,7 +11861,8 @@ function openNews(auto){const seen=verNum(S.news);const L=auto?(S.news?NEWS.filt
    until を 'YYYY-MM-DD' で書くと、その日（日本時間）までで締め切る。 */
 const GIFTS=[
  {h:'6400bbff',name:'聖ニコラウスの頁',card:'聖ニコラウス'},
- {h:'5f1047b6',name:'栞250枚ずつ・2500G',sh:[250,250,250],g:2500}
+ {h:'5f1047b6',name:'栞250枚ずつ・2500G',sh:[250,250,250],g:2500},
+ {h:'cd0ce197',name:'栞100枚ずつ',sh:[100,100,100]}
 ];
 function giftNorm(t){return String(t||'').normalize('NFKC').toUpperCase().replace(/[\s\-ー_]/g,'')}
 function giftHash(t){t=giftNorm(t);let h=0x811c9dc5;for(const ch of t){h^=ch.codePointAt(0);h=Math.imul(h,0x01000193)>>>0}return ('0000000'+h.toString(16)).slice(-8)}
