@@ -245,7 +245,7 @@ function drillLog(p) {
   let until = 0;
   try {
     logSheet_().appendRow(row);
-    // 正解率に使う「問題ごとの最後の答え」。自動操作の疑いの回・速すぎる回は入れない
+    // 正解率に使う正誤記録（putResults_ の決まり）。自動操作の疑いの回・速すぎる回は入れない
     if (!why && !tooFast) putResults_(email, ids, r);
     if (why) until = setLock_(email);
   } finally {
@@ -352,7 +352,13 @@ function putResults_(email, ids, r) {
   const row = findRow_(sh, email);
   let m = {};
   if (row) { try { m = JSON.parse(String(sh.getRange(row, 3).getValue() || '{}')); } catch (e) { m = {}; } }
-  ids.forEach(function (id, i) { m[id] = r.charAt(i) === '1' ? 1 : 0; });
+  // 1＝正解（回復）、0＝間違えたまま、2＝間違えたあと1回正解（あと1回で回復）。
+  // 一度1になった問題は、あとで間違えても下げない（2周目以降の復習で正解率が下がらないように）。ゲーム側の qRecord と同じ決まり
+  ids.forEach(function (id, i) {
+    const ok = r.charAt(i) === '1', was = m[id];
+    if (was === 1) return;
+    m[id] = !ok ? 0 : was === 0 ? 2 : 1;
+  });
   const json = JSON.stringify(m);
   if (row) sh.getRange(row, 2, 1, 2).setValues([[new Date(), json]]);
   else sh.appendRow([email, new Date(), json]);
@@ -421,7 +427,7 @@ function getRanking() {
  * スプレッドシートを開くと、メニューに「エラータ」→「取り組み状況を更新」が出る。
  * 押すと「取り組み状況」シートを作り直す（生徒の操作では動かない）。
  * 問題の数と章は、GitHub Pages のゲーム本体（index.html）から読み込むので、問題を足してもここは直さなくてよい。
- * 1行＝生徒1人。章ごとに「回数」（その章を解いた問題演習の回数）と「正解率」（その章の問題のうち、最後に答えたときに正解だった割合。「正誤記録」シートから計算）。
+ * 1行＝生徒1人。章ごとに「回数」（その章を解いた問題演習の回数）と「正解率」（その章の問題のうち、正解した割合。間違えた問題は、2回続けて正解すると正解に数える。一度正解になった問題は下がらない。「正誤記録」シートから計算）。
  * 正解率のセルにカーソルを合わせると、正解・間違えたまま・全問の数が出る（メモ）。
  * 回数は「問題演習ログ」シートから数える（端末の記録は書き換えられるため）。ログを入れる前に遊んだ分は数えていない。
  * 「端末の記録の回数」は参考。ログより10回以上多いと「要確認」に印が出る。
