@@ -10956,7 +10956,7 @@ const TUTORIAL_K={id:'TUT',ch:1,boss:false,t:'バビロン第1王朝の時代、
 /* デバッグモード：URLの末尾に ?debug を付けて開く（学校アカウント版では無効）。
    ふだんの記録とは別の記録を使い、ストーリーのステージをすべて解放、頁はすべて最大凸、栞は各9999枚 */
 const DEBUG=!CLOUD&&/(^|[?&])debug(=|&|$)/.test(location.search);
-const APP_VER='1.0.2'; // 版の数字。お知らせ（NEWS）と一緒に上げる
+const APP_VER='1.0.3'; // 版の数字。お知らせ（NEWS）と一緒に上げる
 /* 物語を出さない部（0始まり。1＝第2部）。その部から先の章は「準備中」になる（?debug では読める）。公開するときは [] にする */
 const STORY_HIDE=[1];
 const STORY_N=DEBUG?STORY.length:Math.min(STORY.length,...STORY_HIDE.map(p=>Math.min(...PARTS[p].chs)));
@@ -11826,6 +11826,12 @@ function openDrawer(){closeDrawer();
    はじめから遊ぶ人には、それまでのお知らせは出さない。メニューの「お知らせ」からはいつでも全部読める。
    版の数字：不具合や誤字の直し → 1.0.1、章やモードの追加 → 1.1.0、大きな作り直し → 2.0.0 */
 const NEWS=[
+ {v:'1.0.3',d:'2026-12-23',t:'メンテナンスのお知らせ',items:[
+  '12月23日（水）の夜9時から、12月24日（木）の朝5時ごろまで、メンテナンスを行います。',
+  'メンテナンスのあいだは、エラータを開けません（問題演習も使えません）。',
+  '作業の進み具合によって、終わる時間が遅くなることがあります。',
+  '夜9時になると、遊んでいる途中でもメンテナンスの画面に変わります。きりのよいところで終えておいてください。',
+  '終わったあとは、ページを開き直してください。']},
  {v:'1.0.2',d:'2026-12-22',t:'年末のごあいさつと、おわびのおくりもの',items:[
   'ゲームが開けないことがあり、ご迷惑をおかけしました。おわびに、古代・中世・近世の栞を100枚ずつお届けします。',
   '受け取り方：先生からお知らせする「あいことば」を、メニューの「ふしぎなおくりもの」に入れてください。栞は受け取りボックスに届きます。',
@@ -15607,6 +15613,34 @@ function lxRanking(){if(!CLOUD){modal(`<h3>ランキング</h3><p style="line-he
 
 Title();
 cloudInit();
+
+/* ---------- メンテナンス ----------
+   data/maintenance.json の on が true で、from の時刻を過ぎると、生徒の画面をメンテナンスの画面でふさぐ。
+   ・終わりの時刻 to は表示だけ。時刻が来ても自動では開かない。作業が終わったら on を false にする
+   ・先生のアカウント（CL.admin）と ?debug は入れる。先生の画面には「メンテナンス中」の印を出す
+   ・開いたままの画面も、1分ごとに予定を読み直して切りかわる。ふさぐ前に、そこまでの記録を保存する */
+let MT=null,MT_WARN=false;
+function mtNow(){return Date.now()+(CL.toff||0)}
+function mtOn(){return !!(MT&&MT.on===true&&mtNow()>=Date.parse(MT.from))}
+function mtLoad(){fetch(IMG_BASE+'data/maintenance.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(o=>{if(o&&typeof o==='object'){MT=o;mtKick()}}).catch(()=>{})}
+function mtKick(){const on=mtOn(),pass=DEBUG||!!CL.admin;let c=$('#mtCover'),b=$('#mtBadge');
+ if(on&&pass){if(!b){b=document.createElement('div');b.id='mtBadge';b.textContent='メンテナンス中（生徒は入れません）';
+   b.style.cssText='position:fixed;left:50%;bottom:4px;transform:translateX(-50%);z-index:9998;pointer-events:none;font:12px sans-serif;color:#fff;background:rgba(70,40,110,.88);padding:2px 10px;border-radius:10px';document.body.appendChild(b)}}
+ else if(b)b.remove();
+ if(pass){if(c)c.remove();return}
+ if(MT&&MT.on===true&&!on&&!MT_WARN&&Date.parse(MT.from)-mtNow()<=600000){MT_WARN=true;toast('まもなくメンテナンスが始まります。きりのよいところで終えてください')}
+ if(!on&&!c)return;
+ if(!c){c=document.createElement('div');c.id='mtCover';c.setAttribute('role','alertdialog');c.setAttribute('aria-label','メンテナンス');
+  c.style.cssText='position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:#2a2140;color:#f3ecdd;font-family:var(--serif,"Hiragino Mincho ProN","Yu Mincho",serif);line-height:1.9';
+  document.body.appendChild(c);
+  /* 途中の問題演習と記録を保存してからふさぐ */
+  try{qzStop();if(QZ&&QZ.key!=null&&!QZ.tut&&$('#qo'))drillQueue(QZ,1)}catch(e){}
+  try{if(CLOUD&&CL.ready&&window.__played)cloudPush(true)}catch(e){}}
+ const wait=on&&CLOUD&&!CL.ready;const k=!on?'end':wait?'wait':'on:'+(MT.to||'');if(c.dataset.k===k)return;c.dataset.k=k;
+ c.innerHTML=!on?'<div><h2 style="font-size:28px;color:#e6c77a;margin:0 0 12px">メンテナンスが終わりました</h2><p style="font-size:17px;margin:0">ページを開き直すと、続きから遊べます。</p></div>'
+  :wait?'<div><p style="font-size:17px;margin:0">確認しています…</p></div>'
+  :`<div><h2 style="font-size:28px;color:#e6c77a;margin:0 0 12px">ただいまメンテナンス中です</h2><p style="font-size:17px;margin:0">${MT.to?`終わる予定：${esc(MT.to)}<br>作業の進み具合によって、遅くなることがあります。<br>`:''}これまでの記録は残っています。<br>しばらくしてから、もう一度開いてください。</p></div>`}
+setInterval(mtKick,3000);setInterval(mtLoad,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')mtLoad()});mtLoad();
 if(!CLOUD&&!storageOK())modal(`<h3>この開き方では記録が残りません</h3><p style="line-height:1.8">プライベートブラウズで開いているなど、記録を保存できない状態です。ふつうのタブで開き直してください。</p><div class="row"><button class="btn" data-close>わかった</button></div>`);
 </script>
 </body>
